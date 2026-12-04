@@ -151,6 +151,7 @@
       justify-content: center;
       gap: 22px;
       flex: 1;
+      flex-wrap: wrap;
     }
     .nav-link {
       position: relative;
@@ -304,24 +305,24 @@
     }
     .field::placeholder, textarea::placeholder { color: #7e7872; }
     .toolbar-actions { display: flex; align-items: center; gap: 8px; }
+    .toolbar-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .sort-select { width: auto; min-width: 138px; }
     .view-switch { display: flex; gap: 3px; padding: 3px; border: 1px solid rgba(231, 194, 179, 0.2); border-radius: 12px; }
     .view-switch .icon-btn { border: 0; border-radius: 8px; }
 
     .status-tabs {
       display: flex;
+      flex-wrap: wrap;
       gap: 8px;
-      overflow: auto;
       padding: 15px 0;
       border-bottom: 1px solid var(--line);
-      scrollbar-width: thin;
     }
     .status-tab {
       background: rgba(24, 31, 32, 0.72);
       color: var(--muted);
       border: 1px solid rgba(231, 194, 179, 0.2);
       border-radius: 999px;
-      padding: 7px 14px;
+      padding: 7px 13px;
       font-size: 12px;
       font-weight: 600;
       white-space: nowrap;
@@ -539,17 +540,17 @@
     }
     @media (max-width: 720px) {
       .topbar { height: auto; min-height: 58px; }
-      .top-inner { min-height: 58px; padding: 6px 14px; gap: 10px; flex-wrap: wrap; }
+      .top-inner { min-height: 58px; padding: 8px 14px; gap: 10px; flex-wrap: wrap; }
       .brand { font-size: 17px; flex: 1; }
-      .main-nav { order: 3; flex-basis: 100%; height: 40px; justify-content: space-between; gap: 4px; overflow: auto; }
-      .nav-link { font-size: 12px; padding: 0 6px; }
+      .main-nav { order: 3; flex-basis: 100%; height: auto; padding: 6px 0 4px; justify-content: space-between; gap: 6px; border-top: 1px solid rgba(231, 194, 179, 0.1); }
+      .nav-link { font-size: 12px; padding: 4px 6px; }
       .wrap { padding: 0 14px 56px; }
       .hero { padding: 20px 0 16px; align-items: flex-start; flex-direction: column; }
       .hero-actions { justify-content: flex-start; }
       .filter-panel { padding: 14px; margin: 16px 0; }
       .filter-top { flex-wrap: wrap; }
       .search-wrap { flex-basis: 100%; }
-      .toolbar-actions { width: 100%; overflow: auto; }
+      .toolbar-actions { width: 100%; justify-content: space-between; }
       .filter-bottom { flex-wrap: wrap; }
       .filter-bottom select { flex: 1; min-width: 120px; }
       .book-grid { grid-template-columns: 1fr; gap: 14px; }
@@ -847,11 +848,41 @@
     }
 
     function statusKey(book) {
-      const raw = String(book.status || '');
-      if (raw.indexOf('毒發') !== -1 || raw.indexOf('棄書') !== -1) return '毒發棄書';
-      if (raw.indexOf('完結') !== -1) return '已完結';
-      if (raw.indexOf('待讀') !== -1 || raw.indexOf('書單') !== -1) return '待讀書單';
-      return '在讀中';
+      const raw = String(book.status || '').trim();
+      const rating = String(book.rating || '').trim();
+      const current = Number(book.currentProgress) || 0;
+      const total = Number(book.totalProgress) || 0;
+
+      // 1. 優先判斷毒發棄書（含評價欄填「棄」或「毒發棄書💀」的情況）
+      if (
+        raw.indexOf('毒發') !== -1 ||
+        raw.indexOf('棄') !== -1 ||
+        rating.indexOf('毒發') !== -1 ||
+        rating.indexOf('棄') !== -1 ||
+        rating.indexOf('💀') !== -1
+      ) {
+        return '毒發棄書';
+      }
+
+      // 2. 明確標示待讀／書單／未讀
+      if (raw.indexOf('待讀') !== -1 || raw.indexOf('書單') !== -1 || raw.indexOf('未讀') !== -1) {
+        return '待讀書單';
+      }
+
+      // 3. 明確標示在讀／連載中
+      if (raw.indexOf('在讀') !== -1 || raw.indexOf('閱讀中') !== -1 || raw.indexOf('連載') !== -1) {
+        return '在讀中';
+      }
+
+      // 4. 明確標示已完結（若狀態為完結且進度為 0，尊重試算表原標記為已完結）
+      if (raw.indexOf('完結') !== -1 || raw.indexOf('已讀') !== -1 || raw.indexOf('完本') !== -1) {
+        return '已完結';
+      }
+
+      // 5. 若狀態欄空白，依章節進度自動推斷
+      if (total > 0 && current >= total) return '已完結';
+      if (current > 0) return '在讀中';
+      return '待讀書單';
     }
 
     function buildFilters() {
