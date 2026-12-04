@@ -763,7 +763,7 @@
             <p>若資料庫顯示無法連線，請貼上你最新部署的 Google Apps Script 網頁應用程式網址（結尾為 <code>/exec</code>），儲存後將自動測試並同步書櫃。</p>
           </div>
           <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
-            <input id="gasUrlInput" class="input" type="url" style="flex:1; min-width:240px;" placeholder="https://script.google.com/macros/s/....../exec" />
+            <input id="gasUrlInput" class="input" type="url" style="flex:1; min-width:240px;" placeholder="https://script.google.com/macros/s/AKfycbzY7opETZTaf5ocg3u_QkLQT7N6SQIuZ42tXooeU5_nZfc5S7kDR3Ma87Z7nKjeaPXzGw/exec" />
             <button class="primary-btn" onclick="saveAndTestGasUrl()">🔄 儲存並重新連線</button>
             <button class="quiet-btn" onclick="resetGasUrl()">恢復預設</button>
           </div>
@@ -923,7 +923,7 @@
   <div id="toast" class="toast"></div>
 
   <script>
-    const DEFAULT_GAS_URL = 'https://script.google.com/macros/s/AKfycbwv8bT3oV1n6V06q4tE84t-z475wH25_0eS3g-C1k5T7E-kK2hB-m0lR68Q5wI3u8c2Sg/exec';
+    const DEFAULT_GAS_URL = 'https://script.google.com/macros/s/AKfycbzY7opETZTaf5ocg3u_QkLQT7N6SQIuZ42tXooeU5_nZfc5S7kDR3Ma87Z7nKjeaPXzGw/exec';
     const GAS_STORAGE_KEY = 'moge_custom_gas_url_v1';
     const HERO_BG_KEY = 'moge_hero_bg_data_v1';
     const HERO_OPACITY_KEY = 'moge_hero_bg_opacity_v1';
