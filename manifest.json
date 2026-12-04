@@ -3,14 +3,14 @@
 "short_name": "墨閣書齋",
 "start_url": "./index.html",
 "display": "standalone",
-"background_color": "#161d1e",
-"theme_color": "#212B2C",
+"background_color": "#f7f1e7",
+"theme_color": "#f7f1e7",
 "orientation": "portrait",
 "icons": [
 {
-"src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%23212B2C'/%3E%3Crect x='36' y='36' width='440' height='440' rx='84' fill='none' stroke='%23F1D49D' stroke-width='10' stroke-opacity='0.65'/%3E%3Ctext x='256' y='336' font-family='serif' font-size='250' font-weight='bold' fill='%23EFE0CC' text-anchor='middle'%3E墨%3C/text%3E%3C/svg%3E",
+"src": "./icon.png?v=2",
 "sizes": "512x512",
-"type": "image/svg+xml",
+"type": "image/png",
 "purpose": "any maskable"
 }
 ]

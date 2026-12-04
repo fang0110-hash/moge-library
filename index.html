@@ -8,8 +8,8 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <title>墨閣書齋 · 藏書閱讀紀錄</title>
   <link rel="manifest" href="./manifest.json" />
-  <link rel="icon" type="image/png" href="./icon.png?v=1" />
-  <link rel="apple-touch-icon" href="./icon.png?v=1" />
+  <link rel="icon" type="image/png" href="./icon.png?v=2" />
+  <link rel="apple-touch-icon" href="./icon.png?v=2" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@500;600;700&display=swap" rel="stylesheet" />
@@ -59,17 +59,17 @@
       background-size: cover;
       background-position: center;
     }
-
-    /* 第二層：使用者自訂真男神照片圖層 */
+    /* 第二層：預設書生立繪 / 使用者自訂真男神背景圖層 */
     #customHeroBgLayer {
       position: fixed;
       inset: 0;
       pointer-events: none;
       z-index: 1;
+      background-image: url('./bg-hero.jpg?v=2'), url('./icon.png?v=2');
       background-size: cover;
-      background-position: center top;
+      background-position: center 22%;
       background-repeat: no-repeat;
-      opacity: 0;
+      opacity: 0.30;
       transition: opacity 0.35s ease;
       mix-blend-mode: multiply;
     }
@@ -651,7 +651,7 @@
     <header class="topbar">
       <div class="brand">
         <div class="seal" id="brandSeal">
-          <img src="./icon.png?v=1" alt="墨閣書齋" onerror="this.style.display='none'; this.parentElement.textContent='墨';" />
+          <img src="./icon.png?v=2" alt="墨閣書齋" onerror="this.style.display='none'; this.parentElement.textContent='墨';" />
         </div>
         <div>
           <h1 class="brand-title">墨閣書齋</h1>
@@ -763,7 +763,7 @@
             <p>若資料庫顯示無法連線，請貼上你最新部署的 Google Apps Script 網頁應用程式網址（結尾為 <code>/exec</code>），儲存後將自動測試並同步書櫃。</p>
           </div>
           <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
-            <input id="gasUrlInput" class="input" type="url" style="flex:1; min-width:240px;" placeholder="https://script.google.com/macros/s/AKfycbzY7opETZTaf5ocg3u_QkLQT7N6SQIuZ42tXooeU5_nZfc5S7kDR3Ma87Z7nKjeaPXzGw/exec" />
+            <input id="gasUrlInput" class="input" type="url" style="flex:1; min-width:240px;" placeholder="https://script.google.com/macros/s/....../exec" />
             <button class="primary-btn" onclick="saveAndTestGasUrl()">🔄 儲存並重新連線</button>
             <button class="quiet-btn" onclick="resetGasUrl()">恢復預設</button>
           </div>
@@ -773,21 +773,21 @@
         <!-- 設定背景男神 -->
         <div class="setting-card">
           <div>
-            <h4>🌸 設定背景男神立繪</h4>
-            <p>從手機相簿選擇你最喜歡的男神照片，直接融入十里桃花與彩墨遠山宣紙背景中，並可調整顯影濃度。</p>
+            <h4>🌸 背景書生立繪顯影調整</h4>
+            <p>已預設載入專屬彩墨十里桃花書生立繪，你也可以調整顯影濃度或換成其他珍藏照片。</p>
           </div>
           <div>
             <label style="font-size:12px; color:var(--muted); display:block; margin-bottom:6px;">
-              背景男神顯影濃度：<b id="heroOpacityVal">32%</b>
+              背景立繪顯影濃度：<b id="heroOpacityVal">30%</b>
             </label>
-            <input id="heroOpacityRange" type="range" min="10" max="65" value="32" style="width:100%;" oninput="updateHeroOpacity(this.value)" />
+            <input id="heroOpacityRange" type="range" min="0" max="65" value="30" style="width:100%;" oninput="updateHeroOpacity(this.value)" />
           </div>
           <div style="display:flex; flex-wrap:wrap; gap:8px;">
             <label class="primary-btn" style="cursor:pointer;">
-              📷 選擇男神圖片
+              📷 更換背景圖片
               <input type="file" accept="image/*" hidden onchange="handleHeroBgUpload(event)" />
             </label>
-            <button class="quiet-btn" onclick="clearHeroBg()">清除背景圖</button>
+            <button class="quiet-btn" onclick="clearHeroBg()">恢復預設書生</button>
           </div>
         </div>
 
@@ -923,7 +923,7 @@
   <div id="toast" class="toast"></div>
 
   <script>
-    const DEFAULT_GAS_URL = 'https://script.google.com/macros/s/AKfycbzY7opETZTaf5ocg3u_QkLQT7N6SQIuZ42tXooeU5_nZfc5S7kDR3Ma87Z7nKjeaPXzGw/exec';
+    const DEFAULT_GAS_URL = 'https://script.google.com/macros/s/AKfycbwv8bT3oV1n6V06q4tE84t-z475wH25_0eS3g-C1k5T7E-kK2hB-m0lR68Q5wI3u8c2Sg/exec';
     const GAS_STORAGE_KEY = 'moge_custom_gas_url_v1';
     const HERO_BG_KEY = 'moge_hero_bg_data_v1';
     const HERO_OPACITY_KEY = 'moge_hero_bg_opacity_v1';
@@ -1367,14 +1367,16 @@
     function initSavedHeroBg() {
       try {
         const dataUrl = localStorage.getItem(HERO_BG_KEY);
-        const savedOpacity = localStorage.getItem(HERO_OPACITY_KEY) || '32';
+        const savedOpacity = localStorage.getItem(HERO_OPACITY_KEY) || '30';
         document.getElementById('heroOpacityRange').value = savedOpacity;
         document.getElementById('heroOpacityVal').textContent = savedOpacity + '%';
+        const layer = document.getElementById('customHeroBgLayer');
         if (dataUrl) {
-          const layer = document.getElementById('customHeroBgLayer');
           layer.style.backgroundImage = `url(${dataUrl})`;
-          layer.style.opacity = Number(savedOpacity) / 100;
+        } else {
+          layer.style.backgroundImage = "url('./bg-hero.jpg?v=2'), url('./icon.png?v=2')";
         }
+        layer.style.opacity = Number(savedOpacity) / 100;
       } catch (e) {}
     }
 
@@ -1382,9 +1384,7 @@
       document.getElementById('heroOpacityVal').textContent = val + '%';
       try { localStorage.setItem(HERO_OPACITY_KEY, val); } catch (e) {}
       const layer = document.getElementById('customHeroBgLayer');
-      if (layer.style.backgroundImage) {
-        layer.style.opacity = Number(val) / 100;
-      }
+      layer.style.opacity = Number(val) / 100;
     }
 
     function handleHeroBgUpload(e) {
@@ -1404,10 +1404,10 @@
           const compressed = canvas.toDataURL('image/jpeg', 0.84);
           try { localStorage.setItem(HERO_BG_KEY, compressed); } catch (err) {}
           const layer = document.getElementById('customHeroBgLayer');
-          const op = Number(document.getElementById('heroOpacityRange').value || 32) / 100;
+          const op = Number(document.getElementById('heroOpacityRange').value || 30) / 100;
           layer.style.backgroundImage = `url(${compressed})`;
           layer.style.opacity = op;
-          showToast('已將男神立繪融入十里桃花背景！');
+          showToast('已更新自訂背景圖片！');
         };
         img.src = reader.result;
       };
@@ -1417,9 +1417,10 @@
     function clearHeroBg() {
       try { localStorage.removeItem(HERO_BG_KEY); } catch (e) {}
       const layer = document.getElementById('customHeroBgLayer');
-      layer.style.opacity = 0;
-      layer.style.backgroundImage = '';
-      showToast('已清除自訂背景圖');
+      const op = Number(document.getElementById('heroOpacityRange').value || 30) / 100;
+      layer.style.backgroundImage = "url('./bg-hero.jpg?v=2'), url('./icon.png?v=2')";
+      layer.style.opacity = op;
+      showToast('已恢復預設彩墨十里桃花書生立繪');
     }
 
     function handleIconGenerate(e) {

@@ -1,9 +1,9 @@
-const CACHE_NAME = 'moge-library-v18';
+const CACHE_NAME = 'moge-library-v19';
 const ASSETS = [
   './',
   './index.html',
   './manifest.json',
-  './icon.png?v=1'
+  './icon.png?v=2'
 ];
 
 self.addEventListener('install', (event) => {
