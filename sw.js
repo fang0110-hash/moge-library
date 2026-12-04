@@ -1,4 +1,4 @@
-const CACHE_NAME = 'moge-library-v17';
+const CACHE_NAME = 'moge-library-v18';
 const ASSETS = [
   './',
   './index.html',
