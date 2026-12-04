@@ -1,4 +1,4 @@
-const CACHE_NAME = 'moge-library-v1';
+const CACHE_NAME = 'moge-library-v2';
 const ASSETS = [
   './',
   './index.html',
@@ -20,8 +20,11 @@ self.addEventListener('activate', (event) => {
 });
 
 self.addEventListener('fetch', (event) => {
-  if (event.request.method !== 'GET') return;
-  if (event.request.url.includes('script.google.com')) return;
+  const url = event.request.url;
+  // 外部 Google API 與非 GET 請求完全交由瀏覽器原生網路處理，不經過 SW
+  if (event.request.method !== 'GET' || !url.startsWith(self.location.origin)) {
+    return;
+  }
 
   event.respondWith(
     fetch(event.request)
