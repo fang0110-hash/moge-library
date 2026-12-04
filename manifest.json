@@ -1,17 +1,32 @@
 {
+"id": "./index.html",
 "name": "墨閣書齋 · 藏書閱讀紀錄",
 "short_name": "墨閣書齋",
+"description": "十里桃花彩墨書卷與私人典藏閱讀紀錄閣",
 "start_url": "./index.html",
+"scope": "./",
 "display": "standalone",
 "background_color": "#f7f1e7",
 "theme_color": "#f7f1e7",
 "orientation": "portrait",
 "icons": [
 {
-"src": "./icon.png?v=2",
+"src": "./icon.png?v=3",
+"sizes": "192x192",
+"type": "image/png",
+"purpose": "any"
+},
+{
+"src": "./icon.png?v=3",
 "sizes": "512x512",
 "type": "image/png",
-"purpose": "any maskable"
+"purpose": "any"
+},
+{
+"src": "./icon.png?v=3",
+"sizes": "512x512",
+"type": "image/png",
+"purpose": "maskable"
 }
 ]
 }

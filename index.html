@@ -8,8 +8,8 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <title>墨閣書齋 · 藏書閱讀紀錄</title>
   <link rel="manifest" href="./manifest.json" />
-  <link rel="icon" type="image/png" href="./icon.png?v=2" />
-  <link rel="apple-touch-icon" href="./icon.png?v=2" />
+  <link rel="icon" type="image/png" href="./icon.png?v=3" />
+  <link rel="apple-touch-icon" href="./icon.png?v=3" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@500;600;700&display=swap" rel="stylesheet" />
@@ -794,12 +794,13 @@
         <!-- 設定 APP 安裝圖示 -->
         <div class="setting-card">
           <div>
-            <h4>🖼 製作 APP 安裝圖示（icon.png）</h4>
-            <p>選擇圖片自動等比例裁切為 <code>512×512</code> 正方形，左上角印章會即時同步預覽，下載後上傳至 GitHub 根目錄即可。</p>
+            <h4>📲 安裝到手機桌面 & 圖示製作</h4>
+            <p>若瀏覽器支援一鍵安裝可直接點擊下方按鈕；若無跳出視窗，請確認 GitHub 根目錄已上傳 <code>icon.png</code>，並使用手機瀏覽器選單的「加到主畫面」。</p>
           </div>
           <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
-            <label class="primary-btn" style="cursor:pointer;">
-              ✂️ 裁切並下載 icon.png
+            <button id="installAppBtn" class="primary-btn" onclick="triggerPwaInstall()">📲 安裝墨閣書齋 APP</button>
+            <label class="quiet-btn" style="cursor:pointer;">
+              ✂️ 裁切下載 icon.png
               <input type="file" accept="image/*" hidden onchange="handleIconGenerate(event)" />
             </label>
           </div>
@@ -931,8 +932,36 @@
     let GAS_URL = DEFAULT_GAS_URL;
     let allBooks = [];
     let activeStatus = '全部';
+    let deferredInstallPrompt = null;
 
     const STATUS_LIST = ['全部', '在讀中', '已完結', '待讀中', '重溫中', '已棄坑'];
+
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+    });
+
+    async function triggerPwaInstall() {
+      if (deferredInstallPrompt) {
+        deferredInstallPrompt.prompt();
+        const choice = await deferredInstallPrompt.userChoice;
+        if (choice && choice.outcome === 'accepted') {
+          showToast('正在將「墨閣書齋」安裝到手機桌面！');
+        }
+        deferredInstallPrompt = null;
+      } else {
+        const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
+        showToast(isIOS
+          ? 'iPhone 請點下方「分享 ⬆️」→「加入主畫面」即可安裝！'
+          : '請確認網址為 HTTPS 且已上傳 icon.png，並點瀏覽器右上角「⋮」→「安裝應用程式」');
+      }
+    }
 
     window.addEventListener('DOMContentLoaded', () => {
       initGasUrl();
