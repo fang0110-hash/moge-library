@@ -753,6 +753,7 @@
       }
       const res = await fetch(GAS_API_URL, {
         method: 'POST',
+        redirect: 'follow',
         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
         body: JSON.stringify(payload)
       });
@@ -782,7 +783,10 @@
       }
 
       try {
-        const res = await fetch(`${GAS_API_URL}?action=searchBooks&t=${Date.now()}`);
+        const res = await fetch(`${GAS_API_URL}?action=searchBooks&t=${Date.now()}`, {
+          method: 'GET',
+          redirect: 'follow'
+        });
         const json = await res.json();
         if (!json || !json.success) throw new Error((json && json.error) || '讀取失敗');
         allBooks = Array.isArray(json.data) ? json.data : [];
@@ -877,7 +881,7 @@
       const current = Number(book.currentProgress) || 0;
       const total = Number(book.totalProgress) || 0;
       const tags = String(book.tags || '').split(/[,，、]/).map(function(x) { return x.trim(); }).filter(Boolean);
-      const date = String(book.dateRange || '').replace(/\s*~\s*/g, '～');
+      const date = formatCleanDateRange(book.dateRange);
       const note = String(book.notes || '').trim();
       const fileLink = book.fileUrl ? '<a class="moon-link" target="_blank" rel="noopener" href="' + esc(intentUrl(book.fileUrl)) + '">☾ 靜讀天下開啟</a>' : '<span class="muted" style="font-size:11px">未綁定檔案</span>';
       return '<article class="book-card"><div class="card-main">' +
@@ -1137,7 +1141,23 @@
 
     function csvCell(value) { return '"' + String(value == null ? '' : value).replace(/"/g, '""') + '"'; }
     function intentUrl(url) { return 'intent://' + encodeURIComponent(String(url)) + '#Intent;action=android.intent.action.VIEW;type=text/plain;package=com.flyersoft.moonreaderp;end'; }
-    function asDateInput(value) { const m = String(value || '').match(/^(\d{4})[-/年](\d{1,2})[-/月](\d{1,2})/); return m ? m[1] + '-' + ('0' + m[2]).slice(-2) + '-' + ('0' + m[3]).slice(-2) : ''; }
+    function formatCleanDateRange(raw) {
+      return String(raw || '').split('~').map(function(part) {
+        const s = part.trim();
+        if (!s) return '';
+        if (/^\d{4}[-/]\d{1,2}[-/]\d{1,2}$/.test(s)) return s;
+        const d = new Date(s);
+        if (!isNaN(d.getTime())) {
+          return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
+        }
+        return s;
+      }).filter(Boolean).join(' ～ ');
+    }
+    function asDateInput(value) {
+      const clean = formatCleanDateRange(value);
+      const m = clean.match(/^(\d{4})[-/年](\d{1,2})[-/月](\d{1,2})/);
+      return m ? m[1] + '-' + ('0' + m[2]).slice(-2) + '-' + ('0' + m[3]).slice(-2) : '';
+    }
     function todayISO() { const n = new Date(); return n.getFullYear() + '-' + ('0' + (n.getMonth() + 1)).slice(-2) + '-' + ('0' + n.getDate()).slice(-2); }
     function esc(value) { return String(value == null ? '' : value).replace(/[&<>"']/g, function(ch) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]; }); }
     function openModal(id) { document.getElementById(id).classList.add('open'); document.body.style.overflow = 'hidden'; }
