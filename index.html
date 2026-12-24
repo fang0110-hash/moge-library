@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#f7f1e7" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <title>墨閣書齋 · 藏書閱讀紀錄</title>
+  <title>墨閣書齋</title>
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/png" href="./icon.png?v=3" />
   <link rel="apple-touch-icon" href="./icon.png?v=3" />
@@ -635,6 +635,54 @@
     }
     .toast.show { transform: translate(-50%, 0); opacity: 1; }
 
+    /* 授權提醒橫幅與步驟清單 */
+    .auth-banner {
+      display: none;
+      margin-top: 12px;
+      padding: 12px 16px;
+      border-radius: 16px;
+      background: rgba(201, 107, 118, 0.14);
+      border: 1px solid rgba(184, 92, 103, 0.45);
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 13px;
+      color: #6b2b34;
+    }
+    .auth-banner.show { display: flex; }
+    .auth-steps {
+      list-style: none;
+      padding: 0;
+      margin: 12px 0;
+      display: grid;
+      gap: 10px;
+    }
+    .auth-steps li {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      padding: 10px 12px;
+      border-radius: 14px;
+      background: rgba(248, 240, 228, 0.85);
+      border: 1px solid var(--border);
+      font-size: 13px;
+      line-height: 1.55;
+    }
+    .auth-step-num {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #c96b76, #a84e5a);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
     @media (max-width: 640px) {
       .form-grid { grid-template-columns: 1fr; }
       .books-grid { grid-template-columns: 1fr; }
@@ -659,6 +707,15 @@
       </div>
       <button class="primary-btn" onclick="openBookModal()">＋ 新增書目</button>
     </header>
+
+    <!-- 雲端授權異常提醒橫幅 -->
+    <div id="authBanner" class="auth-banner" role="alert">
+      <span id="authBannerText">⚠️ 偵測到 Google 試算表連線或授權異常，請確認已部署並設為「所有人」存取。</span>
+      <div style="display:flex; gap:6px; align-items:center;">
+        <button class="primary-btn" style="padding:6px 14px; font-size:12px;" onclick="openAuthModal()">查看授權步驟</button>
+        <button class="mini-btn" onclick="dismissAuthBanner()">暫時關閉</button>
+      </div>
+    </div>
 
     <!-- 1. 藏書閣主視圖 -->
     <section id="view-shelf" class="view-section active">
@@ -765,6 +822,7 @@
             <input id="gasUrlInput" class="input" type="url" style="flex:1; min-width:240px;" placeholder="https://script.google.com/macros/s/....../exec" />
             <button class="primary-btn" onclick="saveAndTestGasUrl()">🔄 儲存並重新連線</button>
             <button class="quiet-btn" onclick="resetGasUrl()">恢復預設</button>
+            <button class="quiet-btn" onclick="openAuthModal()">🛡 授權教學步驟</button>
           </div>
           <div id="gasStatusText" style="font-size:12.5px; color:var(--muted);">連線狀態：準備檢查中…</div>
         </div>
@@ -922,11 +980,43 @@
 
   <div id="toast" class="toast"></div>
 
+  <!-- Google 雲端授權與部署提醒彈窗 -->
+  <div id="authModal" class="modal-backdrop" onclick="if(event.target===this) closeAuthModal()">
+    <div class="modal-box">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+        <h3 style="margin:0; font-family:'Noto Serif TC', serif;">🛡 Google 雲端授權與部署提醒</h3>
+        <button class="mini-btn" onclick="closeAuthModal()">✕ 關閉</button>
+      </div>
+      <div id="authErrorDetail" style="display:none; margin-top:12px; padding:10px 12px; border-radius:12px; background:rgba(184,92,103,0.12); border:1px solid rgba(184,92,103,0.35); color:#8e3540; font-size:12.5px; line-height:1.5;"></div>
+      <p style="font-size:13px; color:var(--muted); margin:12px 0 6px; line-height:1.6;">
+        當首次發布或在 Google Apps Script 更新程式碼後，必須建立新版本並完成帳號授權，前端才能正常讀取與寫入「閱讀紀錄」試算表。
+      </p>
+      <ol class="auth-steps">
+        <li><span class="auth-step-num">1</span><div>開啟「墨閣書齋」的 Google Apps Script → 點右上角 <b>「部署」→「管理部署作業」</b>。</div></li>
+        <li><span class="auth-step-num">2</span><div>點右上角 <b>鉛筆圖示（編輯）</b> →「版本」下拉選擇 <b>「新版本」</b>（網址維持不變）。</div></li>
+        <li><span class="auth-step-num">3</span><div>確認 <b>「執行身分：我」</b>，並將 <b>「誰可以存取」</b> 設為 <b>「所有人」</b>。</div></li>
+        <li><span class="auth-step-num">4</span><div>按 <b>「部署」</b> → 若跳出權限審查點 <b>「授予存取權」</b> → 選你的帳號 → <b>「進階」→「前往…（不安全）」→「允許」</b>。</div></li>
+      </ol>
+      <label style="display:flex; align-items:center; gap:8px; font-size:12.5px; color:var(--muted); cursor:pointer; margin:10px 0 14px;">
+        <input type="checkbox" id="hideAuthTodayChk" onchange="toggleHideAuthToday()" />
+        <span>今日不再自動彈出此提醒（仍可從「⚙️ 設定」隨時開啟）</span>
+      </label>
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px;">
+        <button type="button" class="quiet-btn" onclick="copyCurrentGasUrl()">📋 複製 API 網址</button>
+        <div style="display:flex; gap:8px;">
+          <button type="button" class="quiet-btn" onclick="closeAuthModal()">關閉</button>
+          <button type="button" class="primary-btn" onclick="closeAuthModal(); loadBooks();">🔄 重新測試連線</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <script>
     const DEFAULT_GAS_URL = 'https://script.google.com/macros/s/AKfycbzY7opETZTaf5ocg3u_QkLQT7N6SQIuZ42tXooeU5_nZfc5S7kDR3Ma87Z7nKjeaPXzGw/exec';
     const GAS_STORAGE_KEY = 'moge_custom_gas_url_v1';
     const HERO_BG_KEY = 'moge_hero_bg_data_v1';
     const HERO_OPACITY_KEY = 'moge_hero_bg_opacity_v1';
+    const AUTH_HIDE_KEY = 'moge_auth_hide_date_v1';
 
     let GAS_URL = DEFAULT_GAS_URL;
     let allBooks = [];
@@ -1048,10 +1138,65 @@
 
     function updateGasStatus(ok, msg) {
       const el = document.getElementById('gasStatusText');
-      if (!el) return;
-      el.innerHTML = ok
-        ? `<span style="color:#3d7a68; font-weight:600;">● 已成功連線試算表</span>（${escapeHtml(msg)}）`
-        : `<span style="color:#b84a58; font-weight:600;">● 連線異常</span>：${escapeHtml(msg)}`;
+      if (el) {
+        el.innerHTML = ok
+          ? `<span style="color:#3d7a68; font-weight:600;">● 已成功連線試算表</span>（${escapeHtml(msg)}）`
+          : `<span style="color:#b84a58; font-weight:600;">● 連線或授權異常</span>：${escapeHtml(msg)}`;
+      }
+      const banner = document.getElementById('authBanner');
+      const bannerText = document.getElementById('authBannerText');
+      const detail = document.getElementById('authErrorDetail');
+      if (ok) {
+        if (banner) banner.classList.remove('show');
+        if (detail) { detail.style.display = 'none'; detail.textContent = ''; }
+      } else {
+        if (bannerText) bannerText.textContent = '⚠️ 雲端授權或連線異常：' + msg;
+        if (banner) banner.classList.add('show');
+        if (detail) { detail.style.display = 'block'; detail.textContent = '偵測到錯誤：' + msg; }
+        const today = new Date().toISOString().slice(0, 10);
+        try {
+          if (localStorage.getItem(AUTH_HIDE_KEY) !== today) {
+            openAuthModal();
+          }
+        } catch (e) {}
+      }
+    }
+
+    function openAuthModal() {
+      const today = new Date().toISOString().slice(0, 10);
+      const chk = document.getElementById('hideAuthTodayChk');
+      try { if (chk) chk.checked = localStorage.getItem(AUTH_HIDE_KEY) === today; } catch (e) {}
+      const modal = document.getElementById('authModal');
+      if (modal) modal.classList.add('open');
+    }
+
+    function closeAuthModal() {
+      const modal = document.getElementById('authModal');
+      if (modal) modal.classList.remove('open');
+    }
+
+    function dismissAuthBanner() {
+      const banner = document.getElementById('authBanner');
+      if (banner) banner.classList.remove('show');
+    }
+
+    function toggleHideAuthToday() {
+      const chk = document.getElementById('hideAuthTodayChk');
+      const today = new Date().toISOString().slice(0, 10);
+      try {
+        if (chk && chk.checked) localStorage.setItem(AUTH_HIDE_KEY, today);
+        else localStorage.removeItem(AUTH_HIDE_KEY);
+      } catch (e) {}
+    }
+
+    function copyCurrentGasUrl() {
+      const ta = document.createElement('textarea');
+      ta.value = GAS_URL;
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+      showToast('已複製 GAS 網址');
     }
 
     async function loadBooks() {
