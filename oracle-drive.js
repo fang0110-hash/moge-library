@@ -53,6 +53,26 @@ let driveBooks = null;
     '別急著看評價，先讓第一頁自己說服你。'
   ];
 
+  // 先用 fetch，失敗時改用 JSONP（和藏書閣的備援方式相同）
+  async function loadDriveList() {
+    const url = `${GAS_URL}?action=listDriveBooks&_t=${Date.now()}`;
+    try {
+      return await (await fetch(url)).json();
+    } catch (e) {
+      return new Promise((resolve, reject) => {
+        const name = 'mogeDrive_' + Date.now();
+        const script = document.createElement('script');
+        const done = () => { clearTimeout(timer); script.remove(); window[name] = () => {}; };
+        const fail = () => { done(); reject(new Error('Apps Script 沒有回傳清單，請直接開啟 /exec?action=listDriveBooks 查看錯誤')); };
+        const timer = setTimeout(fail, 90000);
+        window[name] = res => { done(); resolve(res); };
+        script.onerror = fail;
+        script.src = url + '&callback=' + name;
+        document.body.appendChild(script);
+      });
+    }
+  }
+
   // 覆蓋原本的 drawOracleBooks
   async function drawOracleBooks() {
     const grid = document.getElementById('oracleGrid');
@@ -65,7 +85,7 @@ let driveBooks = null;
       if (!driveBooks) {
         note('正在打開雲端寶庫…');
         try {
-          const res = await (await fetch(`${GAS_URL}?action=listDriveBooks&_t=${Date.now()}`)).json();
+          const res = await loadDriveList();
           if (!res.success || !Array.isArray(res.data) || res.data.some(b => !b.url)) {
             throw new Error(res.error || '請確認 GAS 已加入新程式並部署新版本');
           }
@@ -74,6 +94,10 @@ let driveBooks = null;
           note('讀取雲端資料夾失敗：' + err.message);
           return;
         }
+      }
+      if (!allBooks.length) {
+        note('閱讀紀錄還沒載入完成，請到藏書閣按「重新整理」後再抽一次。');
+        return;
       }
       // 排除書櫃裡已登記的書，以及按過「看過了」的書
       const known = allBooks.map(x => cleanName(x.title))
