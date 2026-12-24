@@ -1,4 +1,4 @@
-const CACHE_NAME = 'moge-library-v22';
+const CACHE_NAME = 'moge-library-v23';
 const ASSETS = [
   './',
   './index.html',
@@ -23,7 +23,10 @@ self.addEventListener('activate', (event) => {
 });
 
 self.addEventListener('fetch', (event) => {
-  if (event.request.method !== 'GET') return;
+  // 只快取同網域的靜態檔案，排除 Google Apps Script API 等跨網域請求
+  if (event.request.method !== 'GET' || !event.request.url.startsWith(self.location.origin)) {
+    return;
+  }
   event.respondWith(
     fetch(event.request)
       .then((res) => {
