@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#f7f1e7" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <title>墨閣書齋</title>
+  <title>墨閣書齋 · 藏書閱讀紀錄</title>
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/png" href="./icon.png?v=3" />
   <link rel="apple-touch-icon" href="./icon.png?v=3" />
@@ -1232,7 +1232,7 @@
           if (countText) countText.textContent = '⚠️ 資料庫連線逾時，請至右下角「⚙️ 設定」檢查 GAS 網址';
           showToast('資料庫連線逾時，請至「設定」確認 GAS 網址');
         }
-      }, 10000);
+      }, 25000);
 
       window[cbName] = (res) => {
         clearTimeout(timer);
