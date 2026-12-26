@@ -1,9 +1,10 @@
+```html
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#f7f1e7" />
+  <meta name="theme-color" content="#f6f1e8" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <title>墨閣書齋 · 藏書閱讀紀錄</title>
@@ -12,40 +13,59 @@
   <link rel="apple-touch-icon" href="./icon.png?v=3" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Noto+Sans+TC:wght@300;400;500;600;700&family=Noto+Serif+TC:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
+    /* ==========================================================================
+       墨閣書齋 · 宋式極簡 × 精裝書卷高級感視覺系統
+       ========================================================================== */
     :root {
-      --bg-ink: #f7f1e7;
-      --paper-card: rgba(255, 251, 245, 0.80);
-      --paper-soft: rgba(248, 240, 228, 0.88);
-      --border: rgba(168, 128, 114, 0.24);
-      --border-strong: rgba(188, 108, 116, 0.44);
-      --text: #3a2f2d;
-      --muted: #7c6b66;
-      --gold: #a66253;
-      --gold-strong: #c86d77;
-      --peach: #e58e98;
-      --sage: #5c7d74;
-      --slate: #5c7080;
-      --rose: #b85c67;
-      --violet: #7b6c88;
-      --shadow: 0 14px 34px rgba(92, 66, 60, 0.10);
-      --radius-lg: 24px;
-      --radius-md: 18px;
+      --bg-paper: #f6f1e8;
+      --bg-paper-deep: #ede4d6;
+      --surface: rgba(255, 253, 249, 0.88);
+      --surface-solid: #fffdf9;
+      --surface-tint: rgba(245, 238, 227, 0.72);
+      --ink-900: #231b19;     /* 松煙深墨 */
+      --ink-700: #463834;     /* 濃墨正文 */
+      --ink-500: #7c6b63;     /* 淡墨次要 */
+      --ink-300: #b0a096;     /* 淺墨註記 */
+      --cinnabar: #9e3b46;    /* 硃砂印泥 */
+      --cinnabar-soft: rgba(158, 59, 70, 0.10);
+      --bronze: #9e7350;      /* 古銅燙金 */
+      --bronze-soft: rgba(158, 115, 80, 0.14);
+      --celadon: #42665c;     /* 青瓷黛綠 */
+      --celadon-soft: rgba(66, 102, 92, 0.11);
+      --indigo: #465a6e;      /* 遠山石青 */
+      --indigo-soft: rgba(70, 90, 110, 0.11);
+      --hairline: rgba(128, 102, 86, 0.18);
+      --hairline-strong: rgba(158, 59, 70, 0.34);
+      --shadow-soft: 0 10px 30px rgba(45, 31, 25, 0.06), 0 1px 3px rgba(45, 31, 25, 0.04);
+      --shadow-hover: 0 18px 42px rgba(45, 31, 25, 0.10), 0 2px 6px rgba(158, 59, 70, 0.06);
+      --shadow-float: 0 16px 40px rgba(26, 18, 16, 0.24);
+      --radius-xl: 24px;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --font-serif: 'Noto Serif TC', serif;
+      --font-kai: 'LXGW WenKai TC', 'Noto Serif TC', serif;
+      --font-sans: 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
     }
 
-    * { box-sizing: border-box; }
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
     html, body {
       margin: 0;
       padding: 0;
       min-height: 100%;
-      color: var(--text);
-      font-family: 'Noto Sans TC', sans-serif;
-      background-color: var(--bg-ink);
+      color: var(--ink-900);
+      font-family: var(--font-sans);
+      background-color: var(--bg-paper);
       overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
     }
 
-    /* 第一層：十里桃花 × 彩墨遠山 × 宣紙暗紋底圖 */
+    /* 第一層：宣紙微紋 × 淡雅十里桃花彩墨遠山底圖 */
     body::before {
       content: "";
       position: fixed;
@@ -53,9 +73,9 @@
       pointer-events: none;
       z-index: 0;
       background-image:
-        radial-gradient(circle at 85% 12%, rgba(244, 172, 183, 0.28), transparent 46%),
-        radial-gradient(circle at 15% 85%, rgba(132, 174, 162, 0.22), transparent 50%),
-        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 900' preserveAspectRatio='xMidYMid slice'%3E%3Cdefs%3E%3ClinearGradient id='sky' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%23fcf7ef'/%3E%3Cstop offset='55%25' stop-color='%23f6ece0'/%3E%3Cstop offset='100%25' stop-color='%23eadfd0'/%3E%3C/linearGradient%3E%3ClinearGradient id='m1' x1='0' y1='0' x2='1' y2='0'%3E%3Cstop offset='0%25' stop-color='%239ab8b0' stop-opacity='0.34'/%3E%3Cstop offset='50%25' stop-color='%23e2a79a' stop-opacity='0.28'/%3E%3Cstop offset='100%25' stop-color='%238ba7b8' stop-opacity='0.36'/%3E%3C/linearGradient%3E%3ClinearGradient id='m2' x1='0' y1='0' x2='1' y2='0'%3E%3Cstop offset='0%25' stop-color='%236d948b' stop-opacity='0.32'/%3E%3Cstop offset='60%25' stop-color='%23b58da6' stop-opacity='0.24'/%3E%3Cstop offset='100%25' stop-color='%23648296' stop-opacity='0.35'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='1440' height='900' fill='url(%23sky)'/%3E%3Cg opacity='0.14' stroke='%239e8674' stroke-width='0.6'%3E%3Cpath d='M0 120 H1440 M0 280 H1440 M0 460 H1440 M0 640 H1440 M0 810 H1440' stroke-dasharray='4 12'/%3E%3C/g%3E%3Cpath d='M0 670 Q210 530 430 620 T890 560 T1440 610 L1440 900 L0 900 Z' fill='url(%23m1)'/%3E%3Cpath d='M0 740 Q320 610 640 700 T1180 630 T1440 690 L1440 900 L0 900 Z' fill='url(%23m2)'/%3E%3Cg fill='none' stroke='%236b4c47' stroke-linecap='round'%3E%3Cpath d='M1455 35 C1320 90, 1210 155, 1060 190' stroke-width='7' opacity='0.78'/%3E%3Cpath d='M1290 105 C1220 65, 1150 55, 1085 68' stroke-width='4' opacity='0.7'/%3E%3Cpath d='M1210 145 C1155 185, 1100 225, 1030 245' stroke-width='3.5' opacity='0.68'/%3E%3C/g%3E%3Cg fill='%23ea8c9a'%3E%3Ccircle cx='1060' cy='190' r='11' opacity='0.85'/%3E%3Ccircle cx='1073' cy='183' r='8' fill='%23f6b8c1'/%3E%3Ccircle cx='1145' cy='158' r='13' opacity='0.88'/%3E%3Ccircle cx='1162' cy='148' r='9' fill='%23fbd0d6'/%3E%3Ccircle cx='1235' cy='122' r='14' opacity='0.82'/%3E%3Ccircle cx='1310' cy='92' r='12' fill='%23f4a7b3'/%3E%3Ccircle cx='1085' cy='68' r='10' opacity='0.82'/%3E%3Ccircle cx='1150' cy='58' r='9' fill='%23f8c2ca'/%3E%3Ccircle cx='1030' cy='245' r='10' opacity='0.8'/%3E%3Cellipse cx='980' cy='280' rx='7' ry='4' transform='rotate(28 980 280)' opacity='0.65'/%3E%3Cellipse cx='1120' cy='310' rx='6' ry='3.5' transform='rotate(-22 1120 310)' opacity='0.6'/%3E%3Cellipse cx='890' cy='210' rx='6' ry='3.5' transform='rotate(40 890 210)' opacity='0.55'/%3E%3Cellipse cx='1260' cy='260' rx='7' ry='4' transform='rotate(-35 1260 260)' opacity='0.62'/%3E%3C/g%3E%3C/svg%3E");
+        radial-gradient(ellipse 60% 45% at 88% 8%, rgba(226, 152, 162, 0.18), transparent 65%),
+        radial-gradient(ellipse 55% 45% at 10% 88%, rgba(122, 162, 150, 0.14), transparent 65%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 900' preserveAspectRatio='xMidYMid slice'%3E%3Cdefs%3E%3ClinearGradient id='sky' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%23faf6ef'/%3E%3Cstop offset='60%25' stop-color='%23f4ece0'/%3E%3Cstop offset='100%25' stop-color='%23e9dfd0'/%3E%3C/linearGradient%3E%3ClinearGradient id='m1' x1='0' y1='0' x2='1' y2='0'%3E%3Cstop offset='0%25' stop-color='%238aa89f' stop-opacity='0.22'/%3E%3Cstop offset='50%25' stop-color='%23d8a397' stop-opacity='0.18'/%3E%3Cstop offset='100%25' stop-color='%237e99ab' stop-opacity='0.24'/%3E%3C/linearGradient%3E%3ClinearGradient id='m2' x1='0' y1='0' x2='1' y2='0'%3E%3Cstop offset='0%25' stop-color='%23658a81' stop-opacity='0.20'/%3E%3Cstop offset='60%25' stop-color='%23a68299' stop-opacity='0.15'/%3E%3Cstop offset='100%25' stop-color='%235a778a' stop-opacity='0.22'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='1440' height='900' fill='url(%23sky)'/%3E%3Cpath d='M0 680 Q240 550 470 630 T920 570 T1440 620 L1440 900 L0 900 Z' fill='url(%23m1)'/%3E%3Cpath d='M0 760 Q340 640 660 720 T1200 650 T1440 710 L1440 900 L0 900 Z' fill='url(%23m2)'/%3E%3Cg fill='none' stroke='%236d504a' stroke-linecap='round' opacity='0.52'%3E%3Cpath d='M1455 30 C1310 95, 1195 160, 1055 190' stroke-width='5.5'/%3E%3Cpath d='M1290 105 C1220 65, 1150 58, 1085 70' stroke-width='3'/%3E%3Cpath d='M1210 148 C1155 188, 1100 225, 1030 245' stroke-width='2.5'/%3E%3C/g%3E%3Cg fill='%23d88390' opacity='0.65'%3E%3Ccircle cx='1060' cy='190' r='9'/%3E%3Ccircle cx='1145' cy='158' r='10'/%3E%3Ccircle cx='1235' cy='122' r='11'/%3E%3Ccircle cx='1310' cy='92' r='9'/%3E%3Ccircle cx='1085' cy='70' r='8'/%3E%3Ccircle cx='1030' cy='245' r='8'/%3E%3Cellipse cx='980' cy='280' rx='5.5' ry='3' transform='rotate(28 980 280)' opacity='0.55'/%3E%3Cellipse cx='1120' cy='310' rx='5' ry='2.8' transform='rotate(-22 1120 310)' opacity='0.5'/%3E%3C/g%3E%3C/svg%3E");
       background-size: cover;
       background-position: center;
     }
@@ -68,9 +88,9 @@
       z-index: 1;
       background-image: url('./bg-hero.jpg?v=2'), url('./icon.png?v=2');
       background-size: cover;
-      background-position: center 22%;
+      background-position: center 20%;
       background-repeat: no-repeat;
-      opacity: 0.30;
+      opacity: 0.24;
       transition: opacity 0.35s ease;
       mix-blend-mode: multiply;
     }
@@ -78,48 +98,50 @@
     .app-shell {
       position: relative;
       z-index: 2;
-      max-width: 1120px;
+      max-width: 1160px;
       margin: 0 auto;
-      padding: 14px 16px 110px;
+      padding: 18px 18px 118px;
     }
 
-    /* 精簡頂部標題列 */
+    /* ==========================================================================
+       頂部精簡題頭（Editorial Header）
+       ========================================================================== */
     .topbar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      padding: 12px 16px;
-      background: var(--paper-card);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      box-shadow: var(--shadow);
+      gap: 14px;
+      padding: 14px 20px;
+      background: var(--surface);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-soft);
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 14px;
       min-width: 0;
     }
 
     .seal {
       width: 44px;
       height: 44px;
-      border-radius: 13px;
+      border-radius: 12px;
       overflow: hidden;
       flex-shrink: 0;
       display: grid;
       place-items: center;
-      background: linear-gradient(145deg, #b84a58, #8e3540);
-      color: #fff8f0;
-      font-family: 'Noto Serif TC', serif;
+      background: linear-gradient(155deg, #a83c48, #7e2832);
+      color: #fffaf5;
+      font-family: var(--font-serif);
       font-weight: 700;
       font-size: 20px;
-      border: 1.5px solid rgba(184, 92, 103, 0.45);
-      box-shadow: 0 4px 12px rgba(142, 53, 64, 0.22);
+      border: 1.5px solid rgba(158, 59, 70, 0.35);
+      box-shadow: 0 6px 16px rgba(126, 40, 50, 0.22), inset 0 0 0 2px rgba(255, 250, 245, 0.22);
     }
     .seal img {
       width: 100%;
@@ -130,208 +152,320 @@
 
     .brand-title {
       margin: 0;
-      font-family: 'LXGW WenKai TC', 'Noto Serif TC', serif;
-      font-size: clamp(21px, 5.5vw, 26px);
+      font-family: var(--font-kai);
+      font-size: clamp(21px, 4.8vw, 26px);
       font-weight: 700;
-      letter-spacing: 0.10em;
+      letter-spacing: 0.14em;
       line-height: 1.15;
-      color: #362523;
-      white-space: nowrap;
-    }
-    .brand-sub {
-      margin: 4px 0 0;
-      font-family: 'Noto Serif TC', serif;
-      font-size: clamp(10.5px, 2.8vw, 12.5px);
-      color: var(--muted);
-      letter-spacing: 0.02em;
+      color: var(--ink-900);
       white-space: nowrap;
     }
 
-    /* 按鈕與輸入元件 */
+    .brand-sub {
+      margin: 4px 0 0;
+      font-family: var(--font-serif);
+      font-size: clamp(10.5px, 2.5vw, 12px);
+      color: var(--ink-500);
+      letter-spacing: 0.08em;
+      white-space: nowrap;
+    }
+
+    /* ==========================================================================
+       按鈕與表單元件（克制高級感）
+       ========================================================================== */
     button, input, select, textarea { font-family: inherit; }
 
     .primary-btn {
-      border: none;
+      border: 1px solid rgba(126, 40, 50, 0.25);
       border-radius: 999px;
-      padding: 10px 18px;
-      font-size: 13.5px;
-      font-weight: 600;
-      color: #fffaf5;
-      background: linear-gradient(135deg, #c96b76, #a84e5a);
-      box-shadow: 0 6px 16px rgba(168, 78, 90, 0.26);
+      padding: 10px 20px;
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      color: #fffcf8;
+      background: linear-gradient(145deg, #aa424e, #892e39);
+      box-shadow: 0 6px 18px rgba(137, 46, 57, 0.24);
       cursor: pointer;
       white-space: nowrap;
-      transition: transform 0.16s ease, box-shadow 0.16s ease;
+      transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .primary-btn:hover { transform: translateY(-1px); box-shadow: 0 8px 20px rgba(168, 78, 90, 0.32); }
+    .primary-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 10px 24px rgba(137, 46, 57, 0.32);
+      background: linear-gradient(145deg, #b54754, #94323e);
+    }
     .primary-btn:active { transform: scale(0.98); }
 
     .quiet-btn {
-      border: 1px solid var(--border-strong);
+      border: 1px solid var(--hairline);
       border-radius: 999px;
-      padding: 8px 14px;
-      font-size: 13px;
+      padding: 8px 15px;
+      font-size: 12.5px;
       font-weight: 500;
-      color: var(--text);
-      background: rgba(255, 252, 247, 0.85);
+      letter-spacing: 0.04em;
+      color: var(--ink-700);
+      background: rgba(255, 253, 249, 0.82);
       cursor: pointer;
-      transition: all 0.16s ease;
+      transition: all 0.18s ease;
       white-space: nowrap;
     }
-    .quiet-btn:hover { background: #fff; border-color: var(--gold-strong); color: #8e3540; }
+    .quiet-btn:hover {
+      background: #ffffff;
+      border-color: var(--bronze);
+      color: var(--ink-900);
+    }
     .quiet-btn.active {
-      background: rgba(201, 107, 118, 0.14);
-      border-color: var(--gold-strong);
-      color: #8e3540;
-      font-weight: 600;
+      background: var(--ink-900);
+      border-color: var(--ink-900);
+      color: #faf6ef;
+      font-weight: 500;
     }
 
     .input, .select, .textarea {
       width: 100%;
-      padding: 10px 14px;
-      border-radius: 14px;
-      border: 1px solid var(--border);
-      background: rgba(255, 253, 249, 0.92);
-      color: var(--text);
+      padding: 11px 15px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--hairline);
+      background: rgba(255, 253, 249, 0.94);
+      color: var(--ink-900);
       font-size: 13.5px;
       outline: none;
-      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
     }
+    .input::placeholder, .textarea::placeholder { color: var(--ink-300); }
     .input:focus, .select:focus, .textarea:focus {
-      border-color: var(--gold-strong);
-      box-shadow: 0 0 0 3px rgba(200, 109, 119, 0.14);
+      background: #ffffff;
+      border-color: var(--bronze);
+      box-shadow: 0 0 0 3px rgba(158, 115, 80, 0.14);
     }
+    .textarea { line-height: 1.75; resize: vertical; }
 
     /* 視圖切換區 */
-    .view-section { display: none; margin-top: 14px; animation: fadeIn 0.24s ease; }
+    .view-section { display: none; margin-top: 16px; animation: fadeUp 0.28s cubic-bezier(0.22, 1, 0.36, 1); }
     .view-section.active { display: block; }
-    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
 
-    /* Hero 與林郁芳藏頭詩 */
+    /* ==========================================================================
+       卷首 Hero 區塊（書卷扉頁質感）
+       ========================================================================== */
     .hero {
+      position: relative;
       display: flex;
       flex-wrap: wrap;
       align-items: flex-end;
       justify-content: space-between;
-      gap: 12px;
-      padding: 18px 20px;
-      background: var(--paper-card);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      box-shadow: var(--shadow);
+      gap: 16px;
+      padding: 24px 26px;
+      background: var(--surface);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-soft);
+      overflow: hidden;
+    }
+
+    /* 卷首極細裝飾雙框線 */
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 6px;
+      border: 1px solid rgba(158, 115, 80, 0.14);
+      border-radius: calc(var(--radius-xl) - 5px);
+      pointer-events: none;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      color: var(--bronze);
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+    .hero-eyebrow::before {
+      content: "";
+      width: 18px;
+      height: 1px;
+      background: var(--bronze);
     }
 
     .acrostic-poem {
       display: flex;
-      flex-wrap: nowrap;
+      flex-wrap: wrap;
       align-items: center;
-      gap: 4px;
-      font-family: 'Noto Serif TC', serif;
-      font-size: clamp(10.5px, 2.95vw, 13.5px);
-      color: #6e4742;
-      letter-spacing: 0.02em;
-      line-height: 1.6;
-      white-space: nowrap;
+      gap: 2px 6px;
+      font-family: var(--font-serif);
+      font-size: clamp(12px, 2.9vw, 13.5px);
+      color: var(--ink-500);
+      letter-spacing: 0.08em;
+      line-height: 1.75;
+    }
+    .acrostic-poem b {
+      color: var(--cinnabar);
+      font-weight: 600;
     }
 
     .hero h2 {
-      margin: 6px 0 0;
-      font-family: 'Noto Serif TC', serif;
-      font-size: clamp(20px, 3.6vw, 27px);
-      letter-spacing: 0.04em;
-      color: #362523;
+      margin: 8px 0 0;
+      font-family: var(--font-serif);
+      font-size: clamp(22px, 3.6vw, 28px);
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: var(--ink-900);
     }
 
-    .hero-actions {
+    .hero-metrics {
       display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
       align-items: center;
+      gap: 18px;
+      padding: 10px 18px;
+      border-radius: 16px;
+      background: var(--surface-tint);
+      border: 1px solid var(--hairline);
+    }
+    .hero-metric {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-width: 56px;
+    }
+    .hero-metric .num {
+      font-family: var(--font-serif);
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--ink-900);
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+    }
+    .hero-metric .lbl {
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      color: var(--ink-500);
+      margin-top: 3px;
+    }
+    .hero-divider {
+      width: 1px;
+      height: 28px;
+      background: var(--hairline);
     }
 
-    .stat-chip {
-      padding: 6px 12px;
-      border-radius: 999px;
-      font-size: 12.5px;
-      background: var(--paper-soft);
-      border: 1px solid var(--border);
-      color: var(--muted);
-    }
-    .stat-chip b { color: #8e3540; font-size: 14px; }
-
-    /* 搜尋與可折疊篩選面板 */
+    /* ==========================================================================
+       搜尋與篩選控制列
+       ========================================================================== */
     .panel {
-      margin-top: 14px;
-      padding: 16px 18px;
-      background: var(--paper-card);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      box-shadow: var(--shadow);
+      margin-top: 16px;
+      padding: 18px 20px;
+      background: var(--surface);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-soft);
     }
 
     .search-bar-row {
       display: flex;
-      gap: 8px;
+      gap: 10px;
       align-items: center;
+    }
+
+    .search-input-wrap {
+      position: relative;
+      flex: 1;
+    }
+    .search-input-wrap svg {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 16px;
+      height: 16px;
+      color: var(--ink-300);
+      pointer-events: none;
+    }
+    .search-input-wrap .input {
+      padding-left: 40px;
     }
 
     .filter-toggle-btn {
       position: relative;
       display: inline-flex;
       align-items: center;
-      gap: 5px;
+      gap: 6px;
+      padding: 10px 16px;
     }
     .filter-dot {
       display: none;
-      width: 7px;
-      height: 7px;
+      width: 6px;
+      height: 6px;
       border-radius: 50%;
-      background: #c94a5a;
+      background: var(--cinnabar);
     }
     .filter-toggle-btn.has-filter .filter-dot { display: inline-block; }
 
     .collapsible-filters {
       display: none;
-      margin-top: 14px;
-      padding-top: 14px;
-      border-top: 1px dashed var(--border);
-      animation: fadeIn 0.2s ease;
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid var(--hairline);
+      animation: fadeUp 0.2s ease;
     }
     .collapsible-filters.open { display: block; }
 
     .status-pills {
       display: flex;
       flex-wrap: wrap;
-      gap: 7px;
-      margin-bottom: 12px;
+      gap: 8px;
+      margin-bottom: 14px;
     }
 
     .filter-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
-      gap: 8px;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
       align-items: center;
     }
 
     .result-bar {
       display: flex;
+      flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      margin-top: 12px;
-      font-size: 12.5px;
-      color: var(--muted);
+      gap: 8px;
+      margin-top: 14px;
+      font-size: 12px;
+      letter-spacing: 0.04em;
+      color: var(--ink-500);
     }
 
-    /* 書籍卡片網格 */
+    .preview-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--bronze-soft);
+      color: var(--bronze);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+    }
+
+    /* ==========================================================================
+       高級感藏書卡片（精裝書冊排版 + 專屬小說文案區塊）
+       ========================================================================== */
     .books-grid {
-      margin-top: 14px;
+      margin-top: 18px;
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-      gap: 14px;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 18px;
     }
 
     .book-card {
@@ -339,107 +473,206 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 12px;
-      padding: 18px;
-      background: var(--paper-card);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      box-shadow: var(--shadow);
-      transition: transform 0.18s ease, border-color 0.18s ease;
+      gap: 16px;
+      padding: 22px 22px 18px;
+      background: var(--surface);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-soft);
+      transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.26s ease, border-color 0.26s ease;
     }
+
+    /* 左側裝幀書脊細線 */
+    .book-card::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 18px;
+      bottom: 18px;
+      width: 3px;
+      border-radius: 0 3px 3px 0;
+      background: linear-gradient(180deg, var(--bronze), rgba(158, 115, 80, 0.18));
+      opacity: 0.65;
+      transition: opacity 0.25s ease, background 0.25s ease;
+    }
+
     .book-card:hover {
-      transform: translateY(-2px);
-      border-color: var(--border-strong);
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-hover);
+      border-color: rgba(158, 115, 80, 0.38);
+    }
+    .book-card:hover::before {
+      opacity: 1;
+      background: linear-gradient(180deg, var(--cinnabar), var(--bronze));
     }
 
     .book-top {
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
-      gap: 10px;
+      gap: 12px;
     }
 
     .book-title {
       margin: 0;
-      font-family: 'Noto Serif TC', serif;
-      font-size: 17px;
+      font-family: var(--font-serif);
+      font-size: 19px;
       font-weight: 700;
-      color: #2f201e;
-      line-height: 1.4;
+      letter-spacing: 0.05em;
+      color: var(--ink-900);
+      line-height: 1.38;
+      cursor: pointer;
+      transition: color 0.18s ease;
     }
-    .book-author {
-      margin: 4px 0 0;
-      font-size: 12.5px;
-      color: var(--muted);
-    }
+    .book-title:hover { color: var(--cinnabar); }
 
+    .book-meta-line {
+      margin: 6px 0 0;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.5px;
+      color: var(--ink-500);
+      letter-spacing: 0.03em;
+    }
+    .meta-dot { opacity: 0.45; }
+
+    /* 狀態印記 */
     .badge {
       padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 11.5px;
+      border-radius: 6px;
+      font-size: 11px;
       font-weight: 600;
+      letter-spacing: 0.1em;
       white-space: nowrap;
       flex-shrink: 0;
     }
-    .badge-reading { background: rgba(92, 125, 116, 0.15); color: #3c6358; border: 1px solid rgba(92, 125, 116, 0.3); }
-    .badge-done { background: rgba(184, 92, 103, 0.14); color: #963c47; border: 1px solid rgba(184, 92, 103, 0.3); }
-    .badge-todo { background: rgba(92, 112, 128, 0.14); color: #435666; border: 1px solid rgba(92, 112, 128, 0.3); }
-    .badge-reread { background: rgba(166, 98, 83, 0.15); color: #8a4b3d; border: 1px solid rgba(166, 98, 83, 0.3); }
-    .badge-drop { background: rgba(124, 107, 102, 0.14); color: #635450; border: 1px solid rgba(124, 107, 102, 0.28); }
+    .badge-reading { background: var(--celadon-soft); color: var(--celadon); border: 1px solid rgba(66, 102, 92, 0.24); }
+    .badge-done { background: var(--cinnabar-soft); color: var(--cinnabar); border: 1px solid rgba(158, 59, 70, 0.25); }
+    .badge-todo { background: var(--indigo-soft); color: var(--indigo); border: 1px solid rgba(70, 90, 110, 0.24); }
+    .badge-reread { background: var(--bronze-soft); color: var(--bronze); border: 1px solid rgba(158, 115, 80, 0.28); }
+    .badge-drop { background: rgba(124, 107, 99, 0.10); color: var(--ink-500); border: 1px solid rgba(124, 107, 99, 0.22); }
 
-    .meta-row {
+    .rating-stars {
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      color: var(--bronze);
+    }
+
+    .tags-row {
       display: flex;
       flex-wrap: wrap;
       gap: 6px;
-      font-size: 12px;
-      color: var(--muted);
+      margin-top: 10px;
     }
     .tag-pill {
       padding: 2px 9px;
       border-radius: 999px;
-      background: rgba(244, 232, 220, 0.9);
-      border: 1px solid rgba(168, 128, 114, 0.22);
-      color: #6b4c47;
-      font-size: 11.5px;
+      background: rgba(244, 237, 226, 0.85);
+      border: 1px solid rgba(158, 115, 80, 0.18);
+      color: var(--ink-700);
+      font-size: 11px;
+      letter-spacing: 0.04em;
     }
 
-    .book-notes {
+    /* 小說文案（簡介）專屬引文卷軸區塊 */
+    .synopsis-box {
+      position: relative;
+      margin-top: 14px;
+      padding: 13px 15px 12px 16px;
+      background: linear-gradient(180deg, rgba(247, 241, 232, 0.72), rgba(252, 248, 241, 0.45));
+      border-left: 2px solid var(--bronze);
+      border-radius: 0 10px 10px 0;
+      cursor: pointer;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+    .synopsis-box:hover {
+      background: linear-gradient(180deg, rgba(245, 236, 224, 0.92), rgba(252, 248, 241, 0.75));
+      border-left-color: var(--cinnabar);
+    }
+    .synopsis-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      color: var(--bronze);
+      margin-bottom: 6px;
+    }
+    .synopsis-more {
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      color: var(--cinnabar);
+      opacity: 0.85;
+    }
+    .synopsis-text {
       margin: 0;
-      font-size: 13px;
-      line-height: 1.6;
-      color: #4f3f3c;
+      font-family: var(--font-serif);
+      font-size: 13.2px;
+      line-height: 1.8;
+      color: var(--ink-700);
       display: -webkit-box;
       -webkit-line-clamp: 3;
       -webkit-box-orient: vertical;
       overflow: hidden;
+      text-align: justify;
     }
 
+    /* 讀後感小箋（次要層級，不搶文案風采） */
+    .note-strip {
+      margin-top: 10px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: rgba(158, 59, 70, 0.045);
+      border: 1px dashed rgba(158, 59, 70, 0.22);
+      font-size: 12px;
+      line-height: 1.6;
+      color: var(--ink-700);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .note-strip strong {
+      color: var(--cinnabar);
+      font-weight: 600;
+      margin-right: 4px;
+    }
+
+    /* 絲線感進度條 */
     .progress-wrap {
-      background: rgba(242, 231, 218, 0.75);
-      padding: 10px 12px;
-      border-radius: 13px;
-      border: 1px solid rgba(168, 128, 114, 0.18);
+      padding-top: 12px;
+      border-top: 1px solid var(--hairline);
     }
     .progress-head {
       display: flex;
       justify-content: space-between;
-      font-size: 12px;
-      color: var(--muted);
-      margin-bottom: 6px;
+      align-items: baseline;
+      font-size: 11.5px;
+      color: var(--ink-500);
+      margin-bottom: 7px;
+      font-variant-numeric: tabular-nums;
+    }
+    .progress-head b {
+      font-family: var(--font-serif);
+      font-size: 13px;
+      color: var(--ink-900);
     }
     .progress-bar {
-      height: 7px;
+      height: 3.5px;
       border-radius: 999px;
-      background: rgba(168, 128, 114, 0.18);
+      background: rgba(128, 102, 86, 0.15);
       overflow: hidden;
     }
     .progress-fill {
       height: 100%;
       border-radius: 999px;
-      background: linear-gradient(90deg, #e58e98, #b85c67);
-      transition: width 0.25s ease;
+      background: linear-gradient(90deg, var(--bronze), var(--cinnabar));
+      transition: width 0.3s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .card-actions {
@@ -448,136 +681,443 @@
       gap: 6px;
       justify-content: space-between;
       align-items: center;
-      padding-top: 4px;
+      margin-top: 12px;
     }
+
     .mini-btn {
-      padding: 5px 10px;
+      padding: 5px 11px;
       border-radius: 999px;
-      border: 1px solid var(--border);
+      border: 1px solid var(--hairline);
       background: rgba(255, 253, 249, 0.9);
-      color: var(--text);
-      font-size: 12px;
+      color: var(--ink-700);
+      font-size: 11.5px;
+      font-weight: 500;
+      letter-spacing: 0.03em;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .mini-btn:hover {
+      border-color: var(--bronze);
+      color: var(--ink-900);
+      background: #fff;
+    }
+    .mini-btn.accent {
+      border-color: rgba(158, 59, 70, 0.28);
+      color: var(--cinnabar);
+      background: rgba(158, 59, 70, 0.04);
+    }
+    .mini-btn.accent:hover {
+      background: var(--cinnabar);
+      color: #fff;
+      border-color: var(--cinnabar);
+    }
+
+    /* ==========================================================================
+       靈籤、統計與設定視圖
+       ========================================================================== */
+    .oracle-controls {
+      margin-top: 16px;
+      padding: 18px 20px;
+      background: var(--surface);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .oracle-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    /* 籤筒來源雙切換（雲端寶庫 × 藏書書櫃） */
+    .oracle-source-tabs {
+      display: inline-flex;
+      padding: 4px;
+      border-radius: 999px;
+      background: rgba(35, 27, 25, 0.06);
+      border: 1px solid var(--hairline);
+      gap: 4px;
+    }
+    .oracle-source-btn {
+      border: none;
+      background: transparent;
+      color: var(--ink-500);
+      padding: 7px 16px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .oracle-source-btn.active {
+      background: linear-gradient(145deg, #aa424e, #892e39);
+      color: #fffcf8;
+      box-shadow: 0 4px 12px rgba(137, 46, 57, 0.28);
+    }
+
+    .oracle-check-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.5px;
+      color: var(--ink-700);
+      cursor: pointer;
+      user-select: none;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--surface-tint);
+      border: 1px solid var(--hairline);
+    }
+    .oracle-check-label input {
+      accent-color: var(--cinnabar);
       cursor: pointer;
     }
-    .mini-btn:hover { border-color: var(--gold-strong); color: #8e3540; }
 
-    /* 設定頁網格 */
-    .settings-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 14px;
-      margin-top: 14px;
+    .vault-folder-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 10px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      background: var(--bronze-soft);
+      color: var(--bronze);
+      border: 1px solid rgba(158, 115, 80, 0.28);
     }
-    .setting-card {
-      padding: 18px;
-      background: var(--paper-card);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      box-shadow: var(--shadow);
+
+    .oracle-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .oracle-mode-switch {
+      display: inline-flex;
+      padding: 3px;
+      border-radius: 999px;
+      background: var(--surface-tint);
+      border: 1px solid var(--hairline);
+    }
+    .oracle-mode-btn {
+      border: none;
+      background: transparent;
+      color: var(--ink-500);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .oracle-mode-btn.active {
+      background: var(--ink-900);
+      color: #fffaf5;
+      box-shadow: 0 2px 8px rgba(35, 27, 25, 0.22);
+    }
+
+    .oracle-filters {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+      align-items: center;
+    }
+
+    .oracle-pool-hint {
+      font-size: 12px;
+      color: var(--ink-500);
+      letter-spacing: 0.04em;
+    }
+    .oracle-pool-hint b { color: var(--cinnabar); }
+
+    .oracle-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 18px;
+      margin-top: 18px;
+    }
+    .oracle-grid.single-mode {
+      grid-template-columns: minmax(0, 680px);
+      justify-content: center;
+    }
+
+    .oracle-card {
+      position: relative;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 12px;
+      padding: 24px 24px 20px;
+      background: linear-gradient(165deg, rgba(255, 253, 249, 0.97), rgba(246, 238, 226, 0.90));
+      border: 1px solid rgba(158, 115, 80, 0.34);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-soft);
+      overflow: hidden;
+      animation: oracleReveal 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .oracle-card::after {
+      content: "";
+      position: absolute;
+      inset: 6px;
+      border: 1px solid rgba(158, 115, 80, 0.14);
+      border-radius: calc(var(--radius-lg) - 5px);
+      pointer-events: none;
+    }
+    .oracle-card.destiny {
+      padding: 30px 30px 24px;
+      border-color: rgba(158, 59, 70, 0.34);
+      box-shadow: var(--shadow-hover);
+    }
+
+    @keyframes oracleReveal {
+      from { opacity: 0; transform: translateY(14px) scale(0.985); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @keyframes oracleShake {
+      0%, 100% { transform: rotate(0deg); }
+      20% { transform: rotate(-6deg) translateY(-2px); }
+      40% { transform: rotate(6deg) translateY(1px); }
+      60% { transform: rotate(-4deg) translateY(-1px); }
+      80% { transform: rotate(4deg); }
+    }
+    .oracle-shaking {
+      animation: oracleShake 0.42s ease-in-out;
+    }
+
+    .oracle-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .oracle-tag {
+      display: inline-block;
+      padding: 3px 10px;
+      border: 1px solid rgba(158, 59, 70, 0.35);
+      border-radius: 4px;
+      font-family: var(--font-serif);
+      font-size: 11.5px;
+      letter-spacing: 0.14em;
+      color: var(--cinnabar);
+      background: rgba(158, 59, 70, 0.05);
+    }
+
+    .oracle-poem {
+      margin: 12px 0 0;
+      padding: 8px 12px;
+      border-left: 2px solid var(--cinnabar);
+      background: rgba(158, 59, 70, 0.045);
+      font-family: var(--font-serif);
+      font-size: 12.5px;
+      letter-spacing: 0.08em;
+      color: var(--ink-700);
+    }
+
+    .oracle-synopsis {
+      margin: 14px 0 0;
+      padding: 13px 15px;
+      border-radius: 10px;
+      background: rgba(255, 253, 249, 0.72);
+      border: 1px solid var(--hairline);
+      font-family: var(--font-serif);
+      font-size: 13.5px;
+      line-height: 1.88;
+      color: var(--ink-700);
+      text-align: justify;
+    }
+    .oracle-card:not(.destiny) .oracle-synopsis {
+      display: -webkit-box;
+      -webkit-line-clamp: 4;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .oracle-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid var(--hairline);
+      position: relative;
+      z-index: 1;
+    }
+
+    /* 待讀書單 · 快速登記面板與專屬樣式 */
+    .wishlist-quick-card {
+      margin-top: 16px;
+      padding: 18px 20px;
+      background: linear-gradient(165deg, rgba(255, 253, 249, 0.94), rgba(246, 239, 229, 0.88));
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(158, 115, 80, 0.28);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-soft);
+    }
+    .wishlist-quick-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .wishlist-quick-title {
+      font-family: var(--font-serif);
+      font-size: 14.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--ink-900);
+    }
+    .wishlist-quick-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr 1fr auto;
+      gap: 10px;
+      align-items: center;
+    }
+    .wishlist-quick-extra {
+      margin-top: 10px;
+    }
+
+    .stats-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 14px;
+      margin-top: 16px;
+    }
+    .stat-box {
+      padding: 20px 16px;
+      text-align: center;
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-soft);
+    }
+    .stat-box .num {
+      font-family: var(--font-serif);
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--ink-900);
+      font-variant-numeric: tabular-nums;
+    }
+    .stat-box .lbl {
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      color: var(--ink-500);
+      margin-top: 6px;
+    }
+
+    .settings-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 16px;
+      margin-top: 16px;
+    }
+    .setting-card {
+      padding: 22px;
+      background: var(--surface);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
     }
     .setting-card h4 {
       margin: 0 0 6px;
-      font-family: 'Noto Serif TC', serif;
+      font-family: var(--font-serif);
       font-size: 16px;
-      color: #362523;
+      letter-spacing: 0.05em;
+      color: var(--ink-900);
     }
     .setting-card p {
       margin: 0;
       font-size: 13px;
-      line-height: 1.6;
-      color: var(--muted);
+      line-height: 1.65;
+      color: var(--ink-500);
     }
 
-    /* 統計與靈籤卡片 */
-    .stats-cards {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-      gap: 12px;
-      margin-top: 14px;
+    .stat-chip {
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      background: var(--surface-tint);
+      border: 1px solid var(--hairline);
+      color: var(--ink-700);
     }
-    .stat-box {
-      padding: 16px;
-      text-align: center;
-      background: var(--paper-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      box-shadow: var(--shadow);
-    }
-    .stat-box .num {
-      font-family: 'Noto Serif TC', serif;
-      font-size: 26px;
-      font-weight: 700;
-      color: #9e424e;
-    }
-    .stat-box .lbl { font-size: 12.5px; color: var(--muted); margin-top: 4px; }
+    .stat-chip b { color: var(--cinnabar); }
 
-    .oracle-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 14px;
-      margin-top: 14px;
-    }
-    .oracle-card {
-      padding: 18px;
-      background: linear-gradient(160deg, rgba(255, 250, 243, 0.92), rgba(248, 234, 226, 0.88));
-      border: 1px solid var(--border-strong);
-      border-radius: var(--radius-md);
-      box-shadow: var(--shadow);
-    }
-
-    /* 底部懸浮膠囊導覽列 */
+    /* ==========================================================================
+       底部懸浮深墨膠囊導覽列（精品 APP 質感）
+       ========================================================================== */
     .floating-nav {
       position: fixed;
       left: 50%;
-      bottom: max(14px, env(safe-area-inset-bottom));
+      bottom: max(16px, env(safe-area-inset-bottom));
       transform: translateX(-50%);
       z-index: 40;
       display: flex;
       align-items: center;
-      gap: 6px;
-      padding: 7px 10px;
-      background: rgba(255, 250, 244, 0.88);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border: 1px solid var(--border-strong);
+      gap: 4px;
+      padding: 6px;
+      background: rgba(34, 26, 24, 0.90);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 245, 234, 0.14);
       border-radius: 999px;
-      box-shadow: 0 12px 32px rgba(72, 46, 42, 0.18);
+      box-shadow: var(--shadow-float);
     }
 
     .nav-item {
       border: none;
       background: transparent;
-      color: var(--muted);
-      padding: 8px 15px;
+      color: rgba(246, 238, 228, 0.68);
+      padding: 9px 16px;
       border-radius: 999px;
-      font-size: 13px;
-      font-weight: 600;
+      font-size: 12.5px;
+      font-weight: 500;
+      letter-spacing: 0.06em;
       display: inline-flex;
       align-items: center;
-      gap: 5px;
+      gap: 6px;
       cursor: pointer;
       white-space: nowrap;
-      transition: all 0.18s ease;
+      transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
     }
+    .nav-item:hover { color: #fffaf5; }
     .nav-item.active {
-      background: linear-gradient(135deg, #c96b76, #a84e5a);
-      color: #fffaf5;
-      box-shadow: 0 4px 12px rgba(168, 78, 90, 0.28);
+      background: linear-gradient(135deg, #b34652, #8e313c);
+      color: #fffcf8;
+      box-shadow: 0 4px 14px rgba(158, 59, 70, 0.42);
     }
 
-    /* 彈窗 Modal */
+    /* ==========================================================================
+       彈窗 Modal（新增/編輯 + 書卷詳情閱讀頁）
+       ========================================================================== */
     .modal-backdrop {
       position: fixed;
       inset: 0;
       z-index: 60;
-      background: rgba(46, 32, 30, 0.45);
-      backdrop-filter: blur(4px);
+      background: rgba(28, 20, 18, 0.52);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
       display: none;
       align-items: center;
       justify-content: center;
@@ -587,45 +1127,104 @@
 
     .modal-box {
       width: 100%;
-      max-width: 560px;
+      max-width: 600px;
       max-height: 88vh;
       overflow-y: auto;
-      padding: 22px;
-      background: #fffbf5;
-      border: 1px solid var(--border-strong);
-      border-radius: var(--radius-lg);
-      box-shadow: 0 20px 50px rgba(46, 32, 30, 0.25);
+      padding: 26px;
+      background: var(--surface-solid);
+      border: 1px solid rgba(158, 115, 80, 0.32);
+      border-radius: var(--radius-xl);
+      box-shadow: 0 28px 64px rgba(24, 16, 14, 0.28);
+      animation: fadeUp 0.22s ease;
     }
 
     .form-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 12px;
-      margin-top: 14px;
+      gap: 13px;
+      margin-top: 16px;
     }
     .form-full { grid-column: 1 / -1; }
     .field label {
       display: block;
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 600;
-      color: #5c4642;
-      margin-bottom: 5px;
+      letter-spacing: 0.05em;
+      color: var(--ink-700);
+      margin-bottom: 6px;
     }
 
-    /* Toast 提示 */
+    /* 展卷詳情專用排版 */
+    .detail-header {
+      border-bottom: 1px solid var(--hairline);
+      padding-bottom: 16px;
+      margin-bottom: 18px;
+    }
+    .detail-title {
+      margin: 8px 0 6px;
+      font-family: var(--font-serif);
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--ink-900);
+    }
+    .detail-section-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-serif);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: var(--bronze);
+      margin: 18px 0 10px;
+    }
+    .detail-section-title::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--hairline);
+    }
+    .detail-synopsis {
+      margin: 0;
+      padding: 16px 18px;
+      border-radius: 14px;
+      background: #faf5ec;
+      border-left: 3px solid var(--bronze);
+      font-family: var(--font-serif);
+      font-size: 14.5px;
+      line-height: 1.95;
+      color: var(--ink-900);
+      white-space: pre-wrap;
+      text-align: justify;
+    }
+    .detail-notes {
+      margin: 0;
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: rgba(158, 59, 70, 0.045);
+      border: 1px dashed rgba(158, 59, 70, 0.25);
+      font-size: 13.5px;
+      line-height: 1.8;
+      color: var(--ink-700);
+      white-space: pre-wrap;
+    }
+
+    /* Toast 與授權提醒 */
     .toast {
       position: fixed;
       left: 50%;
-      bottom: 84px;
+      bottom: 88px;
       transform: translate(-50%, 16px);
       opacity: 0;
       pointer-events: none;
-      background: rgba(58, 42, 40, 0.94);
-      color: #fff7f0;
-      border: 1px solid rgba(229, 142, 152, 0.55);
-      padding: 10px 18px;
+      background: rgba(34, 26, 24, 0.95);
+      color: #fff9f2;
+      border: 1px solid rgba(158, 115, 80, 0.45);
+      padding: 10px 20px;
       border-radius: 999px;
-      font-size: 13px;
+      font-size: 12.5px;
+      letter-spacing: 0.04em;
       z-index: 80;
       transition: all 0.25s ease;
       white-space: nowrap;
@@ -635,22 +1234,22 @@
     }
     .toast.show { transform: translate(-50%, 0); opacity: 1; }
 
-    /* 授權提醒橫幅與步驟清單 */
     .auth-banner {
       display: none;
       margin-top: 12px;
       padding: 12px 16px;
-      border-radius: 16px;
-      background: rgba(201, 107, 118, 0.14);
-      border: 1px solid rgba(184, 92, 103, 0.45);
+      border-radius: 14px;
+      background: rgba(158, 59, 70, 0.09);
+      border: 1px solid rgba(158, 59, 70, 0.30);
       align-items: center;
       justify-content: space-between;
       gap: 10px;
       flex-wrap: wrap;
-      font-size: 13px;
-      color: #6b2b34;
+      font-size: 12.5px;
+      color: #7c2731;
     }
     .auth-banner.show { display: flex; }
+
     .auth-steps {
       list-style: none;
       padding: 0;
@@ -663,9 +1262,9 @@
       gap: 10px;
       align-items: flex-start;
       padding: 10px 12px;
-      border-radius: 14px;
-      background: rgba(248, 240, 228, 0.85);
-      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: #f8f2e8;
+      border: 1px solid var(--hairline);
       font-size: 13px;
       line-height: 1.55;
     }
@@ -673,9 +1272,9 @@
       width: 22px;
       height: 22px;
       border-radius: 50%;
-      background: linear-gradient(135deg, #c96b76, #a84e5a);
+      background: var(--cinnabar);
       color: #fff;
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 700;
       display: inline-flex;
       align-items: center;
@@ -684,9 +1283,16 @@
     }
 
     @media (max-width: 640px) {
+      .app-shell { padding: 12px 12px 108px; }
+      .topbar { padding: 12px 14px; }
+      .hero { padding: 18px 18px; }
+      .hero-metrics { width: 100%; justify-content: space-around; }
       .form-grid { grid-template-columns: 1fr; }
+      .wishlist-quick-grid { grid-template-columns: 1fr; }
       .books-grid { grid-template-columns: 1fr; }
-      .nav-item { padding: 8px 12px; font-size: 12.5px; }
+      .floating-nav { gap: 2px; padding: 5px; max-width: calc(100vw - 20px); }
+      .nav-item { padding: 8px 10px; font-size: 11.5px; letter-spacing: 0.03em; }
+      .modal-box { padding: 20px; }
     }
   </style>
 </head>
@@ -694,7 +1300,7 @@
   <div id="customHeroBgLayer"></div>
 
   <div class="app-shell">
-    <!-- 精簡頂部列 -->
+    <!-- 精簡題頭 -->
     <header class="topbar">
       <div class="brand">
         <div class="seal" id="brandSeal">
@@ -702,18 +1308,18 @@
         </div>
         <div>
           <h1 class="brand-title">墨閣書齋</h1>
-          <p class="brand-sub">桃李春風一卷畫，煙雲水墨半窗詩。</p>
+          <p class="brand-sub">桃李春風一卷畫 · 煙雲水墨半窗詩</p>
         </div>
       </div>
-      <button class="primary-btn" onclick="openBookModal()">＋ 新增書目</button>
+      <button class="primary-btn" onclick="openBookModal()">＋ 收錄新卷</button>
     </header>
 
     <!-- 雲端授權異常提醒橫幅 -->
     <div id="authBanner" class="auth-banner" role="alert">
-      <span id="authBannerText">⚠️ 偵測到 Google 試算表連線或授權異常，請確認已部署並設為「所有人」存取。</span>
+      <span id="authBannerText">目前未能連線至 Google 試算表，已為你切換為「典藏預覽模式」展示排版效果。</span>
       <div style="display:flex; gap:6px; align-items:center;">
-        <button class="primary-btn" style="padding:6px 14px; font-size:12px;" onclick="openAuthModal()">查看授權步驟</button>
-        <button class="mini-btn" onclick="dismissAuthBanner()">暫時關閉</button>
+        <button class="mini-btn accent" onclick="openAuthModal()">授權步驟</button>
+        <button class="mini-btn" onclick="dismissAuthBanner()">收起</button>
       </div>
     </div>
 
@@ -721,25 +1327,45 @@
     <section id="view-shelf" class="view-section active">
       <div class="hero">
         <div>
+          <div class="hero-eyebrow">MO GE LIBRARY · PRIVATE ARCHIVE</div>
           <div class="acrostic-poem" aria-label="林郁芳藏頭詩">
-            <span>林深霧靄潤書香，</span>
-            <span>郁靄晴嵐映水光，</span>
-            <span>芳草桃源春色長。</span>
+            <span><b>林</b>深霧靄潤書香，</span>
+            <span><b>郁</b>靄晴嵐映水光，</span>
+            <span><b>芳</b>草桃源春色長。</span>
           </div>
           <h2>墨閣典藏 · 藏書書櫃</h2>
         </div>
-        <div class="hero-actions">
-          <span class="stat-chip">藏書 <b id="heroTotal">0</b> 部</span>
-          <span class="stat-chip">在讀 <b id="heroReading">0</b> 部</span>
+        <div class="hero-metrics">
+          <div class="hero-metric">
+            <span class="num" id="heroTotal">0</span>
+            <span class="lbl">典藏卷數</span>
+          </div>
+          <div class="hero-divider"></div>
+          <div class="hero-metric">
+            <span class="num" id="heroReading">0</span>
+            <span class="lbl">正在展卷</span>
+          </div>
+          <div class="hero-divider"></div>
+          <div class="hero-metric">
+            <span class="num" id="heroDone">0</span>
+            <span class="lbl">已閱完結</span>
+          </div>
         </div>
       </div>
 
       <!-- 搜尋與可折疊篩選 -->
       <div class="panel">
         <div class="search-bar-row">
-          <input id="searchInput" class="input" type="search" placeholder="🔍 搜尋書名、作者、標籤或讀後感…" oninput="renderShelf()" />
+          <div class="search-input-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input id="searchInput" class="input" type="search" placeholder="搜尋書名、作者、小說文案、標籤或心得…" oninput="renderShelf()" />
+          </div>
+          <button class="quiet-btn" onclick="quickRandomJump()" title="手氣抽書：直接搖出一支天命靈籤">✦ 隨機一卷</button>
           <button id="filterToggleBtn" class="quiet-btn filter-toggle-btn" onclick="toggleFilters()">
-            <span>🎛 篩選</span>
+            <span>篩選</span>
             <span id="filterArrow">▾</span>
             <span class="filter-dot"></span>
           </button>
@@ -755,7 +1381,7 @@
               <option value="words">排序：字數最多</option>
             </select>
             <select id="ratingFilter" class="select" onchange="renderShelf()">
-              <option value="">全部評價</option>
+              <option value="">全部星等</option>
               <option value="⭐⭐⭐⭐⭐">⭐⭐⭐⭐⭐ 五星神作</option>
               <option value="⭐⭐⭐⭐">⭐⭐⭐⭐ 四星佳作</option>
               <option value="⭐⭐⭐">⭐⭐⭐ 三星可讀</option>
@@ -763,148 +1389,307 @@
               <option value="⭐">⭐ 一星待斟酌</option>
             </select>
             <select id="tagFilter" class="select" onchange="renderShelf()">
-              <option value="">全部標籤</option>
+              <option value="">全部題材標籤</option>
             </select>
             <button class="quiet-btn" onclick="resetFilters()">重置篩選</button>
           </div>
         </div>
 
         <div class="result-bar">
-          <span id="resultCountText">正在連線墨閣試算表…</span>
-          <button class="mini-btn" onclick="loadBooks()">🔄 重新整理</button>
+          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+            <span id="resultCountText">正在連線墨閣試算表…</span>
+            <span id="previewBadge" class="preview-pill" style="display:none;">✦ 典藏預覽示範資料</span>
+          </div>
+          <button class="mini-btn" onclick="loadBooks()">↻ 重新同步</button>
         </div>
       </div>
 
+      <!-- 書籍卡片清單 -->
       <div id="booksGrid" class="books-grid"></div>
+    </section>
+
+    <!-- 1.5 待讀書單視圖（候閱清冊） -->
+    <section id="view-wishlist" class="view-section">
+      <div class="hero">
+        <div>
+          <div class="hero-eyebrow">READING WISHLIST · TO-READ</div>
+          <div class="acrostic-poem"><span>遇見心動的文案便先收入清冊，靜待閒暇時光逐一展卷。</span></div>
+          <h2>待讀書單 · 候閱清冊</h2>
+        </div>
+        <div class="hero-metrics">
+          <div class="hero-metric">
+            <span class="num" id="wishlistTotal">0</span>
+            <span class="lbl">待讀卷數</span>
+          </div>
+          <div class="hero-divider"></div>
+          <div class="hero-metric">
+            <span class="num" id="wishlistWords">0</span>
+            <span class="lbl">預估萬字</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 快速登記待讀書目 -->
+      <form class="wishlist-quick-card" onsubmit="quickAddWishlist(event)">
+        <div class="wishlist-quick-head">
+          <span class="wishlist-quick-title">✦ 快速登記想看的新書</span>
+          <button type="button" class="mini-btn" onclick="openWishlistModal()">填寫完整書目資訊 ›</button>
+        </div>
+        <div class="wishlist-quick-grid">
+          <input id="wTitle" class="input" required placeholder="書名 *（例如：黑月光拿穩BE劇本）" />
+          <input id="wAuthor" class="input" placeholder="作者（選填）" />
+          <input id="wTags" class="input" placeholder="題材標籤（逗號分隔）" />
+          <button type="submit" id="wQuickAddBtn" class="primary-btn">＋ 加入待讀</button>
+        </div>
+        <div class="wishlist-quick-extra">
+          <input id="wSynopsis" class="input" placeholder="順手貼上吸引你的小說文案或推坑一句話（選填）…" />
+        </div>
+      </form>
+
+      <!-- 待讀搜尋與排序 -->
+      <div class="panel">
+        <div class="search-bar-row" style="flex-wrap:wrap;">
+          <div class="search-input-wrap" style="min-width:200px;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input id="wishlistSearchInput" class="input" type="search" placeholder="搜尋待讀書名、作者、文案或標籤…" oninput="renderWishlist()" />
+          </div>
+          <select id="wishlistTagFilter" class="select" style="width:auto; min-width:130px;" onchange="renderWishlist()">
+            <option value="">全部題材</option>
+          </select>
+          <select id="wishlistSortSelect" class="select" style="width:auto; min-width:135px;" onchange="renderWishlist()">
+            <option value="newest">排序：最新加入</option>
+            <option value="words_asc">排序：字數較短優先</option>
+            <option value="words_desc">排序：長篇巨著優先</option>
+          </select>
+          <button class="quiet-btn" onclick="jumpToTodoOracle()">✦ 隨機抽一本待讀</button>
+        </div>
+        <div class="result-bar">
+          <span id="wishlistCountText">候閱清冊共 0 部待讀書卷</span>
+          <button class="mini-btn" onclick="openWishlistModal()">＋ 新增待讀</button>
+        </div>
+      </div>
+
+      <div id="wishlistGrid" class="books-grid"></div>
     </section>
 
     <!-- 2. 墨閣靈籤視圖 -->
     <section id="view-oracle" class="view-section">
       <div class="hero">
         <div>
-          <div class="acrostic-poem"><span>書海茫茫不知翻開哪一卷？搖動竹筒抽取三支書緣靈籤。</span></div>
-          <h2>🎋 墨閣靈籤 · 今日書緣占卜</h2>
+          <div class="hero-eyebrow">CLOUD VAULT ORACLE · FATE</div>
+          <div class="acrostic-poem"><span>寶庫浩瀚藏千卷，不知今日該開哪一冊？輕搖竹筒，自雲端寶庫尋覓命定新書。</span></div>
+          <h2>墨閣靈籤 · 寶庫隨機問書</h2>
         </div>
-        <button class="primary-btn" onclick="drawOracleBooks()">✨ 搖籤問書</button>
+        <button id="drawOracleBtn" class="primary-btn" onclick="drawOracleBooks(true)">✦ 寶庫搖籤</button>
       </div>
-      <div id="oracleGrid" class="oracle-grid"></div>
+
+      <!-- 靈籤精準篩選控制台（預設從雲端寶庫抽書，可切換藏書書櫃） -->
+      <div class="oracle-controls">
+        <div class="oracle-row">
+          <div class="oracle-source-tabs" role="tablist" aria-label="抽籤來源切換">
+            <button id="srcVaultBtn" class="oracle-source-btn active" onclick="setOracleSource('vault')">☁️ 雲端寶庫</button>
+            <button id="srcShelfBtn" class="oracle-source-btn" onclick="setOracleSource('shelf')">📚 藏書書櫃</button>
+          </div>
+          <div class="oracle-mode-switch" role="group" aria-label="抽籤張數模式">
+            <button id="modeSingleBtn" class="oracle-mode-btn active" onclick="setOracleMode('single')">天命一籤</button>
+            <button id="modeTripleBtn" class="oracle-mode-btn" onclick="setOracleMode('triple')">三籤並陳</button>
+          </div>
+        </div>
+
+        <!-- 雲端寶庫專屬篩選列 -->
+        <div id="oracleVaultControls">
+          <div class="oracle-filters">
+            <select id="oracleVaultFolder" class="select" onchange="drawOracleBooks(true)">
+              <option value="">全部寶庫分類</option>
+            </select>
+            <select id="oracleVaultLength" class="select" onchange="drawOracleBooks(true)">
+              <option value="">不限篇幅字數</option>
+              <option value="short">輕讀中短篇（50 萬字以下）</option>
+              <option value="medium">適中長篇（50–100 萬字）</option>
+              <option value="long">宏大長卷（100 萬字以上）</option>
+            </select>
+            <label class="oracle-check-label">
+              <input type="checkbox" id="excludeShelfChk" checked onchange="drawOracleBooks(true)" />
+              <span>排除書櫃已收錄書目</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- 藏書書櫃專屬篩選列 -->
+        <div id="oracleShelfControls" style="display:none;">
+          <div class="oracle-pills" id="oraclePoolPills" style="margin-bottom:10px;"></div>
+          <div class="oracle-filters">
+            <select id="oracleTagFilter" class="select" onchange="drawOracleBooks(true)">
+              <option value="">不限題材標籤</option>
+            </select>
+            <select id="oracleLengthFilter" class="select" onchange="drawOracleBooks(true)">
+              <option value="">不限篇幅字數</option>
+              <option value="short">輕讀中短篇（50 萬字以下）</option>
+              <option value="medium">適中長篇（50–100 萬字）</option>
+              <option value="long">宏大長卷（100 萬字以上）</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="oracle-row" style="padding-top:4px; border-top:1px dashed var(--hairline);">
+          <div class="oracle-pool-hint" id="oraclePoolHint">寶庫備選：<b>0</b> 卷</div>
+          <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
+            <button id="clearSeenVaultBtn" class="mini-btn" style="display:none;" onclick="clearSeenDriveTitles()">重置已略過</button>
+            <button id="reloadVaultBtn" class="mini-btn" onclick="loadVaultBooks(false)">↻ 同步雲端寶庫</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="oracleGrid" class="oracle-grid single-mode"></div>
     </section>
 
     <!-- 3. 讀書統計視圖 -->
     <section id="view-stats" class="view-section">
       <div class="hero">
         <div>
-          <div class="acrostic-poem"><span>卷帙浩繁皆成風景，一覽墨閣歷年閱讀足跡。</span></div>
-          <h2>📊 讀書統計 · 藏書總覽</h2>
+          <div class="hero-eyebrow">READING INSIGHTS</div>
+          <div class="acrostic-poem"><span>卷帙浩繁皆成風景，一覽墨閣歷年閱讀足跡與偏愛題材。</span></div>
+          <h2>讀書統計 · 藏書總覽</h2>
         </div>
       </div>
       <div id="statsCards" class="stats-cards"></div>
       <div class="panel" id="tagBreakdownPanel"></div>
     </section>
 
-    <!-- 4. 設定中心視圖（整合 GAS 連線、背景男神、安裝圖示、匯入與匯出） -->
+    <!-- 4. 設定中心視圖 -->
     <section id="view-settings" class="view-section">
       <div class="hero">
         <div>
-          <div class="acrostic-poem"><span>資料庫連線、背景男神、安裝圖示與備份匯出入皆在此處。</span></div>
-          <h2>⚙️ 書齋設定 · 典藏管理</h2>
+          <div class="hero-eyebrow">ARCHIVE SETTINGS</div>
+          <div class="acrostic-poem"><span>雲端試算表連線、背景書生立繪、桌面圖示與備份匯出入皆在此處。</span></div>
+          <h2>書齋設定 · 典藏管理</h2>
         </div>
       </div>
 
       <div class="settings-grid">
-        <!-- GAS 資料庫連線設定 -->
         <div class="setting-card" style="grid-column: 1 / -1;">
           <div>
-            <h4>🔗 Google 試算表資料庫連線（GAS 網址）</h4>
-            <p>若資料庫顯示無法連線，請貼上你最新部署的 Google Apps Script 網頁應用程式網址（結尾為 <code>/exec</code>），儲存後將自動測試並同步書櫃。</p>
+            <h4>Google 試算表資料庫連線（GAS 網址）</h4>
+            <p>貼上你部署的 Google Apps Script 網頁應用程式網址（結尾為 <code>/exec</code>），儲存後將自動測試並同步書櫃。若要將「小說文案」獨立存入試算表，請在試算表加上「文案」欄位並在 GAS 中對應 <code>synopsis</code>。</p>
           </div>
           <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
             <input id="gasUrlInput" class="input" type="url" style="flex:1; min-width:240px;" placeholder="https://script.google.com/macros/s/....../exec" />
-            <button class="primary-btn" onclick="saveAndTestGasUrl()">🔄 儲存並重新連線</button>
+            <button class="primary-btn" onclick="saveAndTestGasUrl()">儲存並連線</button>
             <button class="quiet-btn" onclick="resetGasUrl()">恢復預設</button>
-            <button class="quiet-btn" onclick="openAuthModal()">🛡 授權教學步驟</button>
+            <button class="quiet-btn" onclick="openAuthModal()">授權步驟</button>
           </div>
-          <div id="gasStatusText" style="font-size:12.5px; color:var(--muted);">連線狀態：準備檢查中…</div>
+          <div id="gasStatusText" style="font-size:12.5px; color:var(--ink-500);">連線狀態：準備檢查中…</div>
         </div>
 
-        <!-- 設定背景男神 -->
         <div class="setting-card">
           <div>
-            <h4>🌸 背景書生立繪顯影調整</h4>
-            <p>已預設載入專屬彩墨十里桃花書生立繪，你也可以調整顯影濃度或換成其他珍藏照片。</p>
+            <h4>背景書生立繪顯影調整</h4>
+            <p>已預設載入專屬彩墨十里桃花書生立繪，你也可以微調顯影濃度或換成其他珍藏圖片。</p>
           </div>
           <div>
-            <label style="font-size:12px; color:var(--muted); display:block; margin-bottom:6px;">
-              背景立繪顯影濃度：<b id="heroOpacityVal">30%</b>
+            <label style="font-size:12px; color:var(--ink-500); display:block; margin-bottom:6px;">
+              背景立繪顯影濃度：<b id="heroOpacityVal">24%</b>
             </label>
-            <input id="heroOpacityRange" type="range" min="0" max="65" value="30" style="width:100%;" oninput="updateHeroOpacity(this.value)" />
+            <input id="heroOpacityRange" type="range" min="0" max="65" value="24" style="width:100%;" oninput="updateHeroOpacity(this.value)" />
           </div>
           <div style="display:flex; flex-wrap:wrap; gap:8px;">
             <label class="primary-btn" style="cursor:pointer;">
-              📷 更換背景圖片
+              更換背景圖片
               <input type="file" accept="image/*" hidden onchange="handleHeroBgUpload(event)" />
             </label>
-            <button class="quiet-btn" onclick="clearHeroBg()">恢復預設書生</button>
+            <button class="quiet-btn" onclick="clearHeroBg()">恢復預設</button>
           </div>
         </div>
 
-        <!-- 設定 APP 安裝圖示 -->
         <div class="setting-card">
           <div>
-            <h4>📲 安裝到手機桌面 & 圖示製作</h4>
-            <p>若瀏覽器支援一鍵安裝可直接點擊下方按鈕；若無跳出視窗，請確認 GitHub 根目錄已上傳 <code>icon.png</code>，並使用手機瀏覽器選單的「加到主畫面」。</p>
+            <h4>安裝到手機桌面 & 圖示製作</h4>
+            <p>支援一鍵安裝為桌面 App；或選取喜愛的圖片自動裁切為 512×512 正方形 <code>icon.png</code>。</p>
           </div>
           <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
-            <button id="installAppBtn" class="primary-btn" onclick="triggerPwaInstall()">📲 安裝墨閣書齋 APP</button>
+            <button id="installAppBtn" class="primary-btn" onclick="triggerPwaInstall()">安裝墨閣書齋 APP</button>
             <label class="quiet-btn" style="cursor:pointer;">
-              ✂️ 裁切下載 icon.png
+              裁切 icon.png
               <input type="file" accept="image/*" hidden onchange="handleIconGenerate(event)" />
             </label>
           </div>
         </div>
 
-        <!-- 匯入 TXT 小說 -->
         <div class="setting-card">
           <div>
-            <h4>☁ 匯入本機 TXT 小說書目</h4>
-            <p>選取電腦或手機中的 <code>.txt</code> 小說檔案，自動偵測書名、字數（萬字）與章節數，快速填入新增書單。</p>
+            <h4>匯入本機 TXT 小說書目</h4>
+            <p>選取 <code>.txt</code> 小說檔案，自動偵測書名、字數（萬字）與章節數，快速填入新增書單。</p>
           </div>
           <div>
             <label class="quiet-btn" style="cursor:pointer; display:inline-block;">
-              📂 選擇 TXT 檔案匯入
+              選擇 TXT 檔案匯入
               <input type="file" accept=".txt,text/plain" hidden onchange="handleTxtImport(event)" />
             </label>
           </div>
         </div>
 
-        <!-- 匯出書單備份 -->
         <div class="setting-card">
           <div>
-            <h4>📤 匯出藏書書單備份</h4>
-            <p>隨時將目前試算表中的全部書目匯出為 JSON 或 Excel 可開啟的 CSV 檔案妥善保存。</p>
+            <h4>匯出藏書書單備份</h4>
+            <p>隨時將目前書櫃中的全部書目（含小說文案與讀後感）匯出為 JSON 或 CSV 妥善保存。</p>
           </div>
           <div style="display:flex; flex-wrap:wrap; gap:8px;">
-            <button class="quiet-btn" onclick="exportBooks('json')">⬇ 匯出 JSON 備份</button>
-            <button class="quiet-btn" onclick="exportBooks('csv')">⬇ 匯出 CSV 表格</button>
+            <button class="quiet-btn" onclick="exportBooks('json')">匯出 JSON</button>
+            <button class="quiet-btn" onclick="exportBooks('csv')">匯出 CSV</button>
           </div>
         </div>
       </div>
     </section>
   </div>
 
-  <!-- 底部懸浮四顆膠囊按鈕 -->
+  <!-- 底部懸浮深墨膠囊導覽列 -->
   <nav class="floating-nav" aria-label="主要功能導覽">
-    <button class="nav-item active" data-view="shelf" onclick="switchView('shelf', this)">📚 藏書閣</button>
-    <button class="nav-item" data-view="oracle" onclick="switchView('oracle', this)">🎋 靈籤</button>
-    <button class="nav-item" data-view="stats" onclick="switchView('stats', this)">📊 統計</button>
-    <button class="nav-item" data-view="settings" onclick="switchView('settings', this)">⚙️ 設定</button>
+    <button class="nav-item active" data-view="shelf" onclick="switchView('shelf', this)">藏書閣</button>
+    <button class="nav-item" data-view="wishlist" onclick="switchView('wishlist', this)">待讀</button>
+    <button class="nav-item" data-view="oracle" onclick="switchView('oracle', this)">靈籤</button>
+    <button class="nav-item" data-view="stats" onclick="switchView('stats', this)">統計</button>
+    <button class="nav-item" data-view="settings" onclick="switchView('settings', this)">設定</button>
   </nav>
+
+  <!-- 書卷詳情閱讀彈窗（完整閱讀小說文案與讀後感） -->
+  <div id="detailModal" class="modal-backdrop" onclick="if(event.target===this) closeDetailModal()">
+    <div class="modal-box">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <span id="dStatusBadge" class="badge badge-reading">在讀中</span>
+        <button class="mini-btn" onclick="closeDetailModal()">✕ 闔卷</button>
+      </div>
+      <div class="detail-header">
+        <h3 id="dTitle" class="detail-title">書名</h3>
+        <div id="dMeta" class="book-meta-line"></div>
+        <div id="dTags" class="tags-row"></div>
+      </div>
+
+      <div class="detail-section-title">小說文案 · 卷首簡介</div>
+      <p id="dSynopsis" class="detail-synopsis"></p>
+
+      <div id="dNotesWrap" style="display:none;">
+        <div class="detail-section-title">墨閣箋記 · 讀後感</div>
+        <p id="dNotes" class="detail-notes"></p>
+      </div>
+
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-top:22px; padding-top:16px; border-top:1px solid var(--hairline);">
+        <div id="dProgressText" style="font-size:12.5px; color:var(--ink-500);"></div>
+        <div style="display:flex; gap:8px;">
+          <a id="dFileLink" class="quiet-btn" href="#" target="_blank" rel="noopener" style="display:none; text-decoration:none;">開啟原檔</a>
+          <button id="dEditBtn" class="primary-btn">編輯此卷</button>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <!-- 新增 / 編輯書目彈窗 -->
   <div id="bookModal" class="modal-backdrop" onclick="if(event.target===this) closeBookModal()">
     <div class="modal-box">
       <div style="display:flex; justify-content:space-between; align-items:center;">
-        <h3 id="modalTitle" style="margin:0; font-family:'Noto Serif TC', serif;">新增藏書紀錄</h3>
+        <h3 id="modalTitle" style="margin:0; font-family:var(--font-serif); letter-spacing:0.06em;">收錄新卷</h3>
         <button class="mini-btn" onclick="closeBookModal()">✕ 關閉</button>
       </div>
       <form id="bookForm" class="form-grid" onsubmit="submitBookForm(event)">
@@ -951,8 +1736,8 @@
           <input id="fWords" class="input" type="number" step="0.1" min="0" placeholder="例如：45.5" />
         </div>
         <div class="field">
-          <label>標籤（逗號分隔）</label>
-          <input id="fTags" class="input" placeholder="古言, 仙俠, 權謀" />
+          <label>題材標籤（逗號分隔）</label>
+          <input id="fTags" class="input" placeholder="古言, 權謀, 破鏡重圓" />
         </div>
         <div class="field">
           <label>開始閱讀日期</label>
@@ -963,67 +1748,262 @@
           <input id="fEndDate" class="input" type="date" />
         </div>
         <div class="field form-full">
+          <label>小說文案（故事簡介 / 內容介紹）</label>
+          <textarea id="fSynopsis" class="textarea" rows="4" placeholder="貼上小說的官方文案或故事簡介，將以精裝引文樣式呈現於書卡上…"></textarea>
+        </div>
+        <div class="field form-full">
+          <label>讀後感 / 個人備註（選填）</label>
+          <textarea id="fNotes" class="textarea" rows="2" placeholder="記錄私房心得、排雷筆記或心動片段…"></textarea>
+        </div>
+        <div class="field form-full">
           <label>雲端檔案連結（選填）</label>
           <input id="fFileUrl" class="input" type="url" placeholder="https://..." />
         </div>
-        <div class="field form-full">
-          <label>讀後感 / 備註</label>
-          <textarea id="fNotes" class="textarea" rows="3" placeholder="寫下心動片段或讀後感…"></textarea>
-        </div>
         <div class="form-full" style="display:flex; justify-content:flex-end; gap:8px; margin-top:6px;">
           <button type="button" class="quiet-btn" onclick="closeBookModal()">取消</button>
-          <button type="submit" id="saveBookBtn" class="primary-btn">💾 存入墨閣試算表</button>
+          <button type="submit" id="saveBookBtn" class="primary-btn">存入墨閣書庫</button>
         </div>
       </form>
     </div>
   </div>
 
-  <div id="toast" class="toast"></div>
-
-  <!-- Google 雲端授權與部署提醒彈窗 -->
+  <!-- Google 雲端授權提醒彈窗 -->
   <div id="authModal" class="modal-backdrop" onclick="if(event.target===this) closeAuthModal()">
     <div class="modal-box">
       <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
-        <h3 style="margin:0; font-family:'Noto Serif TC', serif;">🛡 Google 雲端授權與部署提醒</h3>
+        <h3 style="margin:0; font-family:var(--font-serif);">Google 雲端授權與部署提醒</h3>
         <button class="mini-btn" onclick="closeAuthModal()">✕ 關閉</button>
       </div>
-      <div id="authErrorDetail" style="display:none; margin-top:12px; padding:10px 12px; border-radius:12px; background:rgba(184,92,103,0.12); border:1px solid rgba(184,92,103,0.35); color:#8e3540; font-size:12.5px; line-height:1.5;"></div>
-      <p style="font-size:13px; color:var(--muted); margin:12px 0 6px; line-height:1.6;">
-        當首次發布或在 Google Apps Script 更新程式碼後，必須建立新版本並完成帳號授權，前端才能正常讀取與寫入「閱讀紀錄」試算表。
-      </p>
+      <div id="authErrorDetail" style="display:none; margin-top:12px; padding:10px 12px; border-radius:10px; background:rgba(158,59,70,0.09); border:1px solid rgba(158,59,70,0.28); color:#892e39; font-size:12.5px; line-height:1.5;"></div>
       <ol class="auth-steps">
         <li><span class="auth-step-num">1</span><div>開啟「墨閣書齋」的 Google Apps Script → 點右上角 <b>「部署」→「管理部署作業」</b>。</div></li>
         <li><span class="auth-step-num">2</span><div>點右上角 <b>鉛筆圖示（編輯）</b> →「版本」下拉選擇 <b>「新版本」</b>（網址維持不變）。</div></li>
         <li><span class="auth-step-num">3</span><div>確認 <b>「執行身分：我」</b>，並將 <b>「誰可以存取」</b> 設為 <b>「所有人」</b>。</div></li>
-        <li><span class="auth-step-num">4</span><div>按 <b>「部署」</b> → 若跳出權限審查點 <b>「授予存取權」</b> → 選你的帳號 → <b>「進階」→「前往…（不安全）」→「允許」</b>。</div></li>
+        <li><span class="auth-step-num">4</span><div>按 <b>「部署」</b> → 完成權限審查並允許存取。</div></li>
       </ol>
-      <label style="display:flex; align-items:center; gap:8px; font-size:12.5px; color:var(--muted); cursor:pointer; margin:10px 0 14px;">
-        <input type="checkbox" id="hideAuthTodayChk" onchange="toggleHideAuthToday()" />
-        <span>今日不再自動彈出此提醒（仍可從「⚙️ 設定」隨時開啟）</span>
-      </label>
-      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px;">
-        <button type="button" class="quiet-btn" onclick="copyCurrentGasUrl()">📋 複製 API 網址</button>
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px; margin-top:14px;">
+        <button type="button" class="quiet-btn" onclick="copyCurrentGasUrl()">複製 API 網址</button>
         <div style="display:flex; gap:8px;">
           <button type="button" class="quiet-btn" onclick="closeAuthModal()">關閉</button>
-          <button type="button" class="primary-btn" onclick="closeAuthModal(); loadBooks();">🔄 重新測試連線</button>
+          <button type="button" class="primary-btn" onclick="closeAuthModal(); loadBooks();">重新測試連線</button>
         </div>
       </div>
     </div>
   </div>
 
+  <div id="toast" class="toast"></div>
+
   <script>
+    /* ========================================================================
+       墨閣書齋 · 核心狀態與設定
+       ======================================================================== */
     const DEFAULT_GAS_URL = 'https://script.google.com/macros/s/AKfycbzY7opETZTaf5ocg3u_QkLQT7N6SQIuZ42tXooeU5_nZfc5S7kDR3Ma87Z7nKjeaPXzGw/exec';
     const GAS_STORAGE_KEY = 'moge_custom_gas_url_v1';
     const HERO_BG_KEY = 'moge_hero_bg_data_v1';
     const HERO_OPACITY_KEY = 'moge_hero_bg_opacity_v1';
-    const AUTH_HIDE_KEY = 'moge_auth_hide_date_v1';
 
     let GAS_URL = DEFAULT_GAS_URL;
     let allBooks = [];
+    let isPreviewMode = false;
     let activeStatus = '全部';
     let deferredInstallPrompt = null;
 
+    /* 墨閣靈籤進階狀態 */
+    let oracleSource = 'vault';         // 'vault' (雲端寶庫，預設) | 'shelf' (藏書書櫃)
+    let oracleMode = 'single';          // 'single' (天命一籤) | 'triple' (三籤並陳)
+    let oraclePoolFilter = 'no_drop';   // 'no_drop' | 'todo' | 'five_star' | 'reading' | 'all'
+    let vaultBooks = [];
+    let isVaultPreview = true;
+    let currentOracleBooks = [];
+    let recentOracleIds = [];
+
+    /* 雲端寶庫示範書單（預覽環境或尚未串接 Drive 寶庫 API 時的展示資料） */
+    const DEMO_VAULT_BOOKS = [
+      {
+        id: 'v_001',
+        title: '嬌藏',
+        author: '狂上加狂',
+        folder: '古言權謀',
+        wordCount: '72.5',
+        tags: '古言, 失憶, 雙重身分',
+        synopsis: '柳眠棠失憶後，錯把前來剿匪的淮陽王崔行舟當成了自家經商的夫君「崔九」。一個是曾經令朝野聞風喪膽的仰山寨主，一個是深藏不露的鎮國王爺，兩人在小小的瓷器鋪裡演起恩愛夫妻，卻在日復一日的試探與交鋒中，假戲真做、步步淪陷。',
+        fileUrl: ''
+      },
+      {
+        id: 'v_002',
+        title: '黑蓮花攻略手冊',
+        author: '白羽摘雕弓',
+        folder: '仙俠奇幻',
+        wordCount: '61.8',
+        tags: '穿書, 仙俠, 病嬌少年',
+        synopsis: '凌妙妙意外穿進捉妖小說，成了書中砲灰女配，系統給她的終極任務竟是攻略那個表面溫潤乖巧、實則偏執腹黑的病嬌少年慕聲。在一路捉妖打怪的旅途中，她用赤誠與機智一點點融化他心底的陰翳，讓這朵帶刺的黑蓮花只為她一人低頭。',
+        fileUrl: ''
+      },
+      {
+        id: 'v_003',
+        title: '知否？知否？應是綠肥紅瘦',
+        author: '關心則亂',
+        folder: '宅鬥種田',
+        wordCount: '138.0',
+        tags: '古言, 宅鬥, 細水長流',
+        synopsis: '盛家庶女明蘭自幼失母，在深宅大院中藏拙守愚、步步謹慎。她不爭一時風頭，只求活得通透安穩。從盛家閨閣到侯府主母，她與顧廷燁攜手周旋於朝堂與家宅之間，將一地雞毛的日子過成錦繡前程。',
+        fileUrl: ''
+      },
+      {
+        id: 'v_004',
+        title: '良陳美錦',
+        author: '沉香灰露',
+        folder: '重生宅鬥',
+        wordCount: '94.2',
+        tags: '重生, 老夫少妻, 甜寵',
+        synopsis: '未到四十便香消玉殞的顧錦朝，重生回到了十五歲尚未出嫁之時。前世她癡迷陳玄青卻受盡委屈，今生她只想活得肆意瀟灑、不負韶華。卻沒想到，前世那位令她敬畏三分的內閣首輔陳三爺，今生竟親自為她遮風擋雨、許她一世良辰美錦。',
+        fileUrl: ''
+      },
+      {
+        id: 'v_005',
+        title: '嫁紈絝',
+        author: '墨書白',
+        folder: '先婚後愛',
+        wordCount: '46.5',
+        tags: '古言, 救贖, 成長',
+        synopsis: '揚州布商之女柳玉茹苦心孤詣學了十五年大家閨秀的規矩，只為嫁個好夫婿，卻陰差陽錯嫁給了全城最出名的紈絝子弟顧九思。起初兩人互相嫌棄、雞飛狗跳，直到亂世驟臨、家道中落，那個曾經只知享樂的少年郎提刀護在她身前，為她扛起半邊天。',
+        fileUrl: ''
+      },
+      {
+        id: 'v_006',
+        title: '神隱',
+        author: '星零',
+        folder: '仙俠奇幻',
+        wordCount: '58.0',
+        tags: '仙俠, 群像, 虐戀',
+        synopsis: '勵志上進的水凝獸阿音與神力被封的真神之子古晉，因一場意外結下主僕契約，踏上尋找鳳隱仙元之路。大澤山上的無憂歲月終被三界劫難打破，待歷經生死離別、千帆過盡，曾經稚嫩的少年神君終於學會如何護她周全。',
+        fileUrl: ''
+      }
+    ];
+
+    const ORACLE_POOLS = [
+      { id: 'no_drop', label: '不限（避棄坑）' },
+      { id: 'todo', label: '專抽待讀 · 解書荒' },
+      { id: 'five_star', label: '五星神作 · 重溫' },
+      { id: 'reading', label: '正在展卷' },
+      { id: 'all', label: '全閣書海' }
+    ];
+
+    const ORACLE_POEMS = [
+      { rank: '上上籤 · 天命書緣', verse: '「春風得意展新卷，恰逢佳作慰平生。」' },
+      { rank: '大吉籤 · 桃花逢君', verse: '「十里桃花初落紙，一卷深情最動人。」' },
+      { rank: '雅集籤 · 靜夜宜讀', verse: '「焚香煮茗三更雨，正是紅袖添香時。」' },
+      { rank: '清歡籤 · 溫故知新', verse: '「舊夢重溫韻猶在，字字珠璣耐細尋。」' },
+      { rank: '如意籤 · 妙筆生花', verse: '「雲開霧散逢佳句，不負書齋半日閒。」' }
+    ];
+
+    /* 雲端寶庫專屬推坑引語（沿用原本 oracle-drive.js，當寶庫檔案沒有文案時顯示） */
+    const DRIVE_HOOKS = [
+      '這一卷你還沒翻開，裡面的人已經等你很久了。',
+      '今晚只看第一章就好。能不能停下來，就看你的定力了。',
+      '緣分抽到它，也許下一個讓你意難平的名字就在裡面。',
+      '泡好茶再打開，免得看到一半捨不得起身。',
+      '你書櫃裡還沒有它的位置，今天正好替它留一格。',
+      '有些好書不聲不響，就等一支籤把它翻出來。',
+      '別急著看評價，先讓第一頁自己說服你。'
+    ];
+    const SEEN_DRIVE_KEY = 'moge_seen_drive_v1';
+
     const STATUS_LIST = ['全部', '在讀中', '已完結', '待讀中', '重溫中', '已棄坑'];
+
+    /* 典藏預覽示範資料（當預覽環境尚未連上 GAS 時自動呈現，展現高級排版與文案效果） */
+    const DEMO_BOOKS = [
+      {
+        rowIndex: 101,
+        title: '折腰',
+        author: '蓬萊客',
+        status: '已完結',
+        rating: '⭐⭐⭐⭐⭐',
+        wordCount: '68.4',
+        tags: '古言, 先婚後愛, 亂世權謀',
+        currentProgress: 168,
+        totalProgress: 168,
+        dateRange: '2026-10-03 ~ 2026-10-18',
+        synopsis: '魏劭起初娶小喬，不過是權宜之計。兩家宿怨深重，他心裡裝的是天下大局與家族血仇，對這位出身喬氏的絕色美人始終冷眼相待、戒備森嚴。直到亂世烽煙四起，她以柔韌之姿周旋於內宅與朝堂之間，一步步化開他心中堅冰。後來，這位叱吒風雲的梟雄，終究為她折了腰。',
+        notes: '男女主拉扯感極強，亂世兒女的家國情懷與細膩情感平衡得恰到好處，值得反覆重溫。',
+        fileUrl: ''
+      },
+      {
+        rowIndex: 102,
+        title: '表妹萬福',
+        author: '蓬萊客',
+        status: '在讀中',
+        rating: '⭐⭐⭐⭐⭐',
+        wordCount: '54.2',
+        tags: '古言, 重生, 細水長流',
+        currentProgress: 86,
+        totalProgress: 132,
+        dateRange: '2026-12-10 ~ ',
+        synopsis: '嘉芙前世遇人不淑，含恨而終。重活一世，她只想遠離前世那樁孽緣，安安穩穩護住家人。卻在機緣巧合之下，成了那位端方克己、日後權傾朝野的裴表哥身邊的軟糯表妹。世人皆道裴右安清冷自持、不近女色，唯有她知道，他掌心溫熱，護起短來寸步不讓。',
+        notes: '節奏舒緩溫柔，男主克己復禮卻又暗暗心動的小細節寫得太動人。',
+        fileUrl: ''
+      },
+      {
+        rowIndex: 103,
+        title: '將門毒后',
+        author: '千山茶客',
+        status: '重溫中',
+        rating: '⭐⭐⭐⭐⭐',
+        wordCount: '112.0',
+        tags: '重生, 爽文, 強強聯手',
+        currentProgress: 120,
+        totalProgress: 235,
+        dateRange: '2026-11-20 ~ ',
+        synopsis: '將門嫡女沈妙，前世癡心錯付，落得滿門抄斬、孤死冷宮的下場。一朝重生回十四歲豆蔻年華，她褪去天真軟弱，手執利刃步步為營，誓要將昔日仇敵一一清算。而那位看似玩世不恭的謝家小侯爺謝景行，鮮衣怒馬踏雪而來，一句「顛個皇權罷了」，為她撐起半壁江山。',
+        notes: '謝景行永遠是古言白月光，每次書荒都會翻出來重看名場面。',
+        fileUrl: ''
+      },
+      {
+        rowIndex: 104,
+        title: '長相思',
+        author: '桐華',
+        status: '待讀中',
+        rating: '⭐⭐⭐⭐',
+        wordCount: '89.5',
+        tags: '仙俠, 群像, 虐戀情深',
+        currentProgress: 0,
+        totalProgress: 150,
+        dateRange: '',
+        synopsis: '上古時期，人、神、妖混居，西炎、辰榮、皓翎三國鼎立。流落大荒的皓翎大王姬小夭，歷經百年顛沛流離，化作清水鎮的小醫師玟小六。她原以為此生無力自保、無人相依、無處可去，卻在命運轉折處，與瑲玹、塗山璟、相柳三人展開一場交織著權謀與深情的宿命糾葛。',
+        notes: '',
+        fileUrl: ''
+      },
+      {
+        rowIndex: 105,
+        title: '黑月光拿穩BE劇本',
+        author: '藤蘿為枝',
+        status: '待讀中',
+        rating: '',
+        wordCount: '52.6',
+        tags: '仙俠, 救贖, 強強',
+        currentProgress: 0,
+        totalProgress: 128,
+        dateRange: '',
+        synopsis: '為了阻止魔神澹臺燼毀滅三界，衡陽宗掌門之女黎蘇蘇回到五百年前，化身葉家小女兒葉夕霧。此時的澹臺燼還只是個受盡欺凌、天生無情絲的質子。她原想趁其羽翼未豐毀去邪骨，卻在朝夕相伴中，成了他生命裡唯一一束光。',
+        notes: '朋友極力推薦的仙俠虐戀天花板，留待週末一口氣看完。',
+        fileUrl: ''
+      },
+      {
+        rowIndex: 106,
+        title: '九重紫',
+        author: '吱吱',
+        status: '待讀中',
+        rating: '',
+        wordCount: '124.0',
+        tags: '古言, 重生, 宅鬥權謀',
+        currentProgress: 0,
+        totalProgress: 210,
+        dateRange: '',
+        synopsis: '竇昭年少失母、歷經家變與婚姻背叛，看透世態炎涼後於風雪夜重生回幼時。她決意保家產、學醫術、守田莊，絕不再重蹈覆轍。命運卻讓她與身負家仇、白髮煞神的英國公世子宋墨相遇，兩人結盟成親，在朝堂波譎雲詭中攜手改寫命運。',
+        notes: '吱吱文筆細膩大氣，適合泡茶慢慢品讀的宅鬥權謀長卷。',
+        fileUrl: ''
+      }
+    ];
 
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
@@ -1041,14 +2021,14 @@
         deferredInstallPrompt.prompt();
         const choice = await deferredInstallPrompt.userChoice;
         if (choice && choice.outcome === 'accepted') {
-          showToast('正在將「墨閣書齋」安裝到手機桌面！');
+          showToast('正在將「墨閣書齋」安裝到手機桌面');
         }
         deferredInstallPrompt = null;
       } else {
         const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
         showToast(isIOS
-          ? 'iPhone 請點下方「分享 ⬆️」→「加入主畫面」即可安裝！'
-          : '請確認網址為 HTTPS 且已上傳 icon.png，並點瀏覽器右上角「⋮」→「安裝應用程式」');
+          ? 'iPhone 請點下方「分享」→「加入主畫面」即可安裝'
+          : '請點瀏覽器右上角選單 →「安裝應用程式」');
       }
     }
 
@@ -1056,21 +2036,39 @@
       initGasUrl();
       initSavedHeroBg();
       renderStatusPills();
-      loadBooks();
+      renderOraclePoolPills();
+      // 先立即渲染示範排版與寶庫資料以確保預覽秒開，同時背景同步真實試算表與雲端寶庫
+      activatePreviewFallback(false);
+      initVaultFallback();
+      loadBooks(true);
+      loadVaultBooks(true);
     });
 
-    /* ==================== 導覽與篩選折疊 ==================== */
+    /* ==================== 導覽與篩選 ==================== */
     function switchView(viewId, btnEl) {
       document.querySelectorAll('.view-section').forEach(sec => sec.classList.remove('active'));
       const target = document.getElementById('view-' + viewId);
       if (target) target.classList.add('active');
 
       document.querySelectorAll('.nav-item').forEach(btn => btn.classList.remove('active'));
-      if (btnEl) btnEl.classList.add('active');
+      const activeBtn = btnEl || document.querySelector(`.nav-item[data-view="${viewId}"]`);
+      if (activeBtn) activeBtn.classList.add('active');
 
-      if (viewId === 'oracle') drawOracleBooks();
+      if (viewId === 'wishlist') renderWishlist();
+      if (viewId === 'oracle' && !currentOracleBooks.length) drawOracleBooks(false);
       if (viewId === 'stats') renderStats();
       window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function quickRandomJump() {
+      switchView('oracle');
+      drawOracleBooks(true);
+    }
+
+    function jumpToTodoOracle() {
+      switchView('oracle');
+      setOracleSource('shelf');
+      setOraclePool('todo');
     }
 
     function toggleFilters() {
@@ -1104,7 +2102,7 @@
       renderShelf();
     }
 
-    /* ==================== GAS 網址設定與雙重連線 ==================== */
+    /* ==================== GAS 連線與資料同步 ==================== */
     function initGasUrl() {
       try {
         const saved = localStorage.getItem(GAS_STORAGE_KEY);
@@ -1124,7 +2122,7 @@
       GAS_URL = val;
       try { localStorage.setItem(GAS_STORAGE_KEY, val); } catch (e) {}
       showToast('已儲存網址，正在重新連線試算表…');
-      loadBooks();
+      loadBooks(false);
     }
 
     function resetGasUrl() {
@@ -1133,60 +2131,51 @@
       const input = document.getElementById('gasUrlInput');
       if (input) input.value = GAS_URL;
       showToast('已恢復預設 GAS 網址');
-      loadBooks();
+      loadBooks(false);
+    }
+
+    function activatePreviewFallback(showBanner = true) {
+      isPreviewMode = true;
+      allBooks = DEMO_BOOKS.map(b => ({ ...b }));
+      const badge = document.getElementById('previewBadge');
+      if (badge) badge.style.display = 'inline-flex';
+      populateTagFilter();
+      renderShelf();
+      renderWishlist();
+      if (showBanner) {
+        const banner = document.getElementById('authBanner');
+        if (banner) banner.classList.add('show');
+      }
     }
 
     function updateGasStatus(ok, msg) {
       const el = document.getElementById('gasStatusText');
       if (el) {
         el.innerHTML = ok
-          ? `<span style="color:#3d7a68; font-weight:600;">● 已成功連線試算表</span>（${escapeHtml(msg)}）`
-          : `<span style="color:#b84a58; font-weight:600;">● 連線或授權異常</span>：${escapeHtml(msg)}`;
+          ? `<span style="color:#42665c; font-weight:600;">● 已成功連線試算表</span>（${escapeHtml(msg)}）`
+          : `<span style="color:#9e3b46; font-weight:600;">● 目前為預覽模式</span>：${escapeHtml(msg)}`;
       }
       const banner = document.getElementById('authBanner');
-      const bannerText = document.getElementById('authBannerText');
       const detail = document.getElementById('authErrorDetail');
+      const badge = document.getElementById('previewBadge');
       if (ok) {
+        isPreviewMode = false;
         if (banner) banner.classList.remove('show');
+        if (badge) badge.style.display = 'none';
         if (detail) { detail.style.display = 'none'; detail.textContent = ''; }
       } else {
-        if (bannerText) bannerText.textContent = '⚠️ 雲端授權或連線異常：' + msg;
-        if (banner) banner.classList.add('show');
-        if (detail) { detail.style.display = 'block'; detail.textContent = '偵測到錯誤：' + msg; }
-        const today = new Date().toISOString().slice(0, 10);
-        try {
-          if (localStorage.getItem(AUTH_HIDE_KEY) !== today) {
-            openAuthModal();
-          }
-        } catch (e) {}
+        if (detail) { detail.style.display = 'block'; detail.textContent = '連線訊息：' + msg; }
       }
     }
 
     function openAuthModal() {
-      const today = new Date().toISOString().slice(0, 10);
-      const chk = document.getElementById('hideAuthTodayChk');
-      try { if (chk) chk.checked = localStorage.getItem(AUTH_HIDE_KEY) === today; } catch (e) {}
-      const modal = document.getElementById('authModal');
-      if (modal) modal.classList.add('open');
+      document.getElementById('authModal').classList.add('open');
     }
-
     function closeAuthModal() {
-      const modal = document.getElementById('authModal');
-      if (modal) modal.classList.remove('open');
+      document.getElementById('authModal').classList.remove('open');
     }
-
     function dismissAuthBanner() {
-      const banner = document.getElementById('authBanner');
-      if (banner) banner.classList.remove('show');
-    }
-
-    function toggleHideAuthToday() {
-      const chk = document.getElementById('hideAuthTodayChk');
-      const today = new Date().toISOString().slice(0, 10);
-      try {
-        if (chk && chk.checked) localStorage.setItem(AUTH_HIDE_KEY, today);
-        else localStorage.removeItem(AUTH_HIDE_KEY);
-      } catch (e) {}
+      document.getElementById('authBanner').classList.remove('show');
     }
 
     function copyCurrentGasUrl() {
@@ -1199,27 +2188,40 @@
       showToast('已複製 GAS 網址');
     }
 
-    async function loadBooks() {
-      const countText = document.getElementById('resultCountText');
-      if (countText) countText.textContent = '正在連線墨閣試算表…';
+    /**
+     * 同時相容既有試算表資料結構：
+     * 若後端有回傳 synopsis 則直接使用；若舊資料尚未拆分欄位，仍可流暢閱讀。
+     */
+    function normalizeBooks(rawList) {
+      return rawList.map(item => ({
+        ...item,
+        synopsis: item.synopsis || item.intro || item.description || ''
+      }));
+    }
 
+    async function loadBooks(silentOnFail = false) {
       try {
+        const controller = new AbortController();
+        const timeoutId = setTimeout(() => controller.abort(), 9000);
         const resp = await fetch(`${GAS_URL}?action=searchBooks&_t=${Date.now()}`, {
           method: 'GET',
-          redirect: 'follow'
+          redirect: 'follow',
+          signal: controller.signal
         });
+        clearTimeout(timeoutId);
         if (resp.ok) {
           const res = await resp.json();
-          if (res && res.success) {
-            allBooks = Array.isArray(res.data) ? res.data : [];
+          if (res && res.success && Array.isArray(res.data)) {
+            allBooks = normalizeBooks(res.data);
+            updateGasStatus(true, `共載入 ${allBooks.length} 部藏書`);
             populateTagFilter();
             renderShelf();
-            updateGasStatus(true, `共載入 ${allBooks.length} 筆藏書`);
+            renderWishlist();
             return;
           }
         }
       } catch (e) {
-        // 進入 JSONP 備援
+        // 靜默切換至 JSONP 或保留典藏預覽示範資料
       }
 
       const cbName = 'mogeCb_' + Date.now();
@@ -1228,35 +2230,30 @@
         if (window[cbName]) {
           delete window[cbName];
           script.remove();
-          updateGasStatus(false, '連線逾時，請確認 GAS 部署權限設為「所有人」並更新網址');
-          if (countText) countText.textContent = '⚠️ 資料庫連線逾時，請至右下角「⚙️ 設定」檢查 GAS 網址';
-          showToast('資料庫連線逾時，請至「設定」確認 GAS 網址');
+          updateGasStatus(false, '尚未連線試算表，現正顯示典藏預覽書目');
+          if (!silentOnFail) showToast('目前顯示典藏預覽示範資料');
         }
-      }, 25000);
+      }, 8000);
 
       window[cbName] = (res) => {
         clearTimeout(timer);
         delete window[cbName];
         script.remove();
-        if (res && res.success) {
-          allBooks = Array.isArray(res.data) ? res.data : [];
+        if (res && res.success && Array.isArray(res.data)) {
+          allBooks = normalizeBooks(res.data);
+          updateGasStatus(true, `共載入 ${allBooks.length} 部藏書`);
           populateTagFilter();
           renderShelf();
-          updateGasStatus(true, `共載入 ${allBooks.length} 筆藏書`);
+          renderWishlist();
         } else {
-          const errMsg = (res && res.error) || '回傳格式錯誤';
-          updateGasStatus(false, errMsg);
-          if (countText) countText.textContent = '⚠️ 資料庫讀取失敗：' + errMsg;
-          showToast('讀取失敗：' + errMsg);
+          updateGasStatus(false, '試算表未回傳有效資料，顯示典藏預覽書目');
         }
       };
       script.onerror = () => {
         clearTimeout(timer);
         delete window[cbName];
         script.remove();
-        updateGasStatus(false, '無法存取此 GAS 網址（可能已失效或未公開權限）');
-        if (countText) countText.textContent = '⚠️ 無法連線資料庫，請至「⚙️ 設定」貼上最新 GAS 網址';
-        showToast('無法連線至 Google Apps Script，請至「設定」更新網址');
+        updateGasStatus(false, '無法存取 GAS 網址，已呈現典藏預覽書目');
       };
       script.src = `${GAS_URL}?action=searchBooks&callback=${cbName}&_t=${Date.now()}`;
       document.body.appendChild(script);
@@ -1264,25 +2261,258 @@
 
     function populateTagFilter() {
       const select = document.getElementById('tagFilter');
-      if (!select) return;
-      const current = select.value;
+      const oracleSelect = document.getElementById('oracleTagFilter');
+      const wishlistSelect = document.getElementById('wishlistTagFilter');
       const tagSet = new Set();
       allBooks.forEach(b => {
         String(b.tags || '').split(/[,，、\s]+/).forEach(t => {
           if (t.trim()) tagSet.add(t.trim());
         });
       });
-      select.innerHTML = '<option value="">全部標籤</option>' +
-        Array.from(tagSet).sort().map(t => `<option value="${escapeHtml(t)}">${escapeHtml(t)}</option>`).join('');
-      select.value = current;
+      const optionsHtml = Array.from(tagSet).sort()
+        .map(t => `<option value="${escapeHtml(t)}">${escapeHtml(t)}</option>`).join('');
+
+      if (select) {
+        const current = select.value;
+        select.innerHTML = '<option value="">全部題材標籤</option>' + optionsHtml;
+        select.value = current;
+      }
+      if (oracleSelect) {
+        const currentOracle = oracleSelect.value;
+        oracleSelect.innerHTML = '<option value="">不限題材標籤</option>' + optionsHtml;
+        oracleSelect.value = currentOracle;
+      }
+      if (wishlistSelect) {
+        const currentWish = wishlistSelect.value;
+        const wishTags = new Set();
+        allBooks.filter(b => b.status === '待讀中').forEach(b => {
+          String(b.tags || '').split(/[,，、\s]+/).forEach(t => {
+            if (t.trim()) wishTags.add(t.trim());
+          });
+        });
+        wishlistSelect.innerHTML = '<option value="">全部題材</option>' +
+          Array.from(wishTags).sort().map(t => `<option value="${escapeHtml(t)}">${escapeHtml(t)}</option>`).join('');
+        wishlistSelect.value = currentWish;
+      }
     }
 
-    /* ==================== 渲染書櫃 ==================== */
+    /* ==================== 待讀書單（候閱清冊）渲染與快捷操作 ==================== */
+    function renderWishlist() {
+      const grid = document.getElementById('wishlistGrid');
+      if (!grid) return;
+
+      const todoBooks = allBooks.filter(b => b.status === '待讀中');
+      const totalWords = todoBooks.reduce((acc, b) => acc + (Number(b.wordCount) || 0), 0);
+      const totalEl = document.getElementById('wishlistTotal');
+      const wordsEl = document.getElementById('wishlistWords');
+      if (totalEl) totalEl.textContent = todoBooks.length;
+      if (wordsEl) wordsEl.textContent = totalWords.toFixed(1);
+
+      const q = (document.getElementById('wishlistSearchInput')?.value || '').trim().toLowerCase();
+      const tagVal = document.getElementById('wishlistTagFilter')?.value || '';
+      const sortBy = document.getElementById('wishlistSortSelect')?.value || 'newest';
+
+      let filtered = todoBooks.filter(b => {
+        if (tagVal && !String(b.tags || '').includes(tagVal)) return false;
+        if (q) {
+          const hay = [b.title, b.author, b.tags, b.synopsis, b.notes].join(' ').toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      if (sortBy === 'words_asc') {
+        filtered.sort((a, b) => (Number(a.wordCount) || 9999) - (Number(b.wordCount) || 9999));
+      } else if (sortBy === 'words_desc') {
+        filtered.sort((a, b) => (Number(b.wordCount) || 0) - (Number(a.wordCount) || 0));
+      }
+
+      const countText = document.getElementById('wishlistCountText');
+      if (countText) countText.textContent = `候閱清冊顯示 ${filtered.length} / ${todoBooks.length} 部待讀書卷`;
+
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="panel" style="grid-column:1/-1; text-align:center; padding:38px 18px; color:var(--ink-500); font-family:var(--font-serif);">
+          目前沒有符合條件的待讀書卷。可在上方快速登記想看的新書，或到「靈籤」從雲端寶庫挑幾本存入待讀！
+        </div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(book => {
+        const tagsHtml = String(book.tags || '').split(/[,，、\s]+/).filter(Boolean)
+          .map(t => `<span class="tag-pill">${escapeHtml(t)}</span>`).join('');
+        const synopsisContent = book.synopsis || '尚未填寫小說文案，點擊編輯可補上吸引你的故事簡介。';
+
+        return `
+          <article class="book-card">
+            <div>
+              <div class="book-top">
+                <div>
+                  <h3 class="book-title" onclick="openDetailModal(${book.rowIndex})">《${escapeHtml(book.title)}》</h3>
+                  <div class="book-meta-line">
+                    <span>${escapeHtml(book.author || '佚名')} 著</span>
+                    ${book.wordCount ? `<span class="meta-dot">·</span><span>${escapeHtml(book.wordCount)} 萬字</span>` : ''}
+                    ${book.rating ? `<span class="meta-dot">·</span><span class="rating-stars">${escapeHtml(book.rating)}</span>` : ''}
+                  </div>
+                </div>
+                <span class="badge badge-todo">待讀中</span>
+              </div>
+
+              ${tagsHtml ? `<div class="tags-row">${tagsHtml}</div>` : ''}
+
+              <div class="synopsis-box" onclick="openDetailModal(${book.rowIndex})">
+                <div class="synopsis-label">
+                  <span>文案 · 簡介</span>
+                  <span class="synopsis-more">展卷閱讀 ›</span>
+                </div>
+                <p class="synopsis-text">${escapeHtml(synopsisContent)}</p>
+              </div>
+
+              ${book.notes ? `<div class="note-strip"><strong>推坑箋記</strong>${escapeHtml(book.notes)}</div>` : ''}
+            </div>
+
+            <div class="card-actions" style="padding-top:12px; border-top:1px solid var(--hairline);">
+              <div style="display:flex; gap:6px;">
+                <button class="mini-btn" onclick="openDetailModal(${book.rowIndex})">展卷詳情</button>
+                <button class="mini-btn" onclick="openBookModal(${book.rowIndex})">編輯</button>
+              </div>
+              <button class="primary-btn" style="padding:7px 15px; font-size:12px;" onclick="startReadingBook(${book.rowIndex})">▶ 開始閱讀</button>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function openWishlistModal() {
+      openBookModal();
+      document.getElementById('modalTitle').textContent = '新增待讀書卷';
+      document.getElementById('fStatus').value = '待讀中';
+      document.getElementById('fRating').value = '';
+      document.getElementById('fStartDate').value = '';
+    }
+
+    async function quickAddWishlist(e) {
+      e.preventDefault();
+      const titleInput = document.getElementById('wTitle');
+      const authorInput = document.getElementById('wAuthor');
+      const tagsInput = document.getElementById('wTags');
+      const synInput = document.getElementById('wSynopsis');
+      const btn = document.getElementById('wQuickAddBtn');
+
+      const title = titleInput.value.trim();
+      if (!title) return;
+
+      const data = {
+        title,
+        author: authorInput.value.trim(),
+        status: '待讀中',
+        rating: '',
+        currentProgress: 0,
+        totalProgress: 100,
+        wordCount: '',
+        tags: tagsInput.value.trim(),
+        startDate: '',
+        endDate: '',
+        dateRange: '',
+        synopsis: synInput.value.trim(),
+        fileUrl: '',
+        notes: ''
+      };
+
+      btn.disabled = true;
+      btn.textContent = '登記中…';
+
+      if (isPreviewMode) {
+        allBooks.unshift({ rowIndex: Date.now(), ...data });
+        populateTagFilter();
+        renderShelf();
+        renderWishlist();
+        titleInput.value = '';
+        authorInput.value = '';
+        tagsInput.value = '';
+        synInput.value = '';
+        showToast(`已將《${title}》加入待讀書單`);
+        btn.disabled = false;
+        btn.textContent = '＋ 加入待讀';
+        return;
+      }
+
+      try {
+        const res = await postToGas({ action: 'appendBookRecord', data });
+        if (res && res.success) {
+          titleInput.value = '';
+          authorInput.value = '';
+          tagsInput.value = '';
+          synInput.value = '';
+          showToast(`已將《${title}》寫入雲端待讀書單`);
+          loadBooks(false);
+        } else {
+          showToast('登記失敗：' + ((res && res.error) || '未知錯誤'));
+        }
+      } catch (err) {
+        showToast('連線失敗，請檢查 GAS 網址與部署權限');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '＋ 加入待讀';
+      }
+    }
+
+    async function startReadingBook(rowIndex) {
+      const book = allBooks.find(b => Number(b.rowIndex) === Number(rowIndex));
+      if (!book) return;
+      const today = new Date().toISOString().slice(0, 10);
+
+      if (isPreviewMode) {
+        book.status = '在讀中';
+        if (!book.dateRange) book.dateRange = `${today} ~ `;
+        populateTagFilter();
+        renderShelf();
+        renderWishlist();
+        showToast(`已開啟閱讀《${book.title}》，移入「在讀中」`);
+        return;
+      }
+
+      showToast(`正在將《${book.title}》移入在讀中…`);
+      try {
+        const parts = String(book.dateRange || '').split(' ~ ');
+        const res = await postToGas({
+          action: 'updateBookRecord',
+          rowIndex: Number(book.rowIndex),
+          data: {
+            ...book,
+            status: '在讀中',
+            startDate: parts[0] || today,
+            endDate: parts[1] || ''
+          }
+        });
+        if (res && res.success) {
+          book.status = '在讀中';
+          if (!book.dateRange) book.dateRange = `${today} ~ `;
+          populateTagFilter();
+          renderShelf();
+          renderWishlist();
+          showToast(`《${book.title}》已開始閱讀，祝展卷愉快`);
+        } else {
+          showToast('更新失敗：' + ((res && res.error) || ''));
+        }
+      } catch (e) {
+        showToast('連線更新失敗，請檢查試算表連線');
+      }
+    }
+
+    /* ==================== 藏書書櫃渲染與詳情彈窗 ==================== */
+    function getBadgeClass(st) {
+      return st === '已完結' ? 'badge-done'
+        : st === '待讀中' ? 'badge-todo'
+        : st === '重溫中' ? 'badge-reread'
+        : st === '已棄坑' ? 'badge-drop'
+        : 'badge-reading';
+    }
+
     function renderShelf() {
-      const q = (document.getElementById('searchInput').value || '').trim().toLowerCase();
-      const sortBy = document.getElementById('sortSelect').value;
-      const ratingVal = document.getElementById('ratingFilter').value;
-      const tagVal = document.getElementById('tagFilter').value;
+      const q = (document.getElementById('searchInput')?.value || '').trim().toLowerCase();
+      const sortBy = document.getElementById('sortSelect')?.value || 'newest';
+      const ratingVal = document.getElementById('ratingFilter')?.value || '';
+      const tagVal = document.getElementById('tagFilter')?.value || '';
 
       const hasActiveFilter = activeStatus !== '全部' || ratingVal !== '' || tagVal !== '';
       const toggleBtn = document.getElementById('filterToggleBtn');
@@ -1290,13 +2520,15 @@
 
       document.getElementById('heroTotal').textContent = allBooks.length;
       document.getElementById('heroReading').textContent = allBooks.filter(b => b.status === '在讀中').length;
+      const doneEl = document.getElementById('heroDone');
+      if (doneEl) doneEl.textContent = allBooks.filter(b => b.status === '已完結').length;
 
       let filtered = allBooks.filter(b => {
         if (activeStatus !== '全部' && (b.status || '待讀中') !== activeStatus) return false;
         if (ratingVal && b.rating !== ratingVal) return false;
         if (tagVal && !String(b.tags || '').includes(tagVal)) return false;
         if (q) {
-          const hay = [b.title, b.author, b.tags, b.notes].join(' ').toLowerCase();
+          const hay = [b.title, b.author, b.tags, b.synopsis, b.notes].join(' ').toLowerCase();
           if (!hay.includes(q)) return false;
         }
         return true;
@@ -1318,8 +2550,8 @@
 
       const grid = document.getElementById('booksGrid');
       if (!filtered.length) {
-        grid.innerHTML = `<div class="panel" style="grid-column:1/-1; text-align:center; padding:32px 16px; color:var(--muted);">
-          尚無符合條件的書卷，點擊右上角「＋ 新增書目」或調整篩選條件試試吧！
+        grid.innerHTML = `<div class="panel" style="grid-column:1/-1; text-align:center; padding:36px 16px; color:var(--ink-500); font-family:var(--font-serif);">
+          尚無符合條件的書卷，點擊右上角「＋ 收錄新卷」或調整篩選條件試試吧。
         </div>`;
         return;
       }
@@ -1329,39 +2561,43 @@
         const tot = Number(book.totalProgress) || 100;
         const pct = tot > 0 ? Math.min(100, Math.round((cur / tot) * 100)) : 0;
         const st = book.status || '在讀中';
-        const badgeCls = st === '已完結' ? 'badge-done'
-          : st === '待讀中' ? 'badge-todo'
-          : st === '重溫中' ? 'badge-reread'
-          : st === '已棄坑' ? 'badge-drop'
-          : 'badge-reading';
-
+        const badgeCls = getBadgeClass(st);
         const tagsHtml = String(book.tags || '').split(/[,，、\s]+/).filter(Boolean)
-          .map(t => `<span class="tag-pill">#${escapeHtml(t)}</span>`).join('');
+          .map(t => `<span class="tag-pill">${escapeHtml(t)}</span>`).join('');
+        const synopsisContent = book.synopsis || '尚未填寫小說文案，點擊編輯可補上故事簡介。';
 
         return `
           <article class="book-card">
             <div>
               <div class="book-top">
                 <div>
-                  <h3 class="book-title">${escapeHtml(book.title)}</h3>
-                  <p class="book-author">作者：${escapeHtml(book.author || '佚名')} ${book.wordCount ? `· ${book.wordCount} 萬字` : ''}</p>
+                  <h3 class="book-title" onclick="openDetailModal(${book.rowIndex})">《${escapeHtml(book.title)}》</h3>
+                  <div class="book-meta-line">
+                    <span>${escapeHtml(book.author || '佚名')} 著</span>
+                    ${book.wordCount ? `<span class="meta-dot">·</span><span>${escapeHtml(book.wordCount)} 萬字</span>` : ''}
+                    ${book.rating ? `<span class="meta-dot">·</span><span class="rating-stars">${escapeHtml(book.rating)}</span>` : ''}
+                  </div>
                 </div>
                 <span class="badge ${badgeCls}">${escapeHtml(st)}</span>
               </div>
 
-              <div class="meta-row" style="margin-top:8px;">
-                ${book.rating ? `<span>${escapeHtml(book.rating)}</span>` : ''}
-                ${book.dateRange ? `<span>📅 ${escapeHtml(book.dateRange)}</span>` : ''}
+              ${tagsHtml ? `<div class="tags-row">${tagsHtml}</div>` : ''}
+
+              <div class="synopsis-box" onclick="openDetailModal(${book.rowIndex})">
+                <div class="synopsis-label">
+                  <span>文案 · 簡介</span>
+                  <span class="synopsis-more">展卷閱讀 ›</span>
+                </div>
+                <p class="synopsis-text">${escapeHtml(synopsisContent)}</p>
               </div>
 
-              ${tagsHtml ? `<div class="meta-row" style="margin-top:8px;">${tagsHtml}</div>` : ''}
-              ${book.notes ? `<p class="book-notes" style="margin-top:10px;">${escapeHtml(book.notes)}</p>` : ''}
+              ${book.notes ? `<div class="note-strip"><strong>箋記</strong>${escapeHtml(book.notes)}</div>` : ''}
             </div>
 
             <div>
               <div class="progress-wrap">
                 <div class="progress-head">
-                  <span>閱讀進度：${cur} / ${tot} 章</span>
+                  <span>閱讀進度 · ${cur} / ${tot} 章</span>
                   <b>${pct}%</b>
                 </div>
                 <div class="progress-bar">
@@ -1369,20 +2605,88 @@
                 </div>
               </div>
 
-              <div class="card-actions" style="margin-top:10px;">
+              <div class="card-actions">
                 <div style="display:flex; gap:6px;">
                   <button class="mini-btn" onclick="quickStep(${book.rowIndex}, 1)">＋1章</button>
                   <button class="mini-btn" onclick="quickStep(${book.rowIndex}, 5)">＋5章</button>
                 </div>
                 <div style="display:flex; gap:6px;">
-                  ${book.fileUrl ? `<a class="mini-btn" href="${escapeHtml(book.fileUrl)}" target="_blank" rel="noopener" style="text-decoration:none;">📖 閱讀</a>` : ''}
-                  <button class="mini-btn" onclick="openBookModal(${book.rowIndex})">✏️ 編輯</button>
+                  <button class="mini-btn accent" onclick="openDetailModal(${book.rowIndex})">展卷詳情</button>
+                  <button class="mini-btn" onclick="openBookModal(${book.rowIndex})">編輯</button>
                 </div>
               </div>
             </div>
           </article>
         `;
       }).join('');
+    }
+
+    function openDetailModal(rowIndex, externalBook = null) {
+      const book = externalBook || allBooks.find(b => Number(b.rowIndex) === Number(rowIndex));
+      if (!book) return;
+
+      const isVaultItem = Boolean(externalBook);
+      const st = isVaultItem ? (book.folder || '雲端寶庫') : (book.status || '在讀中');
+      const badge = document.getElementById('dStatusBadge');
+      badge.textContent = st;
+      badge.className = isVaultItem ? 'vault-folder-badge' : `badge ${getBadgeClass(st)}`;
+
+      document.getElementById('dTitle').textContent = `《${book.title || '無題'}》`;
+      document.getElementById('dMeta').innerHTML = [
+        `<span>${escapeHtml(book.author || '佚名')} 著</span>`,
+        book.wordCount ? `<span class="meta-dot">·</span><span>${escapeHtml(book.wordCount)} 萬字</span>` : '',
+        book.rating ? `<span class="meta-dot">·</span><span class="rating-stars">${escapeHtml(book.rating)}</span>` : '',
+        book.dateRange ? `<span class="meta-dot">·</span><span>${escapeHtml(book.dateRange)}</span>` : ''
+      ].filter(Boolean).join('');
+
+      document.getElementById('dTags').innerHTML = String(book.tags || '').split(/[,，、\s]+/).filter(Boolean)
+        .map(t => `<span class="tag-pill">${escapeHtml(t)}</span>`).join('');
+
+      document.getElementById('dSynopsis').textContent = book.synopsis || '尚未填寫小說文案。';
+
+      const notesWrap = document.getElementById('dNotesWrap');
+      if (book.notes) {
+        notesWrap.style.display = 'block';
+        document.getElementById('dNotes').textContent = book.notes;
+      } else {
+        notesWrap.style.display = 'none';
+      }
+
+      const cur = Number(book.currentProgress) || 0;
+      const tot = Number(book.totalProgress) || 100;
+      const pct = tot > 0 ? Math.min(100, Math.round((cur / tot) * 100)) : 0;
+      document.getElementById('dProgressText').textContent = isVaultItem
+        ? '來源：Google Drive 雲端寶庫'
+        : `閱讀進度：${cur} / ${tot} 章（${pct}%）`;
+
+      const fileLink = document.getElementById('dFileLink');
+      if (book.fileUrl) {
+        fileLink.href = book.fileUrl;
+        fileLink.style.display = 'inline-block';
+      } else {
+        fileLink.style.display = 'none';
+      }
+
+      const editBtn = document.getElementById('dEditBtn');
+      if (isVaultItem) {
+        editBtn.textContent = '＋ 收錄進藏書閣';
+        editBtn.onclick = () => {
+          closeDetailModal();
+          importVaultBookToShelf(book.id);
+        };
+      } else {
+        editBtn.textContent = '編輯此卷';
+        editBtn.onclick = () => {
+          closeDetailModal();
+          openBookModal(book.rowIndex);
+        };
+      }
+
+      document.getElementById('detailModal').classList.add('open');
+    }
+
+    function closeDetailModal() {
+      document.getElementById('detailModal').classList.remove('open');
     }
 
     /* ==================== 新增 / 編輯 / 進度寫入 ==================== */
@@ -1406,11 +2710,12 @@
           const parts = String(book.dateRange || '').split(' ~ ');
           document.getElementById('fStartDate').value = parts[0] || '';
           document.getElementById('fEndDate').value = parts[1] || '';
+          document.getElementById('fSynopsis').value = book.synopsis || '';
           document.getElementById('fFileUrl').value = book.fileUrl || '';
           document.getElementById('fNotes').value = book.notes || '';
         }
       } else {
-        document.getElementById('modalTitle').textContent = '新增藏書紀錄';
+        document.getElementById('modalTitle').textContent = '收錄新卷';
         document.getElementById('fStartDate').value = new Date().toISOString().slice(0, 10);
       }
       document.getElementById('bookModal').classList.add('open');
@@ -1433,23 +2738,45 @@
       e.preventDefault();
       const btn = document.getElementById('saveBookBtn');
       btn.disabled = true;
-      btn.textContent = '儲存中…';
+      btn.textContent = '存入中…';
 
       const rowIndex = document.getElementById('editRowIndex').value;
+      const startDate = document.getElementById('fStartDate').value;
+      const endDate = document.getElementById('fEndDate').value;
       const data = {
-        title: document.getElementById('fTitle').value,
-        author: document.getElementById('fAuthor').value,
+        title: document.getElementById('fTitle').value.trim(),
+        author: document.getElementById('fAuthor').value.trim(),
         status: document.getElementById('fStatus').value,
         rating: document.getElementById('fRating').value,
         currentProgress: Number(document.getElementById('fCurrent').value) || 0,
         totalProgress: Number(document.getElementById('fTotal').value) || 100,
         wordCount: document.getElementById('fWords').value,
-        tags: document.getElementById('fTags').value,
-        startDate: document.getElementById('fStartDate').value,
-        endDate: document.getElementById('fEndDate').value,
-        fileUrl: document.getElementById('fFileUrl').value,
-        notes: document.getElementById('fNotes').value
+        tags: document.getElementById('fTags').value.trim(),
+        startDate,
+        endDate,
+        dateRange: startDate || endDate ? `${startDate} ~ ${endDate}` : '',
+        synopsis: document.getElementById('fSynopsis').value.trim(),
+        fileUrl: document.getElementById('fFileUrl').value.trim(),
+        notes: document.getElementById('fNotes').value.trim()
       };
+
+      if (isPreviewMode) {
+        if (rowIndex) {
+          const idx = allBooks.findIndex(b => Number(b.rowIndex) === Number(rowIndex));
+          if (idx !== -1) allBooks[idx] = { ...allBooks[idx], ...data };
+          showToast(`已更新《${data.title}》（預覽模式）`);
+        } else {
+          allBooks.unshift({ rowIndex: Date.now(), ...data });
+          showToast(`已收錄《${data.title}》進藏書閣（預覽模式）`);
+        }
+        populateTagFilter();
+        renderShelf();
+        renderWishlist();
+        closeBookModal();
+        btn.disabled = false;
+        btn.textContent = '存入墨閣書庫';
+        return;
+      }
 
       try {
         const res = await postToGas(
@@ -1458,9 +2785,9 @@
             : { action: 'appendBookRecord', data }
         );
         if (res && res.success) {
-          showToast(res.message || '儲存成功！');
+          showToast(res.message || '儲存成功');
           closeBookModal();
-          loadBooks();
+          loadBooks(false);
         } else {
           showToast('儲存失敗：' + ((res && res.error) || '未知錯誤'));
         }
@@ -1468,17 +2795,51 @@
         showToast('連線寫入失敗，請確認 GAS 網址與部署權限');
       } finally {
         btn.disabled = false;
-        btn.textContent = '💾 存入墨閣試算表';
+        btn.textContent = '存入墨閣書庫';
       }
+    }
+    /* 從雲端寶庫抽出的書，一鍵帶入「收錄新卷」彈窗（可指定「在讀中」或「待讀中」） */
+    function importVaultBookToShelf(vaultId, defaultStatus = '在讀中') {
+      const book = vaultBooks.find(b => String(b.id) === String(vaultId));
+      if (!book) return;
+      openBookModal();
+      document.getElementById('modalTitle').textContent = defaultStatus === '待讀中'
+        ? '自寶庫加入待讀書單'
+        : '自寶庫收錄新卷';
+      document.getElementById('fTitle').value = book.title || '';
+      document.getElementById('fAuthor').value = book.author || '';
+      document.getElementById('fStatus').value = defaultStatus;
+      if (defaultStatus === '待讀中') {
+        document.getElementById('fRating').value = '';
+        document.getElementById('fStartDate').value = '';
+      }
+      document.getElementById('fWords').value = book.wordCount || '';
+      document.getElementById('fTags').value = book.tags || book.folder || '';
+      document.getElementById('fSynopsis').value = book.synopsis || '';
+      document.getElementById('fFileUrl').value = book.fileUrl || '';
+      showToast(`已帶入寶庫書目《${book.title}》，確認後即可存入${defaultStatus === '待讀中' ? '待讀書單' : '書櫃'}`);
     }
 
     async function quickStep(rowIndex, delta) {
+      const book = allBooks.find(b => Number(b.rowIndex) === Number(rowIndex));
+      if (isPreviewMode && book) {
+        const tot = Number(book.totalProgress) || 100;
+        const next = Math.min(tot, (Number(book.currentProgress) || 0) + delta);
+        book.currentProgress = next;
+        if (next >= tot) book.status = '已完結';
+        else if (book.status === '待讀中') book.status = '在讀中';
+        renderShelf();
+        renderWishlist();
+        showToast(`《${book.title}》已推進至第 ${next} 章（預覽模式）`);
+        return;
+      }
+
       showToast(`正在更新進度 +${delta} 章…`);
       try {
         const res = await postToGas({ action: 'updateProgressQuick', rowIndex, delta });
         if (res && res.success) {
           showToast(`已推進至第 ${res.newProgress} 章（${res.pct}%）`);
-          loadBooks();
+          loadBooks(true);
         } else {
           showToast('更新失敗：' + ((res && res.error) || ''));
         }
@@ -1487,23 +2848,438 @@
       }
     }
 
-    /* ==================== 靈籤與統計 ==================== */
-    function drawOracleBooks() {
+    /* ==================== 靈籤（雲端寶庫 × 藏書書櫃 雙源抽書）與統計 ==================== */
+    function cleanBookTitle(t) {
+      return String(t || '').toLowerCase().replace(/[\s《》【】\[\]()（）「」『』_\-.,，。:：、!！?？~～]/g, '');
+    }
+
+    function getSeenDriveTitles() {
+      try {
+        const list = JSON.parse(localStorage.getItem(SEEN_DRIVE_KEY));
+        return Array.isArray(list) ? list : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function markDriveBookSeen(title, slotIndex) {
+      try {
+        const cleaned = cleanBookTitle(title);
+        const current = getSeenDriveTitles();
+        if (cleaned && !current.includes(cleaned)) {
+          localStorage.setItem(SEEN_DRIVE_KEY, JSON.stringify(current.concat(cleaned)));
+        }
+        showToast(`記下了《${title}》，之後不再抽這本`);
+      } catch (e) {
+        showToast('瀏覽器無法儲存這筆紀錄');
+      }
+      updateSeenVaultBtn();
+      rerollSingleOracle(slotIndex, true);
+    }
+
+    function clearSeenDriveTitles() {
+      try { localStorage.removeItem(SEEN_DRIVE_KEY); } catch (e) {}
+      updateSeenVaultBtn();
+      showToast('已清除「看過了」略過清單，寶庫書目重新回到籤筒');
+      if (oracleSource === 'vault') drawOracleBooks(true);
+    }
+
+    function updateSeenVaultBtn() {
+      const btn = document.getElementById('clearSeenVaultBtn');
+      if (!btn) return;
+      const count = getSeenDriveTitles().length;
+      if (oracleSource === 'vault' && count > 0) {
+        btn.style.display = 'inline-block';
+        btn.textContent = `已略過 ${count} 本 · 重置`;
+      } else {
+        btn.style.display = 'none';
+      }
+    }
+
+    function initVaultFallback() {
+      isVaultPreview = true;
+      vaultBooks = DEMO_VAULT_BOOKS.map(b => ({ ...b }));
+      populateVaultFilters();
+      updateSeenVaultBtn();
+    }
+
+    /**
+     * 使用與原本 oracle-drive.js 相同的 listDriveBooks 端點（先 fetch，失敗時改用 JSONP 備援）
+     * 確保能直接讀取你 Google Drive 雲端寶庫的真實書單與檔案連結
+     */
+    async function fetchDriveListFromGas(timeoutMs = 25000) {
+      const url = `${GAS_URL}?action=listDriveBooks&_t=${Date.now()}`;
+      try {
+        const controller = new AbortController();
+        const tid = setTimeout(() => controller.abort(), Math.min(timeoutMs, 15000));
+        const resp = await fetch(url, { method: 'GET', redirect: 'follow', signal: controller.signal });
+        clearTimeout(tid);
+        if (resp.ok) return await resp.json();
+      } catch (e) {
+        // 進入 JSONP 備援
+      }
+
+      return new Promise((resolve, reject) => {
+        const cbName = 'mogeDrive_' + Date.now();
+        const script = document.createElement('script');
+        const cleanup = () => {
+          clearTimeout(timer);
+          script.remove();
+          window[cbName] = () => {};
+        };
+        const fail = () => {
+          cleanup();
+          reject(new Error('Apps Script 尚未回傳寶庫清單，請確認已部署包含 listDriveBooks 的新版本'));
+        };
+        const timer = setTimeout(fail, timeoutMs);
+        window[cbName] = (res) => { cleanup(); resolve(res); };
+        script.onerror = fail;
+        script.src = `${url}&callback=${cbName}`;
+        document.body.appendChild(script);
+      });
+    }
+
+    async function loadVaultBooks(silent = false) {
+      const hint = document.getElementById('oraclePoolHint');
+      if (!silent && hint && oracleSource === 'vault') {
+        hint.innerHTML = '正在開啟雲端寶庫…';
+      }
+
+      try {
+        const res = await fetchDriveListFromGas(silent ? 12000 : 60000);
+        if (res && res.success && Array.isArray(res.data) && res.data.length) {
+          vaultBooks = normalizeVaultBooks(res.data);
+          isVaultPreview = false;
+          populateVaultFilters();
+          updateSeenVaultBtn();
+          if (oracleSource === 'vault') drawOracleBooks(false);
+          if (!silent) showToast(`已同步雲端寶庫，共 ${vaultBooks.length} 卷`);
+          return;
+        }
+        if (!silent) {
+          showToast((res && res.error) || '雲端寶庫目前沒有檔案，先顯示示範書單');
+        }
+      } catch (err) {
+        if (!silent) showToast('連線雲端寶庫逾時或受限，目前顯示寶庫示範書單');
+      }
+      if (oracleSource === 'vault') drawOracleBooks(false);
+    }
+
+    function normalizeVaultBooks(list) {
+      return list.map((item, idx) => ({
+        id: String(item.id || item.fileId || ('v_' + idx)),
+        title: String(item.title || item.name || '未命名書卷').replace(/\.(txt|epub|pdf)$/i, ''),
+        author: item.author || '',
+        folder: item.folder || item.category || item.folderName || '雲端寶庫',
+        wordCount: item.wordCount || '',
+        tags: item.tags || '',
+        synopsis: item.synopsis || item.description || item.intro || '',
+        fileUrl: item.url || item.fileUrl || item.webViewLink || ''
+      }));
+    }
+
+    function populateVaultFilters() {
+      const sel = document.getElementById('oracleVaultFolder');
+      if (!sel) return;
+      const current = sel.value;
+      const folders = Array.from(new Set(vaultBooks.map(b => b.folder).filter(Boolean))).sort();
+      sel.innerHTML = '<option value="">全部寶庫分類</option>' +
+        folders.map(f => `<option value="${escapeHtml(f)}">${escapeHtml(f)}</option>`).join('');
+      sel.value = current;
+    }
+
+    function setOracleSource(src) {
+      oracleSource = src;
+      document.getElementById('srcVaultBtn').classList.toggle('active', src === 'vault');
+      document.getElementById('srcShelfBtn').classList.toggle('active', src === 'shelf');
+      document.getElementById('oracleVaultControls').style.display = src === 'vault' ? 'block' : 'none';
+      document.getElementById('oracleShelfControls').style.display = src === 'shelf' ? 'block' : 'none';
+      document.getElementById('reloadVaultBtn').style.display = src === 'vault' ? 'inline-block' : 'none';
+      document.getElementById('drawOracleBtn').textContent = src === 'vault' ? '✦ 寶庫搖籤' : '✦ 書櫃搖籤';
+      updateSeenVaultBtn();
+      currentOracleBooks = [];
+      drawOracleBooks(true);
+    }
+
+    function renderOraclePoolPills() {
+      const wrap = document.getElementById('oraclePoolPills');
+      if (!wrap) return;
+      wrap.innerHTML = ORACLE_POOLS.map(p => `
+        <button class="quiet-btn ${oraclePoolFilter === p.id ? 'active' : ''}" onclick="setOraclePool('${p.id}')">${p.label}</button>
+      `).join('');
+    }
+
+    function setOraclePool(poolId) {
+      oraclePoolFilter = poolId;
+      renderOraclePoolPills();
+      drawOracleBooks(true);
+    }
+
+    function setOracleMode(mode) {
+      oracleMode = mode;
+      document.getElementById('modeSingleBtn').classList.toggle('active', mode === 'single');
+      document.getElementById('modeTripleBtn').classList.toggle('active', mode === 'triple');
+      drawOracleBooks(true);
+    }
+
+    function getOracleItemKey(book) {
+      return oracleSource === 'vault' ? String(book.id) : String(book.rowIndex);
+    }
+
+    function getFilteredOraclePool() {
+      if (oracleSource === 'vault') {
+        const folderVal = (document.getElementById('oracleVaultFolder')?.value || '').trim();
+        const lenVal = (document.getElementById('oracleVaultLength')?.value || '').trim();
+        const excludeShelf = Boolean(document.getElementById('excludeShelfChk')?.checked);
+
+        // 沿用 oracle-drive.js 的智慧書名比對：排除書櫃已收錄 + 按過「看過了」的書
+        const seenList = getSeenDriveTitles();
+        const knownTitles = (excludeShelf ? allBooks.map(x => cleanBookTitle(x.title)) : [])
+          .concat(seenList)
+          .filter(t => t.length >= 2);
+
+        return vaultBooks.filter(b => {
+          if (folderVal && b.folder !== folderVal) return false;
+          const cleaned = cleanBookTitle(b.title);
+          if (knownTitles.some(t => cleaned.includes(t))) return false;
+          if (lenVal) {
+            const w = Number(b.wordCount) || 0;
+            if (!w) return false;
+            if (lenVal === 'short' && w >= 50) return false;
+            if (lenVal === 'medium' && (w < 50 || w > 100)) return false;
+            if (lenVal === 'long' && w <= 100) return false;
+          }
+          return true;
+        });
+      }
+
+      const tagVal = (document.getElementById('oracleTagFilter')?.value || '').trim();
+      const lenVal = (document.getElementById('oracleLengthFilter')?.value || '').trim();
+
+      return allBooks.filter(b => {
+        if (oraclePoolFilter === 'no_drop' && b.status === '已棄坑') return false;
+        if (oraclePoolFilter === 'todo' && b.status !== '待讀中') return false;
+        if (oraclePoolFilter === 'five_star' && b.rating !== '⭐⭐⭐⭐⭐') return false;
+        if (oraclePoolFilter === 'reading' && b.status !== '在讀中') return false;
+        if (tagVal && !String(b.tags || '').includes(tagVal)) return false;
+
+        if (lenVal) {
+          const w = Number(b.wordCount) || 0;
+          if (!w) return false;
+          if (lenVal === 'short' && w >= 50) return false;
+          if (lenVal === 'medium' && (w < 50 || w > 100)) return false;
+          if (lenVal === 'long' && w <= 100) return false;
+        }
+        return true;
+      });
+    }
+
+    /* 智慧防重洗牌：優先抽出近期未出現過的書目 */
+    function pickWeightedRandom(pool, count, excludeIds = []) {
+      const excluded = new Set(excludeIds.map(String));
+      const candidates = pool.filter(b => !excluded.has(getOracleItemKey(b)));
+      const source = candidates.length >= count ? candidates : pool;
+
+      const fresh = source.filter(b => !recentOracleIds.includes(getOracleItemKey(b)));
+      const stale = source.filter(b => recentOracleIds.includes(getOracleItemKey(b)));
+
+      const shuffle = arr => [...arr].sort(() => Math.random() - 0.5);
+      const ordered = [...shuffle(fresh), ...shuffle(stale)];
+      return ordered.slice(0, count);
+    }
+
+    function drawOracleBooks(animate = false) {
       const grid = document.getElementById('oracleGrid');
-      if (!allBooks.length) {
-        grid.innerHTML = `<div class="panel" style="grid-column:1/-1;">書櫃目前尚無藏書，先新增幾部書卷再來問籤吧！</div>`;
+      const hint = document.getElementById('oraclePoolHint');
+      const btn = document.getElementById('drawOracleBtn');
+      const pool = getFilteredOraclePool();
+      updateSeenVaultBtn();
+
+      if (hint) {
+        const srcLabel = oracleSource === 'vault'
+          ? (isVaultPreview ? '雲端寶庫（示範書單）符合條件' : '雲端寶庫（未看過）符合條件')
+          : '藏書書櫃符合條件';
+        hint.innerHTML = `${srcLabel}：<b>${pool.length}</b> 卷`;
+      }
+
+      if (!pool.length) {
+        currentOracleBooks = [];
+        grid.className = 'oracle-grid';
+        grid.innerHTML = `<div class="panel" style="grid-column:1/-1; text-align:center; padding:38px 20px; color:var(--ink-500); font-family:var(--font-serif);">
+          此條件下籤筒空空如也，請調整分類、篇幅或重置已略過清單後再搖一次籤吧。
+        </div>`;
         return;
       }
-      const pool = [...allBooks].sort(() => Math.random() - 0.5).slice(0, 3);
-      const titles = ['上籤 · 溫故知新', '吉籤 · 桃花書緣', '雅籤 · 靜夜宜讀'];
-      grid.innerHTML = pool.map((b, idx) => `
-        <div class="oracle-card">
-          <div style="font-size:12px; font-weight:700; color:#b84a58;">🎋 ${titles[idx]}</div>
-          <h3 style="margin:8px 0 4px; font-family:'Noto Serif TC', serif;">${escapeHtml(b.title)}</h3>
-          <p style="margin:0; font-size:12.5px; color:var(--muted);">作者：${escapeHtml(b.author || '佚名')} · ${escapeHtml(b.status || '')}</p>
-          <p style="margin:10px 0 0; font-size:13px; line-height:1.6;">${escapeHtml(b.notes || '宜焚香泡茶，展卷細品字裡行間的風月情長。')}</p>
-        </div>
-      `).join('');
+
+      const executeDraw = () => {
+        const count = oracleMode === 'single' ? 1 : Math.min(3, pool.length);
+        const excludeCurrent = pool.length > count ? currentOracleBooks.map(getOracleItemKey) : [];
+        const picked = pickWeightedRandom(pool, count, excludeCurrent);
+        currentOracleBooks = picked;
+
+        picked.forEach(b => {
+          const id = getOracleItemKey(b);
+          recentOracleIds = [id, ...recentOracleIds.filter(x => x !== id)].slice(0, 10);
+        });
+        renderOracleCards();
+      };
+
+      if (animate && btn) {
+        btn.classList.remove('oracle-shaking');
+        void btn.offsetWidth;
+        btn.classList.add('oracle-shaking');
+        grid.style.opacity = '0.35';
+        grid.style.transition = 'opacity 0.18s ease';
+        setTimeout(() => {
+          executeDraw();
+          grid.style.opacity = '1';
+        }, 220);
+      } else {
+        executeDraw();
+      }
+    }
+
+    function rerollSingleOracle(slotIndex, silentToast = false) {
+      const pool = getFilteredOraclePool();
+      if (!pool.length) {
+        drawOracleBooks(false);
+        return;
+      }
+      const usedIds = currentOracleBooks.map(getOracleItemKey);
+      const replacement = pickWeightedRandom(pool, 1, usedIds)[0];
+
+      if (!replacement || (currentOracleBooks[slotIndex] && getOracleItemKey(replacement) === getOracleItemKey(currentOracleBooks[slotIndex]))) {
+        if (silentToast) {
+          drawOracleBooks(false);
+        } else {
+          showToast('符合條件的書卷都已展示在檯面上囉');
+        }
+        return;
+      }
+      currentOracleBooks[slotIndex] = replacement;
+      const repKey = getOracleItemKey(replacement);
+      recentOracleIds = [repKey, ...recentOracleIds.filter(x => x !== repKey)].slice(0, 10);
+      renderOracleCards();
+      if (!silentToast) showToast(`已為你換上一卷：《${replacement.title}》`);
+    }
+
+    function openVaultDetailById(vaultId) {
+      const book = vaultBooks.find(b => String(b.id) === String(vaultId));
+      if (book) openDetailModal(null, book);
+    }
+
+    async function startReadingFromOracle(rowIndex) {
+      const book = allBooks.find(b => Number(b.rowIndex) === Number(rowIndex));
+      if (!book) return;
+
+      const targetStatus = book.status === '已完結' ? '重溫中' : '在讀中';
+      if (book.status === targetStatus) {
+        openDetailModal(rowIndex);
+        return;
+      }
+
+      if (isPreviewMode) {
+        book.status = targetStatus;
+        renderShelf();
+        renderOracleCards();
+        showToast(`已將《${book.title}》設為「${targetStatus}」，祝展卷愉快`);
+        return;
+      }
+
+      showToast(`正在將《${book.title}》更新為「${targetStatus}」…`);
+      try {
+        const parts = String(book.dateRange || '').split(' ~ ');
+        const res = await postToGas({
+          action: 'updateBookRecord',
+          rowIndex: Number(book.rowIndex),
+          data: {
+            ...book,
+            status: targetStatus,
+            startDate: parts[0] || new Date().toISOString().slice(0, 10),
+            endDate: parts[1] || ''
+          }
+        });
+        if (res && res.success) {
+          book.status = targetStatus;
+          renderShelf();
+          renderOracleCards();
+          showToast(`《${book.title}》已切換為「${targetStatus}」`);
+        } else {
+          showToast('更新失敗：' + ((res && res.error) || ''));
+        }
+      } catch (e) {
+        showToast('連線更新失敗，請檢查試算表連線');
+      }
+    }
+
+    function renderOracleCards() {
+      const grid = document.getElementById('oracleGrid');
+      const isSingle = oracleMode === 'single';
+      const isVault = oracleSource === 'vault';
+      grid.className = isSingle ? 'oracle-grid single-mode' : 'oracle-grid';
+
+      grid.innerHTML = currentOracleBooks.map((b, idx) => {
+        const seed = isVault ? (String(b.id).charCodeAt(String(b.id).length - 1) || idx) : (Math.abs(Number(b.rowIndex) || idx));
+        const poem = ORACLE_POEMS[(seed + idx) % ORACLE_POEMS.length];
+        const driveHook = DRIVE_HOOKS[(seed + idx) % DRIVE_HOOKS.length];
+        const fileLink = b.url || b.fileUrl || '';
+        const tagsHtml = String(b.tags || '').split(/[,，、\s]+/).filter(Boolean)
+          .map(t => `<span class="tag-pill">${escapeHtml(t)}</span>`).join('');
+
+        const topRightBadge = isVault
+          ? `<span class="vault-folder-badge">☁️ ${escapeHtml(b.folder || '雲端寶庫')}</span>`
+          : `<span class="badge ${getBadgeClass(b.status || '在讀中')}">${escapeHtml(b.status || '在讀中')}</span>`;
+
+        const titleClickAttr = isVault
+          ? `onclick="openVaultDetailById('${escapeHtml(b.id)}')"`
+          : `onclick="openDetailModal(${b.rowIndex})"`;
+
+        const safeTitleArg = escapeHtml(b.title).replace(/'/g, '&#39;');
+        const rightActionHtml = isVault
+          ? `<div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
+               <button class="quiet-btn" style="padding:6px 12px; font-size:12px;" onclick="importVaultBookToShelf('${escapeHtml(b.id)}', '待讀中')">＋ 存待讀</button>
+               <button class="quiet-btn" style="padding:6px 12px; font-size:12px;" onclick="importVaultBookToShelf('${escapeHtml(b.id)}', '在讀中')">＋ 收錄開讀</button>
+               ${fileLink ? `<a class="primary-btn" style="padding:7px 15px; font-size:12px; text-decoration:none;" href="${escapeHtml(fileLink)}" target="_blank" rel="noopener">📖 翻開這卷</a>` : ''}
+             </div>`
+          : `<button class="primary-btn" style="padding:7px 15px; font-size:12px;" onclick="startReadingFromOracle(${b.rowIndex})">${b.status === '在讀中' ? '繼續閱讀' : (b.status === '已完結' ? '開啟重溫' : '今日就讀此卷')}</button>`;
+
+        return `
+          <article class="oracle-card ${isSingle ? 'destiny' : ''}" style="animation-delay:${idx * 70}ms;">
+            <div>
+              <div class="oracle-top">
+                <span class="oracle-tag">${poem.rank}</span>
+                ${topRightBadge}
+              </div>
+
+              <h3 style="margin:14px 0 4px; font-family:var(--font-serif); font-size:${isSingle ? '24px' : '20px'}; letter-spacing:0.06em; color:var(--ink-900); cursor:pointer; overflow-wrap:anywhere;" ${titleClickAttr}>
+                《${escapeHtml(b.title)}》
+              </h3>
+
+              <div class="book-meta-line">
+                <span>${isVault ? `來自雲端寶庫／${escapeHtml(b.folder || '未分類')}` : `${escapeHtml(b.author || '佚名')} 著`}</span>
+                ${b.wordCount ? `<span class="meta-dot">·</span><span>${escapeHtml(b.wordCount)} 萬字</span>` : ''}
+                ${b.rating ? `<span class="meta-dot">·</span><span class="rating-stars">${escapeHtml(b.rating)}</span>` : ''}
+              </div>
+
+              ${tagsHtml ? `<div class="tags-row">${tagsHtml}</div>` : ''}
+
+              <div class="oracle-poem">${poem.verse}</div>
+
+              <p class="oracle-synopsis">
+                ${escapeHtml(b.synopsis || b.notes || driveHook)}
+              </p>
+            </div>
+
+            <div class="oracle-actions">
+              <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                <button class="mini-btn" onclick="rerollSingleOracle(${idx})">↻ 換一支</button>
+                ${isVault ? `<button class="mini-btn" onclick="markDriveBookSeen('${safeTitleArg}', ${idx})">看過了</button>` : `<button class="mini-btn" ${titleClickAttr}>展卷全文</button>`}
+              </div>
+              ${rightActionHtml}
+            </div>
+          </article>
+        `;
+      }).join('');
     }
 
     function renderStats() {
@@ -1527,28 +3303,26 @@
       });
       const sortedTags = Object.entries(tagMap).sort((a, b) => b[1] - a[1]);
       document.getElementById('tagBreakdownPanel').innerHTML = `
-        <h4 style="margin:0 0 10px; font-family:'Noto Serif TC', serif;">🏷 熱門閱讀題材分佈</h4>
+        <h4 style="margin:0 0 12px; font-family:var(--font-serif); letter-spacing:0.06em;">偏愛題材分佈</h4>
         <div style="display:flex; flex-wrap:wrap; gap:8px;">
           ${sortedTags.length
             ? sortedTags.map(([t, c]) => `<span class="stat-chip">#${escapeHtml(t)} <b>${c}</b></span>`).join('')
-            : '<span style="color:var(--muted); font-size:13px;">尚無標籤紀錄</span>'}
+            : '<span style="color:var(--ink-500); font-size:13px;">尚無標籤紀錄</span>'}
         </div>
       `;
     }
 
-    /* ==================== 設定工具：背景男神 / 圖示裁切 / 匯入匯出 ==================== */
+    /* ==================== 設定工具：背景 / 圖示 / 匯入匯出 ==================== */
     function initSavedHeroBg() {
       try {
         const dataUrl = localStorage.getItem(HERO_BG_KEY);
-        const savedOpacity = localStorage.getItem(HERO_OPACITY_KEY) || '30';
+        const savedOpacity = localStorage.getItem(HERO_OPACITY_KEY) || '24';
         document.getElementById('heroOpacityRange').value = savedOpacity;
         document.getElementById('heroOpacityVal').textContent = savedOpacity + '%';
         const layer = document.getElementById('customHeroBgLayer');
-        if (dataUrl) {
-          layer.style.backgroundImage = `url(${dataUrl})`;
-        } else {
-          layer.style.backgroundImage = "url('./bg-hero.jpg?v=2'), url('./icon.png?v=2')";
-        }
+        layer.style.backgroundImage = dataUrl
+          ? `url(${dataUrl})`
+          : "url('./bg-hero.jpg?v=2'), url('./icon.png?v=2')";
         layer.style.opacity = Number(savedOpacity) / 100;
       } catch (e) {}
     }
@@ -1556,8 +3330,7 @@
     function updateHeroOpacity(val) {
       document.getElementById('heroOpacityVal').textContent = val + '%';
       try { localStorage.setItem(HERO_OPACITY_KEY, val); } catch (e) {}
-      const layer = document.getElementById('customHeroBgLayer');
-      layer.style.opacity = Number(val) / 100;
+      document.getElementById('customHeroBgLayer').style.opacity = Number(val) / 100;
     }
 
     function handleHeroBgUpload(e) {
@@ -1572,15 +3345,13 @@
           const canvas = document.createElement('canvas');
           canvas.width = Math.round(img.width * scale);
           canvas.height = Math.round(img.height * scale);
-          const ctx = canvas.getContext('2d');
-          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
           const compressed = canvas.toDataURL('image/jpeg', 0.84);
           try { localStorage.setItem(HERO_BG_KEY, compressed); } catch (err) {}
           const layer = document.getElementById('customHeroBgLayer');
-          const op = Number(document.getElementById('heroOpacityRange').value || 30) / 100;
           layer.style.backgroundImage = `url(${compressed})`;
-          layer.style.opacity = op;
-          showToast('已更新自訂背景圖片！');
+          layer.style.opacity = Number(document.getElementById('heroOpacityRange').value || 24) / 100;
+          showToast('已更新自訂背景圖片');
         };
         img.src = reader.result;
       };
@@ -1590,10 +3361,9 @@
     function clearHeroBg() {
       try { localStorage.removeItem(HERO_BG_KEY); } catch (e) {}
       const layer = document.getElementById('customHeroBgLayer');
-      const op = Number(document.getElementById('heroOpacityRange').value || 30) / 100;
       layer.style.backgroundImage = "url('./bg-hero.jpg?v=2'), url('./icon.png?v=2')";
-      layer.style.opacity = op;
-      showToast('已恢復預設彩墨十里桃花書生立繪');
+      layer.style.opacity = Number(document.getElementById('heroOpacityRange').value || 24) / 100;
+      showToast('已恢復預設彩墨書生立繪');
     }
 
     function handleIconGenerate(e) {
@@ -1607,21 +3377,18 @@
           const canvas = document.createElement('canvas');
           canvas.width = size;
           canvas.height = size;
-          const ctx = canvas.getContext('2d');
           const minSide = Math.min(img.width, img.height);
           const sx = (img.width - minSide) / 2;
           const sy = (img.height - minSide) / 2;
-          ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, size, size);
+          canvas.getContext('2d').drawImage(img, sx, sy, minSide, minSide, 0, 0, size, size);
           const iconData = canvas.toDataURL('image/png');
-
           const seal = document.getElementById('brandSeal');
           if (seal) seal.innerHTML = `<img src="${iconData}" alt="墨閣書齋" />`;
-
           const a = document.createElement('a');
           a.href = iconData;
           a.download = 'icon.png';
           a.click();
-          showToast('已自動裁切為 512×512 並下載 icon.png！');
+          showToast('已裁切 512×512 並下載 icon.png');
         };
         img.src = reader.result;
       };
@@ -1638,12 +3405,11 @@
         const wordsWan = (text.replace(/\s+/g, '').length / 10000).toFixed(1);
         const chapterMatches = text.match(/第[零一二三四五六七八九十百千萬0-9]+[章回節]/g);
         const totalChapters = chapterMatches ? Math.max(10, chapterMatches.length) : 100;
-
         openBookModal();
         document.getElementById('fTitle').value = cleanName;
         document.getElementById('fWords').value = wordsWan;
         document.getElementById('fTotal').value = totalChapters;
-        showToast(`已解析《${cleanName}》（約 ${wordsWan} 萬字，${totalChapters} 章）`);
+        showToast(`已解析《${cleanName}》（約 ${wordsWan} 萬字）`);
       };
       reader.readAsText(file, 'utf-8');
     }
@@ -1658,10 +3424,10 @@
         blob = new Blob([JSON.stringify(allBooks, null, 2)], { type: 'application/json;charset=utf-8' });
         filename = `墨閣書齋備份_${new Date().toISOString().slice(0, 10)}.json`;
       } else {
-        const headers = ['書名', '作者', '狀態', '評價', '字數(萬字)', '標籤', '當前章節', '總章節', '閱讀起訖', '讀後感'];
+        const headers = ['書名', '作者', '狀態', '評價', '字數(萬字)', '標籤', '小說文案', '讀後感', '當前章節', '總章節', '閱讀起訖'];
         const rows = allBooks.map(b => [
           b.title, b.author, b.status, b.rating, b.wordCount, b.tags,
-          b.currentProgress, b.totalProgress, b.dateRange, b.notes
+          b.synopsis, b.notes, b.currentProgress, b.totalProgress, b.dateRange
         ].map(v => `"${String(v ?? '').replace(/"/g, '""')}"`).join(','));
         blob = new Blob(['\uFEFF' + [headers.join(','), ...rows].join('\n')], { type: 'text/csv;charset=utf-8' });
         filename = `墨閣書齋備份_${new Date().toISOString().slice(0, 10)}.csv`;
@@ -1691,6 +3457,6 @@
       toastTimer = setTimeout(() => el.classList.remove('show'), 3200);
     }
   </script>
-<script src="./oracle-drive.js?v=4"></script>
 </body>
 </html>
+
