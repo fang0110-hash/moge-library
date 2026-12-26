@@ -24,17 +24,17 @@
       --surface: rgba(255, 253, 249, 0.88);
       --surface-solid: #fffdf9;
       --surface-tint: rgba(245, 238, 227, 0.72);
-      --ink-900: #231b19;     /* 松煙深墨 */
-      --ink-700: #463834;     /* 濃墨正文 */
-      --ink-500: #7c6b63;     /* 淡墨次要 */
-      --ink-300: #b0a096;     /* 淺墨註記 */
-      --cinnabar: #9e3b46;    /* 硃砂印泥 */
+      --ink-900: #231b19;
+      --ink-700: #463834;
+      --ink-500: #7c6b63;
+      --ink-300: #b0a096;
+      --cinnabar: #9e3b46;
       --cinnabar-soft: rgba(158, 59, 70, 0.10);
-      --bronze: #9e7350;      /* 古銅燙金 */
+      --bronze: #9e7350;
       --bronze-soft: rgba(158, 115, 80, 0.14);
-      --celadon: #42665c;     /* 青瓷黛綠 */
+      --celadon: #42665c;
       --celadon-soft: rgba(66, 102, 92, 0.11);
-      --indigo: #465a6e;      /* 遠山石青 */
+      --indigo: #465a6e;
       --indigo-soft: rgba(70, 90, 110, 0.11);
       --hairline: rgba(128, 102, 86, 0.18);
       --hairline-strong: rgba(158, 59, 70, 0.34);
@@ -103,9 +103,7 @@
       padding: 18px 18px 118px;
     }
 
-    /* ==========================================================================
-       頂部精簡題頭（Editorial Header）
-       ========================================================================== */
+    /* 頂部精簡題頭 */
     .topbar {
       display: flex;
       align-items: center;
@@ -170,9 +168,7 @@
       white-space: nowrap;
     }
 
-    /* ==========================================================================
-       按鈕與表單元件（克制高級感）
-       ========================================================================== */
+    /* 按鈕與表單元件 */
     button, input, select, textarea { font-family: inherit; }
 
     .primary-btn {
@@ -195,6 +191,7 @@
       background: linear-gradient(145deg, #b54754, #94323e);
     }
     .primary-btn:active { transform: scale(0.98); }
+    .primary-btn:disabled { opacity: 0.65; cursor: not-allowed; }
 
     .quiet-btn {
       border: 1px solid var(--hairline);
@@ -248,9 +245,7 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* ==========================================================================
-       卷首 Hero 區塊（書卷扉頁質感）
-       ========================================================================== */
+    /* 卷首 Hero 區塊 */
     .hero {
       position: relative;
       display: flex;
@@ -268,7 +263,6 @@
       overflow: hidden;
     }
 
-    /* 卷首極細裝飾雙框線 */
     .hero::after {
       content: "";
       position: absolute;
@@ -356,9 +350,7 @@
       background: var(--hairline);
     }
 
-    /* ==========================================================================
-       搜尋與篩選控制列
-       ========================================================================== */
+    /* 搜尋與篩選控制列 */
     .panel {
       margin-top: 16px;
       padding: 18px 20px;
@@ -458,9 +450,7 @@
       letter-spacing: 0.06em;
     }
 
-    /* ==========================================================================
-       高級感藏書卡片（精裝書冊排版 + 專屬小說文案區塊）
-       ========================================================================== */
+    /* 高級感藏書卡片 */
     .books-grid {
       margin-top: 18px;
       display: grid;
@@ -484,7 +474,6 @@
       transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.26s ease, border-color 0.26s ease;
     }
 
-    /* 左側裝幀書脊細線 */
     .book-card::before {
       content: "";
       position: absolute;
@@ -540,7 +529,6 @@
     }
     .meta-dot { opacity: 0.45; }
 
-    /* 狀態印記 */
     .badge {
       padding: 4px 10px;
       border-radius: 6px;
@@ -622,7 +610,7 @@
       text-align: justify;
     }
 
-    /* 讀後感小箋（次要層級，不搶文案風采） */
+    /* 讀後感小箋 */
     .note-strip {
       margin-top: 10px;
       padding: 8px 12px;
@@ -701,6 +689,7 @@
       color: var(--ink-900);
       background: #fff;
     }
+    .mini-btn:disabled { opacity: 0.6; cursor: not-allowed; }
     .mini-btn.accent {
       border-color: rgba(158, 59, 70, 0.28);
       color: var(--cinnabar);
@@ -712,9 +701,7 @@
       border-color: var(--cinnabar);
     }
 
-    /* ==========================================================================
-       靈籤、統計與設定視圖
-       ========================================================================== */
+    /* 靈籤視圖樣式 */
     .oracle-controls {
       margin-top: 16px;
       padding: 18px 20px;
@@ -737,7 +724,6 @@
       gap: 10px;
     }
 
-    /* 籤筒來源雙切換（雲端寶庫 × 藏書書櫃） */
     .oracle-source-tabs {
       display: inline-flex;
       padding: 4px;
@@ -957,7 +943,7 @@
       z-index: 1;
     }
 
-    /* 待讀書單 · 快速登記面板與專屬樣式 */
+    /* 待讀書單快速登記面板 */
     .wishlist-quick-card {
       margin-top: 16px;
       padding: 18px 20px;
@@ -993,6 +979,7 @@
       margin-top: 10px;
     }
 
+    /* 統計與設定 */
     .stats-cards {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
@@ -1064,9 +1051,7 @@
     }
     .stat-chip b { color: var(--cinnabar); }
 
-    /* ==========================================================================
-       底部懸浮深墨膠囊導覽列（精品 APP 質感）
-       ========================================================================== */
+    /* 底部懸浮深墨膠囊導覽列 */
     .floating-nav {
       position: fixed;
       left: 50%;
@@ -1108,9 +1093,7 @@
       box-shadow: 0 4px 14px rgba(158, 59, 70, 0.42);
     }
 
-    /* ==========================================================================
-       彈窗 Modal（新增/編輯 + 書卷詳情閱讀頁）
-       ========================================================================== */
+    /* 彈窗 Modal */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -1400,7 +1383,7 @@
             <span id="resultCountText">正在連線墨閣試算表…</span>
             <span id="previewBadge" class="preview-pill" style="display:none;">✦ 典藏預覽示範資料</span>
           </div>
-          <button class="mini-btn" onclick="loadBooks()">↻ 重新同步</button>
+          <button class="mini-btn" onclick="loadBooks(false)">↻ 重新同步</button>
         </div>
       </div>
 
@@ -1408,7 +1391,7 @@
       <div id="booksGrid" class="books-grid"></div>
     </section>
 
-    <!-- 1.5 待讀書單視圖（候閱清冊） -->
+    <!-- 2. 待讀書單視圖（候閱清冊） -->
     <section id="view-wishlist" class="view-section">
       <div class="hero">
         <div>
@@ -1475,7 +1458,7 @@
       <div id="wishlistGrid" class="books-grid"></div>
     </section>
 
-    <!-- 2. 墨閣靈籤視圖 -->
+    <!-- 3. 墨閣靈籤視圖 -->
     <section id="view-oracle" class="view-section">
       <div class="hero">
         <div>
@@ -1486,7 +1469,7 @@
         <button id="drawOracleBtn" class="primary-btn" onclick="drawOracleBooks(true)">✦ 寶庫搖籤</button>
       </div>
 
-      <!-- 靈籤精準篩選控制台（預設從雲端寶庫抽書，可切換藏書書櫃） -->
+      <!-- 靈籤精準篩選控制台 -->
       <div class="oracle-controls">
         <div class="oracle-row">
           <div class="oracle-source-tabs" role="tablist" aria-label="抽籤來源切換">
@@ -1538,7 +1521,7 @@
           <div class="oracle-pool-hint" id="oraclePoolHint">寶庫備選：<b>0</b> 卷</div>
           <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
             <button id="clearSeenVaultBtn" class="mini-btn" style="display:none;" onclick="clearSeenDriveTitles()">重置已略過</button>
-            <button id="reloadVaultBtn" class="mini-btn" onclick="loadVaultBooks(false)">↻ 同步雲端寶庫</button>
+            <button id="reloadVaultBtn" class="mini-btn" onclick="loadVaultBooks(false, true)">↻ 同步雲端寶庫</button>
           </div>
         </div>
       </div>
@@ -1546,7 +1529,7 @@
       <div id="oracleGrid" class="oracle-grid single-mode"></div>
     </section>
 
-    <!-- 3. 讀書統計視圖 -->
+    <!-- 4. 讀書統計視圖 -->
     <section id="view-stats" class="view-section">
       <div class="hero">
         <div>
@@ -1559,7 +1542,7 @@
       <div class="panel" id="tagBreakdownPanel"></div>
     </section>
 
-    <!-- 4. 設定中心視圖 -->
+    <!-- 5. 設定中心視圖 -->
     <section id="view-settings" class="view-section">
       <div class="hero">
         <div>
@@ -1573,7 +1556,7 @@
         <div class="setting-card" style="grid-column: 1 / -1;">
           <div>
             <h4>Google 試算表資料庫連線（GAS 網址）</h4>
-            <p>貼上你部署的 Google Apps Script 網頁應用程式網址（結尾為 <code>/exec</code>），儲存後將自動測試並同步書櫃。若要將「小說文案」獨立存入試算表，請在試算表加上「文案」欄位並在 GAS 中對應 <code>synopsis</code>。</p>
+            <p>貼上你部署的 Google Apps Script 網頁應用程式網址（結尾為 <code>/exec</code>），儲存後將自動測試並同步書櫃與雲端寶庫。若要將「小說文案」獨立存入試算表，請在試算表加上「文案」欄位並在 GAS 中對應 <code>synopsis</code>。</p>
           </div>
           <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
             <input id="gasUrlInput" class="input" type="url" style="flex:1; min-width:240px;" placeholder="https://script.google.com/macros/s/....../exec" />
@@ -1654,7 +1637,7 @@
     <button class="nav-item" data-view="settings" onclick="switchView('settings', this)">設定</button>
   </nav>
 
-  <!-- 書卷詳情閱讀彈窗（完整閱讀小說文案與讀後感） -->
+  <!-- 書卷詳情閱讀彈窗 -->
   <div id="detailModal" class="modal-backdrop" onclick="if(event.target===this) closeDetailModal()">
     <div class="modal-box">
       <div style="display:flex; justify-content:space-between; align-items:center;">
@@ -1678,7 +1661,7 @@
       <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-top:22px; padding-top:16px; border-top:1px solid var(--hairline);">
         <div id="dProgressText" style="font-size:12.5px; color:var(--ink-500);"></div>
         <div style="display:flex; gap:8px;">
-          <a id="dFileLink" class="quiet-btn" href="#" target="_blank" rel="noopener" style="display:none; text-decoration:none;">開啟原檔</a>
+          <a id="dFileLink" class="quiet-btn" href="#" target="_blank" rel="noopener" style="display:none; text-decoration:none;">📖 開啟原檔</a>
           <button id="dEditBtn" class="primary-btn">編輯此卷</button>
         </div>
       </div>
@@ -1785,7 +1768,7 @@
         <button type="button" class="quiet-btn" onclick="copyCurrentGasUrl()">複製 API 網址</button>
         <div style="display:flex; gap:8px;">
           <button type="button" class="quiet-btn" onclick="closeAuthModal()">關閉</button>
-          <button type="button" class="primary-btn" onclick="closeAuthModal(); loadBooks();">重新測試連線</button>
+          <button type="button" class="primary-btn" onclick="closeAuthModal(); loadBooks(false); loadVaultBooks(false, true);">重新測試連線</button>
         </div>
       </div>
     </div>
@@ -1801,103 +1784,38 @@
     const GAS_STORAGE_KEY = 'moge_custom_gas_url_v1';
     const HERO_BG_KEY = 'moge_hero_bg_data_v1';
     const HERO_OPACITY_KEY = 'moge_hero_bg_opacity_v1';
+    const SEEN_DRIVE_KEY = 'moge_seen_drive_v1';
+    const VAULT_CACHE_KEY = 'moge_vault_books_cache_v1';
 
     let GAS_URL = DEFAULT_GAS_URL;
     let allBooks = [];
-    let isPreviewMode = false;
+    let isPreviewMode = true;
     let activeStatus = '全部';
     let deferredInstallPrompt = null;
 
-    /* 墨閣靈籤進階狀態 */
-    let oracleSource = 'vault';         // 'vault' (雲端寶庫，預設) | 'shelf' (藏書書櫃)
+    /* 墨閣靈籤狀態 */
+    let oracleSource = 'vault';         // 'vault' (雲端寶庫) | 'shelf' (藏書書櫃)
     let oracleMode = 'single';          // 'single' (天命一籤) | 'triple' (三籤並陳)
     let oraclePoolFilter = 'no_drop';   // 'no_drop' | 'todo' | 'five_star' | 'reading' | 'all'
     let vaultBooks = [];
     let isVaultPreview = true;
+    let vaultLoadStatus = 'idle';       // 'idle' | 'loading' | 'loaded' | 'error'
+    let vaultLoadPromise = null;
+    let vaultLastError = '';
     let currentOracleBooks = [];
     let recentOracleIds = [];
 
-    /* 雲端寶庫示範書單（預覽環境或尚未串接 Drive 寶庫 API 時的展示資料） */
-    const DEMO_VAULT_BOOKS = [
-      {
-        id: 'v_001',
-        title: '嬌藏',
-        author: '狂上加狂',
-        folder: '古言權謀',
-        wordCount: '72.5',
-        tags: '古言, 失憶, 雙重身分',
-        synopsis: '柳眠棠失憶後，錯把前來剿匪的淮陽王崔行舟當成了自家經商的夫君「崔九」。一個是曾經令朝野聞風喪膽的仰山寨主，一個是深藏不露的鎮國王爺，兩人在小小的瓷器鋪裡演起恩愛夫妻，卻在日復一日的試探與交鋒中，假戲真做、步步淪陷。',
-        fileUrl: ''
-      },
-      {
-        id: 'v_002',
-        title: '黑蓮花攻略手冊',
-        author: '白羽摘雕弓',
-        folder: '仙俠奇幻',
-        wordCount: '61.8',
-        tags: '穿書, 仙俠, 病嬌少年',
-        synopsis: '凌妙妙意外穿進捉妖小說，成了書中砲灰女配，系統給她的終極任務竟是攻略那個表面溫潤乖巧、實則偏執腹黑的病嬌少年慕聲。在一路捉妖打怪的旅途中，她用赤誠與機智一點點融化他心底的陰翳，讓這朵帶刺的黑蓮花只為她一人低頭。',
-        fileUrl: ''
-      },
-      {
-        id: 'v_003',
-        title: '知否？知否？應是綠肥紅瘦',
-        author: '關心則亂',
-        folder: '宅鬥種田',
-        wordCount: '138.0',
-        tags: '古言, 宅鬥, 細水長流',
-        synopsis: '盛家庶女明蘭自幼失母，在深宅大院中藏拙守愚、步步謹慎。她不爭一時風頭，只求活得通透安穩。從盛家閨閣到侯府主母，她與顧廷燁攜手周旋於朝堂與家宅之間，將一地雞毛的日子過成錦繡前程。',
-        fileUrl: ''
-      },
-      {
-        id: 'v_004',
-        title: '良陳美錦',
-        author: '沉香灰露',
-        folder: '重生宅鬥',
-        wordCount: '94.2',
-        tags: '重生, 老夫少妻, 甜寵',
-        synopsis: '未到四十便香消玉殞的顧錦朝，重生回到了十五歲尚未出嫁之時。前世她癡迷陳玄青卻受盡委屈，今生她只想活得肆意瀟灑、不負韶華。卻沒想到，前世那位令她敬畏三分的內閣首輔陳三爺，今生竟親自為她遮風擋雨、許她一世良辰美錦。',
-        fileUrl: ''
-      },
-      {
-        id: 'v_005',
-        title: '嫁紈絝',
-        author: '墨書白',
-        folder: '先婚後愛',
-        wordCount: '46.5',
-        tags: '古言, 救贖, 成長',
-        synopsis: '揚州布商之女柳玉茹苦心孤詣學了十五年大家閨秀的規矩，只為嫁個好夫婿，卻陰差陽錯嫁給了全城最出名的紈絝子弟顧九思。起初兩人互相嫌棄、雞飛狗跳，直到亂世驟臨、家道中落，那個曾經只知享樂的少年郎提刀護在她身前，為她扛起半邊天。',
-        fileUrl: ''
-      },
-      {
-        id: 'v_006',
-        title: '神隱',
-        author: '星零',
-        folder: '仙俠奇幻',
-        wordCount: '58.0',
-        tags: '仙俠, 群像, 虐戀',
-        synopsis: '勵志上進的水凝獸阿音與神力被封的真神之子古晉，因一場意外結下主僕契約，踏上尋找鳳隱仙元之路。大澤山上的無憂歲月終被三界劫難打破，待歷經生死離別、千帆過盡，曾經稚嫩的少年神君終於學會如何護她周全。',
-        fileUrl: ''
-      }
-    ];
+    const STATUS_LIST = ['全部', '在讀中', '已完結', '待讀中', '重溫中', '已棄坑'];
 
     const ORACLE_POOLS = [
       { id: 'no_drop', label: '不限（避棄坑）' },
       { id: 'todo', label: '專抽待讀 · 解書荒' },
       { id: 'five_star', label: '五星神作 · 重溫' },
       { id: 'reading', label: '正在展卷' },
-      { id: 'all', label: '全閣書海' }
+      { id: 'all', label: '全部藏書' }
     ];
 
-    const ORACLE_POEMS = [
-      { rank: '上上籤 · 天命書緣', verse: '「春風得意展新卷，恰逢佳作慰平生。」' },
-      { rank: '大吉籤 · 桃花逢君', verse: '「十里桃花初落紙，一卷深情最動人。」' },
-      { rank: '雅集籤 · 靜夜宜讀', verse: '「焚香煮茗三更雨，正是紅袖添香時。」' },
-      { rank: '清歡籤 · 溫故知新', verse: '「舊夢重溫韻猶在，字字珠璣耐細尋。」' },
-      { rank: '如意籤 · 妙筆生花', verse: '「雲開霧散逢佳句，不負書齋半日閒。」' }
-    ];
-
-    /* 雲端寶庫專屬推坑引語（沿用原本 oracle-drive.js，當寶庫檔案沒有文案時顯示） */
+    /* 原版 oracle-drive.js 的七句靈籤推坑引語 */
     const DRIVE_HOOKS = [
       '這一卷你還沒翻開，裡面的人已經等你很久了。',
       '今晚只看第一章就好。能不能停下來，就看你的定力了。',
@@ -1907,11 +1825,16 @@
       '有些好書不聲不響，就等一支籤把它翻出來。',
       '別急著看評價，先讓第一頁自己說服你。'
     ];
-    const SEEN_DRIVE_KEY = 'moge_seen_drive_v1';
 
-    const STATUS_LIST = ['全部', '在讀中', '已完結', '待讀中', '重溫中', '已棄坑'];
+    const ORACLE_POEMS = [
+      '春風十里墨生香，一卷相逢意最長。',
+      '深宵挑燈溫舊夢，故人依舊在書行。',
+      '山河遠闊皆成卷，恰逢今朝好展箋。',
+      '浮生偷得半日閒，清茶一盞佐風月。',
+      '雲開霧散見真章，莫負良辰與好書。'
+    ];
 
-    /* 典藏預覽示範資料（當預覽環境尚未連上 GAS 時自動呈現，展現高級排版與文案效果） */
+    /* 典藏預覽示範書目（尚未連上試算表時立即呈現高級排版效果） */
     const DEMO_BOOKS = [
       {
         rowIndex: 101,
@@ -1919,89 +1842,93 @@
         author: '蓬萊客',
         status: '已完結',
         rating: '⭐⭐⭐⭐⭐',
-        wordCount: '68.4',
+        currentProgress: 162,
+        totalProgress: 162,
+        wordCount: 72.4,
         tags: '古言, 先婚後愛, 亂世權謀',
-        currentProgress: 168,
-        totalProgress: 168,
-        dateRange: '2026-10-03 ~ 2026-10-18',
-        synopsis: '魏劭起初娶小喬，不過是權宜之計。兩家宿怨深重，他心裡裝的是天下大局與家族血仇，對這位出身喬氏的絕色美人始終冷眼相待、戒備森嚴。直到亂世烽煙四起，她以柔韌之姿周旋於內宅與朝堂之間，一步步化開他心中堅冰。後來，這位叱吒風雲的梟雄，終究為她折了腰。',
-        notes: '男女主拉扯感極強，亂世兒女的家國情懷與細膩情感平衡得恰到好處，值得反覆重溫。',
+        dateRange: '2025-11-02 ~ 2025-11-18',
+        synopsis: '魏劭起於微末，身負父兄血海深仇，鐵血手腕平定天下；喬家小喬自幼生於深閨，為保家族周全代姊出嫁。亂世烽煙裡，一個步步為營、戒心重重，一個溫婉通透、以柔克剛，兩人從劍拔弩張到並肩天下，終成亂世中最動人的深情。',
+        notes: '男女主拉扯感極強，魏劭從傲嬌冷硬到徹底真香的轉折寫得太過癮，後半段家國格局也很宏大。',
         fileUrl: ''
       },
       {
         rowIndex: 102,
-        title: '表妹萬福',
-        author: '蓬萊客',
+        title: '將進酒',
+        author: '唐酒卿',
         status: '在讀中',
         rating: '⭐⭐⭐⭐⭐',
-        wordCount: '54.2',
-        tags: '古言, 重生, 細水長流',
-        currentProgress: 86,
-        totalProgress: 132,
-        dateRange: '2026-12-10 ~ ',
-        synopsis: '嘉芙前世遇人不淑，含恨而終。重活一世，她只想遠離前世那樁孽緣，安安穩穩護住家人。卻在機緣巧合之下，成了那位端方克己、日後權傾朝野的裴表哥身邊的軟糯表妹。世人皆道裴右安清冷自持、不近女色，唯有她知道，他掌心溫熱，護起短來寸步不讓。',
-        notes: '節奏舒緩溫柔，男主克己復禮卻又暗暗心動的小細節寫得太動人。',
+        currentProgress: 148,
+        totalProgress: 282,
+        wordCount: 118.5,
+        tags: '古風, 朝堂權謀, 強強',
+        dateRange: '2026-01-10 ~ ',
+        synopsis: '浪蕩敗類紈褲攻 vs 睚眥必報美人受。中博六州被拱手讓於外敵，沈澤川受押入京，淪為人人喊打的落水狗。蕭馳野聞著味來，不叫別人動手，自己抬腳就踹成了病秧子，誰知這病秧子回頭一口，咬得他鮮血淋漓。兩個人從此結下大梁子，見面必撕咬。',
+        notes: '群像塑造封神，每一句權謀台詞都像在刀尖上跳舞，策舟感情線張力拉滿。',
         fileUrl: ''
       },
       {
         rowIndex: 103,
-        title: '將門毒后',
-        author: '千山茶客',
+        title: '長相思',
+        author: '桐華',
         status: '重溫中',
         rating: '⭐⭐⭐⭐⭐',
-        wordCount: '112.0',
-        tags: '重生, 爽文, 強強聯手',
-        currentProgress: 120,
-        totalProgress: 235,
-        dateRange: '2026-11-20 ~ ',
-        synopsis: '將門嫡女沈妙，前世癡心錯付，落得滿門抄斬、孤死冷宮的下場。一朝重生回十四歲豆蔻年華，她褪去天真軟弱，手執利刃步步為營，誓要將昔日仇敵一一清算。而那位看似玩世不恭的謝家小侯爺謝景行，鮮衣怒馬踏雪而來，一句「顛個皇權罷了」，為她撐起半壁江山。',
-        notes: '謝景行永遠是古言白月光，每次書荒都會翻出來重看名場面。',
+        currentProgress: 42,
+        totalProgress: 96,
+        wordCount: 86.0,
+        tags: '仙俠, 虐戀情深, 經典必讀',
+        dateRange: '2026-02-01 ~ ',
+        synopsis: '上古時期，人、神、妖混居，神農、軒轅、高辛三國鼎立。流落大荒的高辛王姬玖瑤（小夭）歷經百年顛沛之苦，在清水鎮落腳，成為沒有身份的玟小六。命運的齒輪自她救起垂死的青丘公子塗山璟那一刻起，悄然轉動。',
+        notes: '每隔兩年重溫一次心境都不同，清水鎮那段細水長流的日常百看不厭。',
         fileUrl: ''
       },
       {
         rowIndex: 104,
-        title: '長相思',
-        author: '桐華',
+        title: '燈花笑',
+        author: '千山茶客',
         status: '待讀中',
         rating: '⭐⭐⭐⭐',
-        wordCount: '89.5',
-        tags: '仙俠, 群像, 虐戀情深',
         currentProgress: 0,
-        totalProgress: 150,
+        totalProgress: 180,
+        wordCount: 84.2,
+        tags: '古言, 大女主復仇, 醫術',
         dateRange: '',
-        synopsis: '上古時期，人、神、妖混居，西炎、辰榮、皓翎三國鼎立。流落大荒的皓翎大王姬小夭，歷經百年顛沛流離，化作清水鎮的小醫師玟小六。她原以為此生無力自保、無人相依、無處可去，卻在命運轉折處，與瑲玹、塗山璟、相柳三人展開一場交織著權謀與深情的宿命糾葛。',
-        notes: '',
+        synopsis: '陸家一夜傾覆，孤女陸瞳改名換姓、苦學岐黃之術，七年後孤身重返京城。這世間欠她的血債，她要一筆一筆討回來；而在這滿城風雨中，唯有殿前司指揮使裴雲暎看穿了她溫柔醫女面具下的鋒芒。',
+        notes: '書友大推千山茶客近年最佳復仇古言，排入本週末必讀！',
         fileUrl: ''
+      }
+    ];
+
+    /* 雲端寶庫預覽示範資料（連上真實 Google Drive listDriveBooks 後將自動取代） */
+    const DEMO_VAULT_BOOKS = [
+      {
+        id: 'demo_v1',
+        title: '表妹萬福',
+        author: '蓬萊客',
+        folder: '古言典藏',
+        wordCount: 68.5,
+        tags: '古言, 重生, 甜寵權謀',
+        synopsis: '前世甄嘉芙遇人不淑、香消玉殞；重生回到一切尚未開始之時，她決意遠離舊日泥潭，緊抱那位端方自持、日後將權傾朝野的表哥大腿。誰料表哥看似清冷克制，動起心來卻比誰都深沉炙熱。',
+        url: ''
       },
       {
-        rowIndex: 105,
+        id: 'demo_v2',
+        title: '藏海花',
+        author: '南派三叔',
+        folder: '懸疑探險',
+        wordCount: 42.0,
+        tags: '懸疑, 探險, 宿命',
+        synopsis: '五年之約未滿，吳邪循著一幅油畫與一枚蝎子吊墜的線索，孤身踏入雪域墨脫。在白雪皚皚的吉拉修行場中，張起靈塵封已久的身世與張家百年的秘密，正一點一滴浮出水面。',
+        url: ''
+      },
+      {
+        id: 'demo_v3',
         title: '黑月光拿穩BE劇本',
         author: '藤蘿為枝',
-        status: '待讀中',
-        rating: '',
-        wordCount: '52.6',
-        tags: '仙俠, 救贖, 強強',
-        currentProgress: 0,
-        totalProgress: 128,
-        dateRange: '',
-        synopsis: '為了阻止魔神澹臺燼毀滅三界，衡陽宗掌門之女黎蘇蘇回到五百年前，化身葉家小女兒葉夕霧。此時的澹臺燼還只是個受盡欺凌、天生無情絲的質子。她原想趁其羽翼未豐毀去邪骨，卻在朝夕相伴中，成了他生命裡唯一一束光。',
-        notes: '朋友極力推薦的仙俠虐戀天花板，留待週末一口氣看完。',
-        fileUrl: ''
-      },
-      {
-        rowIndex: 106,
-        title: '九重紫',
-        author: '吱吱',
-        status: '待讀中',
-        rating: '',
-        wordCount: '124.0',
-        tags: '古言, 重生, 宅鬥權謀',
-        currentProgress: 0,
-        totalProgress: 210,
-        dateRange: '',
-        synopsis: '竇昭年少失母、歷經家變與婚姻背叛，看透世態炎涼後於風雪夜重生回幼時。她決意保家產、學醫術、守田莊，絕不再重蹈覆轍。命運卻讓她與身負家仇、白髮煞神的英國公世子宋墨相遇，兩人結盟成親，在朝堂波譎雲詭中攜手改寫命運。',
-        notes: '吱吱文筆細膩大氣，適合泡茶慢慢品讀的宅鬥權謀長卷。',
-        fileUrl: ''
+        folder: '仙俠虐戀',
+        wordCount: 58.6,
+        tags: '仙俠, 救贖, 強張力',
+        synopsis: '為阻止五百年後魔神澹台燼滅世，仙門弟子黎蘇蘇孤身回到過去，化作葉家小姐接近尚在質子時期的少年魔胎。她本欲抽絲剝繭毀他邪骨，卻在朝夕相伴中看見這天生無情絲之人，笨拙地學會了何謂愛與痛。',
+        url: ''
       }
     ];
 
@@ -2021,27 +1948,32 @@
         deferredInstallPrompt.prompt();
         const choice = await deferredInstallPrompt.userChoice;
         if (choice && choice.outcome === 'accepted') {
-          showToast('正在將「墨閣書齋」安裝到手機桌面');
+          showToast('正在將「墨閣書齋」安裝到手機桌面！');
         }
         deferredInstallPrompt = null;
       } else {
         const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
         showToast(isIOS
           ? 'iPhone 請點下方「分享」→「加入主畫面」即可安裝'
-          : '請點瀏覽器右上角選單 →「安裝應用程式」');
+          : '請點瀏覽器右上角「⋮」→「安裝應用程式」');
       }
     }
 
+    /* 初始化：先瞬間渲染示範/快取畫面避免卡頓，再背景同步真實試算表與寶庫 */
     window.addEventListener('DOMContentLoaded', () => {
       initGasUrl();
       initSavedHeroBg();
+      allBooks = DEMO_BOOKS.map(b => ({ ...b }));
+      isPreviewMode = true;
       renderStatusPills();
       renderOraclePoolPills();
-      // 先立即渲染示範排版與寶庫資料以確保預覽秒開，同時背景同步真實試算表與雲端寶庫
-      activatePreviewFallback(false);
+      populateTagFilter();
+      renderShelf();
+      renderWishlist();
       initVaultFallback();
+      drawOracleBooks(false);
       loadBooks(true);
-      loadVaultBooks(true);
+      loadVaultBooks(true, false);
     });
 
     /* ==================== 導覽與篩選 ==================== */
@@ -2050,25 +1982,21 @@
       const target = document.getElementById('view-' + viewId);
       if (target) target.classList.add('active');
 
-      document.querySelectorAll('.nav-item').forEach(btn => btn.classList.remove('active'));
-      const activeBtn = btnEl || document.querySelector(`.nav-item[data-view="${viewId}"]`);
-      if (activeBtn) activeBtn.classList.add('active');
+      document.querySelectorAll('.nav-item').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.view === viewId);
+      });
+      if (btnEl) btnEl.classList.add('active');
 
       if (viewId === 'wishlist') renderWishlist();
-      if (viewId === 'oracle' && !currentOracleBooks.length) drawOracleBooks(false);
+      if (viewId === 'oracle') {
+        if (oracleSource === 'vault' && isVaultPreview && vaultLoadStatus !== 'loading') {
+          loadVaultBooks(false, false);
+        } else if (!currentOracleBooks.length) {
+          drawOracleBooks(false);
+        }
+      }
       if (viewId === 'stats') renderStats();
       window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    function quickRandomJump() {
-      switchView('oracle');
-      drawOracleBooks(true);
-    }
-
-    function jumpToTodoOracle() {
-      switchView('oracle');
-      setOracleSource('shelf');
-      setOraclePool('todo');
     }
 
     function toggleFilters() {
@@ -2102,6 +2030,12 @@
       renderShelf();
     }
 
+    function quickRandomJump() {
+      switchView('oracle');
+      setOracleMode('single', false);
+      drawOracleBooks(true);
+    }
+
     /* ==================== GAS 連線與資料同步 ==================== */
     function initGasUrl() {
       try {
@@ -2120,62 +2054,62 @@
         return;
       }
       GAS_URL = val;
-      try { localStorage.setItem(GAS_STORAGE_KEY, val); } catch (e) {}
-      showToast('已儲存網址，正在重新連線試算表…');
+      try {
+        localStorage.setItem(GAS_STORAGE_KEY, val);
+        localStorage.removeItem(VAULT_CACHE_KEY);
+      } catch (e) {}
+      showToast('已儲存網址，正在重新連線試算表與雲端寶庫…');
       loadBooks(false);
+      loadVaultBooks(false, true);
     }
 
     function resetGasUrl() {
       GAS_URL = DEFAULT_GAS_URL;
-      try { localStorage.removeItem(GAS_STORAGE_KEY); } catch (e) {}
+      try {
+        localStorage.removeItem(GAS_STORAGE_KEY);
+        localStorage.removeItem(VAULT_CACHE_KEY);
+      } catch (e) {}
       const input = document.getElementById('gasUrlInput');
       if (input) input.value = GAS_URL;
-      showToast('已恢復預設 GAS 網址');
+      showToast('已恢復預設 GAS 網址，重新同步中…');
       loadBooks(false);
-    }
-
-    function activatePreviewFallback(showBanner = true) {
-      isPreviewMode = true;
-      allBooks = DEMO_BOOKS.map(b => ({ ...b }));
-      const badge = document.getElementById('previewBadge');
-      if (badge) badge.style.display = 'inline-flex';
-      populateTagFilter();
-      renderShelf();
-      renderWishlist();
-      if (showBanner) {
-        const banner = document.getElementById('authBanner');
-        if (banner) banner.classList.add('show');
-      }
+      loadVaultBooks(false, true);
     }
 
     function updateGasStatus(ok, msg) {
+      isPreviewMode = !ok;
       const el = document.getElementById('gasStatusText');
       if (el) {
         el.innerHTML = ok
           ? `<span style="color:#42665c; font-weight:600;">● 已成功連線試算表</span>（${escapeHtml(msg)}）`
-          : `<span style="color:#9e3b46; font-weight:600;">● 目前為預覽模式</span>：${escapeHtml(msg)}`;
+          : `<span style="color:#9e3b46; font-weight:600;">● 典藏預覽模式</span>（${escapeHtml(msg)}）`;
       }
+      const previewBadge = document.getElementById('previewBadge');
+      if (previewBadge) previewBadge.style.display = ok ? 'none' : 'inline-flex';
+
       const banner = document.getElementById('authBanner');
       const detail = document.getElementById('authErrorDetail');
-      const badge = document.getElementById('previewBadge');
       if (ok) {
-        isPreviewMode = false;
         if (banner) banner.classList.remove('show');
-        if (badge) badge.style.display = 'none';
         if (detail) { detail.style.display = 'none'; detail.textContent = ''; }
       } else {
-        if (detail) { detail.style.display = 'block'; detail.textContent = '連線訊息：' + msg; }
+        if (detail) { detail.style.display = 'block'; detail.textContent = '目前狀態：' + msg; }
       }
     }
 
     function openAuthModal() {
-      document.getElementById('authModal').classList.add('open');
+      const modal = document.getElementById('authModal');
+      if (modal) modal.classList.add('open');
     }
+
     function closeAuthModal() {
-      document.getElementById('authModal').classList.remove('open');
+      const modal = document.getElementById('authModal');
+      if (modal) modal.classList.remove('open');
     }
+
     function dismissAuthBanner() {
-      document.getElementById('authBanner').classList.remove('show');
+      const banner = document.getElementById('authBanner');
+      if (banner) banner.classList.remove('show');
     }
 
     function copyCurrentGasUrl() {
@@ -2188,21 +2122,28 @@
       showToast('已複製 GAS 網址');
     }
 
-    /**
-     * 同時相容既有試算表資料結構：
-     * 若後端有回傳 synopsis 則直接使用；若舊資料尚未拆分欄位，仍可流暢閱讀。
-     */
-    function normalizeBooks(rawList) {
-      return rawList.map(item => ({
-        ...item,
-        synopsis: item.synopsis || item.intro || item.description || ''
+    function normalizeBooks(list) {
+      return (Array.isArray(list) ? list : []).map((b, i) => ({
+        rowIndex: b.rowIndex || (i + 2),
+        title: String(b.title || '').trim(),
+        author: String(b.author || '').trim(),
+        status: String(b.status || '在讀中').trim(),
+        rating: String(b.rating || '').trim(),
+        currentProgress: Number(b.currentProgress) || 0,
+        totalProgress: Number(b.totalProgress) || 100,
+        wordCount: b.wordCount !== undefined && b.wordCount !== '' ? b.wordCount : '',
+        tags: String(b.tags || '').trim(),
+        dateRange: String(b.dateRange || '').trim(),
+        synopsis: String(b.synopsis || b.intro || b.description || '').trim(),
+        notes: String(b.notes || '').trim(),
+        fileUrl: String(b.fileUrl || b.url || '').trim()
       }));
     }
 
     async function loadBooks(silentOnFail = false) {
       try {
         const controller = new AbortController();
-        const timeoutId = setTimeout(() => controller.abort(), 9000);
+        const timeoutId = setTimeout(() => controller.abort(), 25000);
         const resp = await fetch(`${GAS_URL}?action=searchBooks&_t=${Date.now()}`, {
           method: 'GET',
           redirect: 'follow',
@@ -2217,11 +2158,14 @@
             populateTagFilter();
             renderShelf();
             renderWishlist();
+            if (document.getElementById('view-oracle')?.classList.contains('active')) {
+              drawOracleBooks(false);
+            }
             return;
           }
         }
       } catch (e) {
-        // 靜默切換至 JSONP 或保留典藏預覽示範資料
+        // 靜默進入 JSONP 備援
       }
 
       const cbName = 'mogeCb_' + Date.now();
@@ -2231,9 +2175,12 @@
           delete window[cbName];
           script.remove();
           updateGasStatus(false, '尚未連線試算表，現正顯示典藏預覽書目');
-          if (!silentOnFail) showToast('目前顯示典藏預覽示範資料');
+          if (!silentOnFail) {
+            document.getElementById('authBanner')?.classList.add('show');
+            showToast('目前顯示典藏預覽示範資料');
+          }
         }
-      }, 8000);
+      }, 25000);
 
       window[cbName] = (res) => {
         clearTimeout(timer);
@@ -2245,6 +2192,9 @@
           populateTagFilter();
           renderShelf();
           renderWishlist();
+          if (document.getElementById('view-oracle')?.classList.contains('active')) {
+            drawOracleBooks(false);
+          }
         } else {
           updateGasStatus(false, '試算表未回傳有效資料，顯示典藏預覽書目');
         }
@@ -2253,254 +2203,41 @@
         clearTimeout(timer);
         delete window[cbName];
         script.remove();
-        updateGasStatus(false, '無法存取 GAS 網址，已呈現典藏預覽書目');
+        updateGasStatus(false, '尚未連線試算表，現正顯示典藏預覽書目');
+        if (!silentOnFail) {
+          document.getElementById('authBanner')?.classList.add('show');
+          showToast('無法連線試算表，已保留預覽書目');
+        }
       };
       script.src = `${GAS_URL}?action=searchBooks&callback=${cbName}&_t=${Date.now()}`;
       document.body.appendChild(script);
     }
 
     function populateTagFilter() {
-      const select = document.getElementById('tagFilter');
-      const oracleSelect = document.getElementById('oracleTagFilter');
-      const wishlistSelect = document.getElementById('wishlistTagFilter');
       const tagSet = new Set();
       allBooks.forEach(b => {
         String(b.tags || '').split(/[,，、\s]+/).forEach(t => {
           if (t.trim()) tagSet.add(t.trim());
         });
       });
-      const optionsHtml = Array.from(tagSet).sort()
-        .map(t => `<option value="${escapeHtml(t)}">${escapeHtml(t)}</option>`).join('');
+      const tagsSorted = Array.from(tagSet).sort();
 
-      if (select) {
+      const updateSelect = (id, defaultLabel) => {
+        const select = document.getElementById(id);
+        if (!select) return;
         const current = select.value;
-        select.innerHTML = '<option value="">全部題材標籤</option>' + optionsHtml;
+        select.innerHTML = `<option value="">${defaultLabel}</option>` +
+          tagsSorted.map(t => `<option value="${escapeHtml(t)}">${escapeHtml(t)}</option>`).join('');
         select.value = current;
-      }
-      if (oracleSelect) {
-        const currentOracle = oracleSelect.value;
-        oracleSelect.innerHTML = '<option value="">不限題材標籤</option>' + optionsHtml;
-        oracleSelect.value = currentOracle;
-      }
-      if (wishlistSelect) {
-        const currentWish = wishlistSelect.value;
-        const wishTags = new Set();
-        allBooks.filter(b => b.status === '待讀中').forEach(b => {
-          String(b.tags || '').split(/[,，、\s]+/).forEach(t => {
-            if (t.trim()) wishTags.add(t.trim());
-          });
-        });
-        wishlistSelect.innerHTML = '<option value="">全部題材</option>' +
-          Array.from(wishTags).sort().map(t => `<option value="${escapeHtml(t)}">${escapeHtml(t)}</option>`).join('');
-        wishlistSelect.value = currentWish;
-      }
-    }
-
-    /* ==================== 待讀書單（候閱清冊）渲染與快捷操作 ==================== */
-    function renderWishlist() {
-      const grid = document.getElementById('wishlistGrid');
-      if (!grid) return;
-
-      const todoBooks = allBooks.filter(b => b.status === '待讀中');
-      const totalWords = todoBooks.reduce((acc, b) => acc + (Number(b.wordCount) || 0), 0);
-      const totalEl = document.getElementById('wishlistTotal');
-      const wordsEl = document.getElementById('wishlistWords');
-      if (totalEl) totalEl.textContent = todoBooks.length;
-      if (wordsEl) wordsEl.textContent = totalWords.toFixed(1);
-
-      const q = (document.getElementById('wishlistSearchInput')?.value || '').trim().toLowerCase();
-      const tagVal = document.getElementById('wishlistTagFilter')?.value || '';
-      const sortBy = document.getElementById('wishlistSortSelect')?.value || 'newest';
-
-      let filtered = todoBooks.filter(b => {
-        if (tagVal && !String(b.tags || '').includes(tagVal)) return false;
-        if (q) {
-          const hay = [b.title, b.author, b.tags, b.synopsis, b.notes].join(' ').toLowerCase();
-          if (!hay.includes(q)) return false;
-        }
-        return true;
-      });
-
-      if (sortBy === 'words_asc') {
-        filtered.sort((a, b) => (Number(a.wordCount) || 9999) - (Number(b.wordCount) || 9999));
-      } else if (sortBy === 'words_desc') {
-        filtered.sort((a, b) => (Number(b.wordCount) || 0) - (Number(a.wordCount) || 0));
-      }
-
-      const countText = document.getElementById('wishlistCountText');
-      if (countText) countText.textContent = `候閱清冊顯示 ${filtered.length} / ${todoBooks.length} 部待讀書卷`;
-
-      if (!filtered.length) {
-        grid.innerHTML = `<div class="panel" style="grid-column:1/-1; text-align:center; padding:38px 18px; color:var(--ink-500); font-family:var(--font-serif);">
-          目前沒有符合條件的待讀書卷。可在上方快速登記想看的新書，或到「靈籤」從雲端寶庫挑幾本存入待讀！
-        </div>`;
-        return;
-      }
-
-      grid.innerHTML = filtered.map(book => {
-        const tagsHtml = String(book.tags || '').split(/[,，、\s]+/).filter(Boolean)
-          .map(t => `<span class="tag-pill">${escapeHtml(t)}</span>`).join('');
-        const synopsisContent = book.synopsis || '尚未填寫小說文案，點擊編輯可補上吸引你的故事簡介。';
-
-        return `
-          <article class="book-card">
-            <div>
-              <div class="book-top">
-                <div>
-                  <h3 class="book-title" onclick="openDetailModal(${book.rowIndex})">《${escapeHtml(book.title)}》</h3>
-                  <div class="book-meta-line">
-                    <span>${escapeHtml(book.author || '佚名')} 著</span>
-                    ${book.wordCount ? `<span class="meta-dot">·</span><span>${escapeHtml(book.wordCount)} 萬字</span>` : ''}
-                    ${book.rating ? `<span class="meta-dot">·</span><span class="rating-stars">${escapeHtml(book.rating)}</span>` : ''}
-                  </div>
-                </div>
-                <span class="badge badge-todo">待讀中</span>
-              </div>
-
-              ${tagsHtml ? `<div class="tags-row">${tagsHtml}</div>` : ''}
-
-              <div class="synopsis-box" onclick="openDetailModal(${book.rowIndex})">
-                <div class="synopsis-label">
-                  <span>文案 · 簡介</span>
-                  <span class="synopsis-more">展卷閱讀 ›</span>
-                </div>
-                <p class="synopsis-text">${escapeHtml(synopsisContent)}</p>
-              </div>
-
-              ${book.notes ? `<div class="note-strip"><strong>推坑箋記</strong>${escapeHtml(book.notes)}</div>` : ''}
-            </div>
-
-            <div class="card-actions" style="padding-top:12px; border-top:1px solid var(--hairline);">
-              <div style="display:flex; gap:6px;">
-                <button class="mini-btn" onclick="openDetailModal(${book.rowIndex})">展卷詳情</button>
-                <button class="mini-btn" onclick="openBookModal(${book.rowIndex})">編輯</button>
-              </div>
-              <button class="primary-btn" style="padding:7px 15px; font-size:12px;" onclick="startReadingBook(${book.rowIndex})">▶ 開始閱讀</button>
-            </div>
-          </article>
-        `;
-      }).join('');
-    }
-
-    function openWishlistModal() {
-      openBookModal();
-      document.getElementById('modalTitle').textContent = '新增待讀書卷';
-      document.getElementById('fStatus').value = '待讀中';
-      document.getElementById('fRating').value = '';
-      document.getElementById('fStartDate').value = '';
-    }
-
-    async function quickAddWishlist(e) {
-      e.preventDefault();
-      const titleInput = document.getElementById('wTitle');
-      const authorInput = document.getElementById('wAuthor');
-      const tagsInput = document.getElementById('wTags');
-      const synInput = document.getElementById('wSynopsis');
-      const btn = document.getElementById('wQuickAddBtn');
-
-      const title = titleInput.value.trim();
-      if (!title) return;
-
-      const data = {
-        title,
-        author: authorInput.value.trim(),
-        status: '待讀中',
-        rating: '',
-        currentProgress: 0,
-        totalProgress: 100,
-        wordCount: '',
-        tags: tagsInput.value.trim(),
-        startDate: '',
-        endDate: '',
-        dateRange: '',
-        synopsis: synInput.value.trim(),
-        fileUrl: '',
-        notes: ''
       };
 
-      btn.disabled = true;
-      btn.textContent = '登記中…';
-
-      if (isPreviewMode) {
-        allBooks.unshift({ rowIndex: Date.now(), ...data });
-        populateTagFilter();
-        renderShelf();
-        renderWishlist();
-        titleInput.value = '';
-        authorInput.value = '';
-        tagsInput.value = '';
-        synInput.value = '';
-        showToast(`已將《${title}》加入待讀書單`);
-        btn.disabled = false;
-        btn.textContent = '＋ 加入待讀';
-        return;
-      }
-
-      try {
-        const res = await postToGas({ action: 'appendBookRecord', data });
-        if (res && res.success) {
-          titleInput.value = '';
-          authorInput.value = '';
-          tagsInput.value = '';
-          synInput.value = '';
-          showToast(`已將《${title}》寫入雲端待讀書單`);
-          loadBooks(false);
-        } else {
-          showToast('登記失敗：' + ((res && res.error) || '未知錯誤'));
-        }
-      } catch (err) {
-        showToast('連線失敗，請檢查 GAS 網址與部署權限');
-      } finally {
-        btn.disabled = false;
-        btn.textContent = '＋ 加入待讀';
-      }
+      updateSelect('tagFilter', '全部題材標籤');
+      updateSelect('oracleTagFilter', '不限題材標籤');
+      updateSelect('wishlistTagFilter', '全部題材');
     }
 
-    async function startReadingBook(rowIndex) {
-      const book = allBooks.find(b => Number(b.rowIndex) === Number(rowIndex));
-      if (!book) return;
-      const today = new Date().toISOString().slice(0, 10);
-
-      if (isPreviewMode) {
-        book.status = '在讀中';
-        if (!book.dateRange) book.dateRange = `${today} ~ `;
-        populateTagFilter();
-        renderShelf();
-        renderWishlist();
-        showToast(`已開啟閱讀《${book.title}》，移入「在讀中」`);
-        return;
-      }
-
-      showToast(`正在將《${book.title}》移入在讀中…`);
-      try {
-        const parts = String(book.dateRange || '').split(' ~ ');
-        const res = await postToGas({
-          action: 'updateBookRecord',
-          rowIndex: Number(book.rowIndex),
-          data: {
-            ...book,
-            status: '在讀中',
-            startDate: parts[0] || today,
-            endDate: parts[1] || ''
-          }
-        });
-        if (res && res.success) {
-          book.status = '在讀中';
-          if (!book.dateRange) book.dateRange = `${today} ~ `;
-          populateTagFilter();
-          renderShelf();
-          renderWishlist();
-          showToast(`《${book.title}》已開始閱讀，祝展卷愉快`);
-        } else {
-          showToast('更新失敗：' + ((res && res.error) || ''));
-        }
-      } catch (e) {
-        showToast('連線更新失敗，請檢查試算表連線');
-      }
-    }
-
-    /* ==================== 藏書書櫃渲染與詳情彈窗 ==================== */
-    function getBadgeClass(st) {
+    /* ==================== 渲染藏書閣 ==================== */
+    function getStatusBadgeClass(st) {
       return st === '已完結' ? 'badge-done'
         : st === '待讀中' ? 'badge-todo'
         : st === '重溫中' ? 'badge-reread'
@@ -2520,8 +2257,7 @@
 
       document.getElementById('heroTotal').textContent = allBooks.length;
       document.getElementById('heroReading').textContent = allBooks.filter(b => b.status === '在讀中').length;
-      const doneEl = document.getElementById('heroDone');
-      if (doneEl) doneEl.textContent = allBooks.filter(b => b.status === '已完結').length;
+      document.getElementById('heroDone').textContent = allBooks.filter(b => b.status === '已完結').length;
 
       let filtered = allBooks.filter(b => {
         if (activeStatus !== '全部' && (b.status || '待讀中') !== activeStatus) return false;
@@ -2546,12 +2282,12 @@
         filtered.sort((a, b) => (Number(b.wordCount) || 0) - (Number(a.wordCount) || 0));
       }
 
-      document.getElementById('resultCountText').textContent = `顯示 ${filtered.length} / ${allBooks.length} 部藏書`;
+      document.getElementById('resultCountText').textContent = `共收錄 ${allBooks.length} 卷 · 目前呈現 ${filtered.length} 卷`;
 
       const grid = document.getElementById('booksGrid');
       if (!filtered.length) {
-        grid.innerHTML = `<div class="panel" style="grid-column:1/-1; text-align:center; padding:36px 16px; color:var(--ink-500); font-family:var(--font-serif);">
-          尚無符合條件的書卷，點擊右上角「＋ 收錄新卷」或調整篩選條件試試吧。
+        grid.innerHTML = `<div class="panel" style="grid-column:1/-1; text-align:center; padding:38px 16px; color:var(--ink-500);">
+          書閣中暫無符合條件的卷冊，可點擊右上角「＋ 收錄新卷」或重置篩選條件。
         </div>`;
         return;
       }
@@ -2561,43 +2297,53 @@
         const tot = Number(book.totalProgress) || 100;
         const pct = tot > 0 ? Math.min(100, Math.round((cur / tot) * 100)) : 0;
         const st = book.status || '在讀中';
-        const badgeCls = getBadgeClass(st);
+        const badgeCls = getStatusBadgeClass(st);
+
         const tagsHtml = String(book.tags || '').split(/[,，、\s]+/).filter(Boolean)
-          .map(t => `<span class="tag-pill">${escapeHtml(t)}</span>`).join('');
-        const synopsisContent = book.synopsis || '尚未填寫小說文案，點擊編輯可補上故事簡介。';
+          .map(t => `<span class="tag-pill">#${escapeHtml(t)}</span>`).join('');
+
+        const metaParts = [
+          `作者：${escapeHtml(book.author || '佚名')}`,
+          book.wordCount ? `${escapeHtml(book.wordCount)} 萬字` : '',
+          book.dateRange ? escapeHtml(book.dateRange) : ''
+        ].filter(Boolean).join(' <span class="meta-dot">·</span> ');
+
+        const synopsisText = book.synopsis || '';
+        const synopsisHtml = synopsisText
+          ? `<div class="synopsis-box" onclick="openDetailModal(${book.rowIndex})">
+               <div class="synopsis-label">
+                 <span>小說文案 · 簡介</span>
+                 <span class="synopsis-more">展卷全文 ›</span>
+               </div>
+               <p class="synopsis-text">${escapeHtml(synopsisText)}</p>
+             </div>`
+          : '';
+
+        const notesHtml = book.notes
+          ? `<div class="note-strip"><strong>箋記</strong>${escapeHtml(book.notes)}</div>`
+          : '';
 
         return `
           <article class="book-card">
             <div>
               <div class="book-top">
-                <div>
-                  <h3 class="book-title" onclick="openDetailModal(${book.rowIndex})">《${escapeHtml(book.title)}》</h3>
-                  <div class="book-meta-line">
-                    <span>${escapeHtml(book.author || '佚名')} 著</span>
-                    ${book.wordCount ? `<span class="meta-dot">·</span><span>${escapeHtml(book.wordCount)} 萬字</span>` : ''}
-                    ${book.rating ? `<span class="meta-dot">·</span><span class="rating-stars">${escapeHtml(book.rating)}</span>` : ''}
-                  </div>
+                <div style="min-width:0;">
+                  <h3 class="book-title" onclick="openDetailModal(${book.rowIndex})">${escapeHtml(book.title)}</h3>
+                  <div class="book-meta-line">${metaParts}</div>
                 </div>
                 <span class="badge ${badgeCls}">${escapeHtml(st)}</span>
               </div>
 
+              ${book.rating ? `<div class="rating-stars" style="margin-top:8px;">${escapeHtml(book.rating)}</div>` : ''}
               ${tagsHtml ? `<div class="tags-row">${tagsHtml}</div>` : ''}
-
-              <div class="synopsis-box" onclick="openDetailModal(${book.rowIndex})">
-                <div class="synopsis-label">
-                  <span>文案 · 簡介</span>
-                  <span class="synopsis-more">展卷閱讀 ›</span>
-                </div>
-                <p class="synopsis-text">${escapeHtml(synopsisContent)}</p>
-              </div>
-
-              ${book.notes ? `<div class="note-strip"><strong>箋記</strong>${escapeHtml(book.notes)}</div>` : ''}
+              ${synopsisHtml}
+              ${notesHtml}
             </div>
 
             <div>
               <div class="progress-wrap">
                 <div class="progress-head">
-                  <span>閱讀進度 · ${cur} / ${tot} 章</span>
+                  <span>閱讀進度 · 第 ${cur} / ${tot} 章</span>
                   <b>${pct}%</b>
                 </div>
                 <div class="progress-bar">
@@ -2611,8 +2357,9 @@
                   <button class="mini-btn" onclick="quickStep(${book.rowIndex}, 5)">＋5章</button>
                 </div>
                 <div style="display:flex; gap:6px;">
-                  <button class="mini-btn accent" onclick="openDetailModal(${book.rowIndex})">展卷詳情</button>
-                  <button class="mini-btn" onclick="openBookModal(${book.rowIndex})">編輯</button>
+                  ${book.fileUrl ? `<a class="mini-btn" href="${escapeHtml(book.fileUrl)}" target="_blank" rel="noopener" style="text-decoration:none;">📖 原檔</a>` : ''}
+                  <button class="mini-btn" onclick="openDetailModal(${book.rowIndex})">展卷</button>
+                  <button class="mini-btn accent" onclick="openBookModal(${book.rowIndex})">編輯</button>
                 </div>
               </div>
             </div>
@@ -2621,28 +2368,234 @@
       }).join('');
     }
 
-    function openDetailModal(rowIndex, externalBook = null) {
-      const book = externalBook || allBooks.find(b => Number(b.rowIndex) === Number(rowIndex));
+    /* ==================== 待讀書單（候閱清冊） ==================== */
+    function renderWishlist() {
+      const q = (document.getElementById('wishlistSearchInput')?.value || '').trim().toLowerCase();
+      const tagVal = document.getElementById('wishlistTagFilter')?.value || '';
+      const sortBy = document.getElementById('wishlistSortSelect')?.value || 'newest';
+
+      const allTodos = allBooks.filter(b => b.status === '待讀中');
+      const totalWords = allTodos.reduce((sum, b) => sum + (Number(b.wordCount) || 0), 0);
+
+      const totEl = document.getElementById('wishlistTotal');
+      const wordsEl = document.getElementById('wishlistWords');
+      if (totEl) totEl.textContent = allTodos.length;
+      if (wordsEl) wordsEl.textContent = totalWords.toFixed(1);
+
+      let filtered = allTodos.filter(b => {
+        if (tagVal && !String(b.tags || '').includes(tagVal)) return false;
+        if (q) {
+          const hay = [b.title, b.author, b.tags, b.synopsis, b.notes].join(' ').toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      if (sortBy === 'words_asc') {
+        filtered.sort((a, b) => (Number(a.wordCount) || 9999) - (Number(b.wordCount) || 9999));
+      } else if (sortBy === 'words_desc') {
+        filtered.sort((a, b) => (Number(b.wordCount) || 0) - (Number(a.wordCount) || 0));
+      } else {
+        filtered.sort((a, b) => (Number(b.rowIndex) || 0) - (Number(a.rowIndex) || 0));
+      }
+
+      const countEl = document.getElementById('wishlistCountText');
+      if (countEl) countEl.textContent = `候閱清冊共 ${allTodos.length} 部待讀書卷 · 目前顯示 ${filtered.length} 部`;
+
+      const grid = document.getElementById('wishlistGrid');
+      if (!grid) return;
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="panel" style="grid-column:1/-1; text-align:center; padding:38px 16px; color:var(--ink-500);">
+          待讀清冊目前空空如也～可在上方快速登記想看的新書，或到「靈籤」從雲端寶庫挑選加入！
+        </div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(book => {
+        const tagsHtml = String(book.tags || '').split(/[,，、\s]+/).filter(Boolean)
+          .map(t => `<span class="tag-pill">#${escapeHtml(t)}</span>`).join('');
+        const metaParts = [
+          `作者：${escapeHtml(book.author || '佚名')}`,
+          book.wordCount ? `${escapeHtml(book.wordCount)} 萬字` : ''
+        ].filter(Boolean).join(' <span class="meta-dot">·</span> ');
+
+        const synopsisHtml = book.synopsis
+          ? `<div class="synopsis-box" onclick="openDetailModal(${book.rowIndex})">
+               <div class="synopsis-label">
+                 <span>小說文案 · 入坑簡介</span>
+                 <span class="synopsis-more">展卷全文 ›</span>
+               </div>
+               <p class="synopsis-text">${escapeHtml(book.synopsis)}</p>
+             </div>`
+          : '';
+
+        return `
+          <article class="book-card">
+            <div>
+              <div class="book-top">
+                <div style="min-width:0;">
+                  <h3 class="book-title" onclick="openDetailModal(${book.rowIndex})">${escapeHtml(book.title)}</h3>
+                  <div class="book-meta-line">${metaParts}</div>
+                </div>
+                <span class="badge badge-todo">待讀中</span>
+              </div>
+              ${tagsHtml ? `<div class="tags-row">${tagsHtml}</div>` : ''}
+              ${synopsisHtml}
+              ${book.notes ? `<div class="note-strip"><strong>備註</strong>${escapeHtml(book.notes)}</div>` : ''}
+            </div>
+
+            <div class="card-actions" style="padding-top:12px; border-top:1px solid var(--hairline);">
+              <button class="primary-btn" style="padding:7px 14px; font-size:12px;" onclick="startReadingFromWishlist(${book.rowIndex})">▶ 開始閱讀</button>
+              <div style="display:flex; gap:6px;">
+                ${book.fileUrl ? `<a class="mini-btn" href="${escapeHtml(book.fileUrl)}" target="_blank" rel="noopener" style="text-decoration:none;">📖 原檔</a>` : ''}
+                <button class="mini-btn" onclick="openDetailModal(${book.rowIndex})">展卷</button>
+                <button class="mini-btn accent" onclick="openBookModal(${book.rowIndex})">編輯</button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function openWishlistModal() {
+      openBookModal();
+      document.getElementById('modalTitle').textContent = '新增待讀書目';
+      document.getElementById('fStatus').value = '待讀中';
+      document.getElementById('fRating').value = '';
+      document.getElementById('fStartDate').value = '';
+    }
+
+    async function quickAddWishlist(e) {
+      e.preventDefault();
+      const title = document.getElementById('wTitle').value.trim();
+      if (!title) return;
+      const author = document.getElementById('wAuthor').value.trim();
+      const tags = document.getElementById('wTags').value.trim();
+      const synopsis = document.getElementById('wSynopsis').value.trim();
+
+      const btn = document.getElementById('wQuickAddBtn');
+      btn.disabled = true;
+      btn.textContent = '加入中…';
+
+      const newRecord = {
+        title,
+        author,
+        status: '待讀中',
+        rating: '',
+        currentProgress: 0,
+        totalProgress: 100,
+        wordCount: '',
+        tags,
+        startDate: '',
+        endDate: '',
+        synopsis,
+        notes: '',
+        fileUrl: ''
+      };
+
+      if (isPreviewMode) {
+        const nextRow = Math.max(200, ...allBooks.map(b => Number(b.rowIndex) || 0)) + 1;
+        allBooks.unshift({ ...newRecord, rowIndex: nextRow, dateRange: '' });
+        document.getElementById('wTitle').value = '';
+        document.getElementById('wAuthor').value = '';
+        document.getElementById('wTags').value = '';
+        document.getElementById('wSynopsis').value = '';
+        populateTagFilter();
+        renderShelf();
+        renderWishlist();
+        showToast(`已將《${title}》加入待讀書單（預覽模式）`);
+        btn.disabled = false;
+        btn.textContent = '＋ 加入待讀';
+        return;
+      }
+
+      try {
+        const res = await postToGas({ action: 'appendBookRecord', data: newRecord });
+        if (res && res.success) {
+          document.getElementById('wTitle').value = '';
+          document.getElementById('wAuthor').value = '';
+          document.getElementById('wTags').value = '';
+          document.getElementById('wSynopsis').value = '';
+          showToast(`已將《${title}》存入待讀書單！`);
+          loadBooks(false);
+        } else {
+          showToast('加入失敗：' + ((res && res.error) || '未知錯誤'));
+        }
+      } catch (err) {
+        showToast('連線寫入失敗，請確認 GAS 網址與部署權限');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '＋ 加入待讀';
+      }
+    }
+
+    async function startReadingFromWishlist(rowIndex) {
+      const book = allBooks.find(b => Number(b.rowIndex) === Number(rowIndex));
+      if (!book) return;
+      const today = new Date().toISOString().slice(0, 10);
+      book.status = '在讀中';
+      if (!book.dateRange) book.dateRange = `${today} ~ `;
+      renderShelf();
+      renderWishlist();
+      showToast(`已將《${book.title}》移入「正在展卷」，祝閱讀愉快！`);
+
+      if (!isPreviewMode) {
+        try {
+          await postToGas({
+            action: 'updateBookRecord',
+            rowIndex: Number(rowIndex),
+            data: {
+              title: book.title,
+              author: book.author,
+              status: '在讀中',
+              rating: book.rating,
+              currentProgress: Number(book.currentProgress) || 0,
+              totalProgress: Number(book.totalProgress) || 100,
+              wordCount: book.wordCount,
+              tags: book.tags,
+              startDate: today,
+              endDate: '',
+              synopsis: book.synopsis,
+              notes: book.notes,
+              fileUrl: book.fileUrl
+            }
+          });
+        } catch (e) {}
+      }
+    }
+
+    function jumpToTodoOracle() {
+      switchView('oracle');
+      setOracleSource('shelf', false);
+      setOraclePool('todo', false);
+      setOracleMode('single', false);
+      drawOracleBooks(true);
+    }
+
+    /* ==================== 展卷詳情彈窗 ==================== */
+    function openDetailModal(rowIndex) {
+      const book = allBooks.find(b => Number(b.rowIndex) === Number(rowIndex));
       if (!book) return;
 
-      const isVaultItem = Boolean(externalBook);
-      const st = isVaultItem ? (book.folder || '雲端寶庫') : (book.status || '在讀中');
+      const st = book.status || '在讀中';
       const badge = document.getElementById('dStatusBadge');
+      badge.className = 'badge ' + getStatusBadgeClass(st);
       badge.textContent = st;
-      badge.className = isVaultItem ? 'vault-folder-badge' : `badge ${getBadgeClass(st)}`;
 
-      document.getElementById('dTitle').textContent = `《${book.title || '無題'}》`;
-      document.getElementById('dMeta').innerHTML = [
-        `<span>${escapeHtml(book.author || '佚名')} 著</span>`,
-        book.wordCount ? `<span class="meta-dot">·</span><span>${escapeHtml(book.wordCount)} 萬字</span>` : '',
-        book.rating ? `<span class="meta-dot">·</span><span class="rating-stars">${escapeHtml(book.rating)}</span>` : '',
-        book.dateRange ? `<span class="meta-dot">·</span><span>${escapeHtml(book.dateRange)}</span>` : ''
-      ].filter(Boolean).join('');
+      document.getElementById('dTitle').textContent = book.title || '未命名';
+      const metaParts = [
+        `作者：${escapeHtml(book.author || '佚名')}`,
+        book.wordCount ? `${escapeHtml(book.wordCount)} 萬字` : '',
+        book.rating ? escapeHtml(book.rating) : '',
+        book.dateRange ? escapeHtml(book.dateRange) : ''
+      ].filter(Boolean).join(' <span class="meta-dot">·</span> ');
+      document.getElementById('dMeta').innerHTML = metaParts;
 
-      document.getElementById('dTags').innerHTML = String(book.tags || '').split(/[,，、\s]+/).filter(Boolean)
-        .map(t => `<span class="tag-pill">${escapeHtml(t)}</span>`).join('');
+      const tagsHtml = String(book.tags || '').split(/[,，、\s]+/).filter(Boolean)
+        .map(t => `<span class="tag-pill">#${escapeHtml(t)}</span>`).join('');
+      document.getElementById('dTags').innerHTML = tagsHtml;
 
-      document.getElementById('dSynopsis').textContent = book.synopsis || '尚未填寫小說文案。';
+      document.getElementById('dSynopsis').textContent = book.synopsis || '尚未填寫小說文案，可點擊右下角「編輯此卷」補上故事簡介。';
 
       const notesWrap = document.getElementById('dNotesWrap');
       if (book.notes) {
@@ -2655,9 +2608,7 @@
       const cur = Number(book.currentProgress) || 0;
       const tot = Number(book.totalProgress) || 100;
       const pct = tot > 0 ? Math.min(100, Math.round((cur / tot) * 100)) : 0;
-      document.getElementById('dProgressText').textContent = isVaultItem
-        ? '來源：Google Drive 雲端寶庫'
-        : `閱讀進度：${cur} / ${tot} 章（${pct}%）`;
+      document.getElementById('dProgressText').textContent = `閱讀進度：第 ${cur} / ${tot} 章（${pct}%）`;
 
       const fileLink = document.getElementById('dFileLink');
       if (book.fileUrl) {
@@ -2668,19 +2619,53 @@
       }
 
       const editBtn = document.getElementById('dEditBtn');
-      if (isVaultItem) {
-        editBtn.textContent = '＋ 收錄進藏書閣';
-        editBtn.onclick = () => {
-          closeDetailModal();
-          importVaultBookToShelf(book.id);
-        };
+      editBtn.textContent = '編輯此卷';
+      editBtn.onclick = () => {
+        closeDetailModal();
+        openBookModal(book.rowIndex);
+      };
+
+      document.getElementById('detailModal').classList.add('open');
+    }
+
+    function openVaultDetailById(vaultId) {
+      const book = vaultBooks.find(b => b.id === vaultId);
+      if (!book) return;
+
+      const badge = document.getElementById('dStatusBadge');
+      badge.className = 'badge badge-reread';
+      badge.textContent = `☁️ ${book.folder || '雲端寶庫'}`;
+
+      document.getElementById('dTitle').textContent = book.title || '未命名';
+      const metaParts = [
+        book.author ? `作者：${escapeHtml(book.author)}` : '來源：Google Drive 雲端寶庫',
+        book.wordCount ? `${escapeHtml(book.wordCount)} 萬字` : ''
+      ].filter(Boolean).join(' <span class="meta-dot">·</span> ');
+      document.getElementById('dMeta').innerHTML = metaParts;
+
+      const tagsHtml = String(book.tags || '').split(/[,，、\s]+/).filter(Boolean)
+        .map(t => `<span class="tag-pill">#${escapeHtml(t)}</span>`).join('');
+      document.getElementById('dTags').innerHTML = tagsHtml;
+
+      document.getElementById('dSynopsis').textContent = book.synopsis || DRIVE_HOOKS[0];
+      document.getElementById('dNotesWrap').style.display = 'none';
+      document.getElementById('dProgressText').textContent = '尚未收錄至個人藏書閣';
+
+      const fileLink = document.getElementById('dFileLink');
+      const url = book.url || book.fileUrl;
+      if (url) {
+        fileLink.href = url;
+        fileLink.style.display = 'inline-block';
       } else {
-        editBtn.textContent = '編輯此卷';
-        editBtn.onclick = () => {
-          closeDetailModal();
-          openBookModal(book.rowIndex);
-        };
+        fileLink.style.display = 'none';
       }
+
+      const editBtn = document.getElementById('dEditBtn');
+      editBtn.textContent = '＋ 收錄進藏書閣';
+      editBtn.onclick = () => {
+        closeDetailModal();
+        importVaultBookToShelf(book.id, '在讀中');
+      };
 
       document.getElementById('detailModal').classList.add('open');
     }
@@ -2689,7 +2674,7 @@
       document.getElementById('detailModal').classList.remove('open');
     }
 
-    /* ==================== 新增 / 編輯 / 進度寫入 ==================== */
+    /* ==================== 新增 / 編輯 / 進度更新 ==================== */
     function openBookModal(rowIndex) {
       const form = document.getElementById('bookForm');
       form.reset();
@@ -2711,8 +2696,8 @@
           document.getElementById('fStartDate').value = parts[0] || '';
           document.getElementById('fEndDate').value = parts[1] || '';
           document.getElementById('fSynopsis').value = book.synopsis || '';
-          document.getElementById('fFileUrl').value = book.fileUrl || '';
           document.getElementById('fNotes').value = book.notes || '';
+          document.getElementById('fFileUrl').value = book.fileUrl || '';
         }
       } else {
         document.getElementById('modalTitle').textContent = '收錄新卷';
@@ -2738,7 +2723,7 @@
       e.preventDefault();
       const btn = document.getElementById('saveBookBtn');
       btn.disabled = true;
-      btn.textContent = '存入中…';
+      btn.textContent = '儲存中…';
 
       const rowIndex = document.getElementById('editRowIndex').value;
       const startDate = document.getElementById('fStartDate').value;
@@ -2754,25 +2739,25 @@
         tags: document.getElementById('fTags').value.trim(),
         startDate,
         endDate,
-        dateRange: startDate || endDate ? `${startDate} ~ ${endDate}` : '',
         synopsis: document.getElementById('fSynopsis').value.trim(),
-        fileUrl: document.getElementById('fFileUrl').value.trim(),
-        notes: document.getElementById('fNotes').value.trim()
+        notes: document.getElementById('fNotes').value.trim(),
+        fileUrl: document.getElementById('fFileUrl').value.trim()
       };
 
       if (isPreviewMode) {
+        const dateRange = startDate || endDate ? `${startDate} ~ ${endDate}`.trim() : '';
         if (rowIndex) {
           const idx = allBooks.findIndex(b => Number(b.rowIndex) === Number(rowIndex));
-          if (idx !== -1) allBooks[idx] = { ...allBooks[idx], ...data };
-          showToast(`已更新《${data.title}》（預覽模式）`);
+          if (idx > -1) allBooks[idx] = { ...allBooks[idx], ...data, dateRange };
         } else {
-          allBooks.unshift({ rowIndex: Date.now(), ...data });
-          showToast(`已收錄《${data.title}》進藏書閣（預覽模式）`);
+          const nextRow = Math.max(200, ...allBooks.map(b => Number(b.rowIndex) || 0)) + 1;
+          allBooks.unshift({ ...data, rowIndex: nextRow, dateRange });
         }
         populateTagFilter();
         renderShelf();
         renderWishlist();
         closeBookModal();
+        showToast('已更新書目（典藏預覽模式）');
         btn.disabled = false;
         btn.textContent = '存入墨閣書庫';
         return;
@@ -2785,7 +2770,7 @@
             : { action: 'appendBookRecord', data }
         );
         if (res && res.success) {
-          showToast(res.message || '儲存成功');
+          showToast(res.message || '已存入墨閣試算表！');
           closeBookModal();
           loadBooks(false);
         } else {
@@ -2798,39 +2783,18 @@
         btn.textContent = '存入墨閣書庫';
       }
     }
-    /* 從雲端寶庫抽出的書，一鍵帶入「收錄新卷」彈窗（可指定「在讀中」或「待讀中」） */
-    function importVaultBookToShelf(vaultId, defaultStatus = '在讀中') {
-      const book = vaultBooks.find(b => String(b.id) === String(vaultId));
-      if (!book) return;
-      openBookModal();
-      document.getElementById('modalTitle').textContent = defaultStatus === '待讀中'
-        ? '自寶庫加入待讀書單'
-        : '自寶庫收錄新卷';
-      document.getElementById('fTitle').value = book.title || '';
-      document.getElementById('fAuthor').value = book.author || '';
-      document.getElementById('fStatus').value = defaultStatus;
-      if (defaultStatus === '待讀中') {
-        document.getElementById('fRating').value = '';
-        document.getElementById('fStartDate').value = '';
-      }
-      document.getElementById('fWords').value = book.wordCount || '';
-      document.getElementById('fTags').value = book.tags || book.folder || '';
-      document.getElementById('fSynopsis').value = book.synopsis || '';
-      document.getElementById('fFileUrl').value = book.fileUrl || '';
-      showToast(`已帶入寶庫書目《${book.title}》，確認後即可存入${defaultStatus === '待讀中' ? '待讀書單' : '書櫃'}`);
-    }
 
     async function quickStep(rowIndex, delta) {
       const book = allBooks.find(b => Number(b.rowIndex) === Number(rowIndex));
-      if (isPreviewMode && book) {
+      if (!book) return;
+
+      if (isPreviewMode) {
         const tot = Number(book.totalProgress) || 100;
-        const next = Math.min(tot, (Number(book.currentProgress) || 0) + delta);
-        book.currentProgress = next;
-        if (next >= tot) book.status = '已完結';
-        else if (book.status === '待讀中') book.status = '在讀中';
+        const nextVal = Math.min(tot, (Number(book.currentProgress) || 0) + delta);
+        book.currentProgress = nextVal;
+        if (nextVal >= tot && book.status === '在讀中') book.status = '已完結';
         renderShelf();
-        renderWishlist();
-        showToast(`《${book.title}》已推進至第 ${next} 章（預覽模式）`);
+        showToast(`《${book.title}》推進至第 ${nextVal} 章`);
         return;
       }
 
@@ -2839,7 +2803,7 @@
         const res = await postToGas({ action: 'updateProgressQuick', rowIndex, delta });
         if (res && res.success) {
           showToast(`已推進至第 ${res.newProgress} 章（${res.pct}%）`);
-          loadBooks(true);
+          loadBooks(false);
         } else {
           showToast('更新失敗：' + ((res && res.error) || ''));
         }
@@ -2848,17 +2812,25 @@
       }
     }
 
-    /* ==================== 靈籤（雲端寶庫 × 藏書書櫃 雙源抽書）與統計 ==================== */
+    /* ==================== 墨閣靈籤（雲端寶庫整合 + 強化隨機） ==================== */
     function cleanBookTitle(t) {
       return String(t || '').toLowerCase().replace(/[\s《》【】\[\]()（）「」『』_\-.,，。:：、!！?？~～]/g, '');
     }
 
     function getSeenDriveTitles() {
-      try {
-        const list = JSON.parse(localStorage.getItem(SEEN_DRIVE_KEY));
-        return Array.isArray(list) ? list : [];
-      } catch (e) {
-        return [];
+      try { return JSON.parse(localStorage.getItem(SEEN_DRIVE_KEY)) || []; }
+      catch (e) { return []; }
+    }
+
+    function updateSeenVaultBtn() {
+      const btn = document.getElementById('clearSeenVaultBtn');
+      if (!btn) return;
+      const seenCount = getSeenDriveTitles().length;
+      if (oracleSource === 'vault' && seenCount > 0) {
+        btn.style.display = 'inline-block';
+        btn.textContent = `已略過 ${seenCount} 本 · 重置`;
+      } else {
+        btn.style.display = 'none';
       }
     }
 
@@ -2877,105 +2849,29 @@
       rerollSingleOracle(slotIndex, true);
     }
 
+    function markDriveBookSeenBySlot(slotIndex) {
+      const book = currentOracleBooks[slotIndex];
+      if (book && book.title) markDriveBookSeen(book.title, slotIndex);
+    }
+
     function clearSeenDriveTitles() {
       try { localStorage.removeItem(SEEN_DRIVE_KEY); } catch (e) {}
       updateSeenVaultBtn();
-      showToast('已清除「看過了」略過清單，寶庫書目重新回到籤筒');
-      if (oracleSource === 'vault') drawOracleBooks(true);
+      showToast('已重置「看過了」清單，所有寶庫書卷皆可重新抽取');
+      drawOracleBooks(true);
     }
 
-    function updateSeenVaultBtn() {
-      const btn = document.getElementById('clearSeenVaultBtn');
-      if (!btn) return;
-      const count = getSeenDriveTitles().length;
-      if (oracleSource === 'vault' && count > 0) {
-        btn.style.display = 'inline-block';
-        btn.textContent = `已略過 ${count} 本 · 重置`;
-      } else {
-        btn.style.display = 'none';
-      }
-    }
-
-    function initVaultFallback() {
-      isVaultPreview = true;
-      vaultBooks = DEMO_VAULT_BOOKS.map(b => ({ ...b }));
-      populateVaultFilters();
-      updateSeenVaultBtn();
-    }
-
-    /**
-     * 使用與原本 oracle-drive.js 相同的 listDriveBooks 端點（先 fetch，失敗時改用 JSONP 備援）
-     * 確保能直接讀取你 Google Drive 雲端寶庫的真實書單與檔案連結
-     */
-    async function fetchDriveListFromGas(timeoutMs = 25000) {
-      const url = `${GAS_URL}?action=listDriveBooks&_t=${Date.now()}`;
-      try {
-        const controller = new AbortController();
-        const tid = setTimeout(() => controller.abort(), Math.min(timeoutMs, 15000));
-        const resp = await fetch(url, { method: 'GET', redirect: 'follow', signal: controller.signal });
-        clearTimeout(tid);
-        if (resp.ok) return await resp.json();
-      } catch (e) {
-        // 進入 JSONP 備援
-      }
-
-      return new Promise((resolve, reject) => {
-        const cbName = 'mogeDrive_' + Date.now();
-        const script = document.createElement('script');
-        const cleanup = () => {
-          clearTimeout(timer);
-          script.remove();
-          window[cbName] = () => {};
-        };
-        const fail = () => {
-          cleanup();
-          reject(new Error('Apps Script 尚未回傳寶庫清單，請確認已部署包含 listDriveBooks 的新版本'));
-        };
-        const timer = setTimeout(fail, timeoutMs);
-        window[cbName] = (res) => { cleanup(); resolve(res); };
-        script.onerror = fail;
-        script.src = `${url}&callback=${cbName}`;
-        document.body.appendChild(script);
-      });
-    }
-
-    async function loadVaultBooks(silent = false) {
-      const hint = document.getElementById('oraclePoolHint');
-      if (!silent && hint && oracleSource === 'vault') {
-        hint.innerHTML = '正在開啟雲端寶庫…';
-      }
-
-      try {
-        const res = await fetchDriveListFromGas(silent ? 12000 : 60000);
-        if (res && res.success && Array.isArray(res.data) && res.data.length) {
-          vaultBooks = normalizeVaultBooks(res.data);
-          isVaultPreview = false;
-          populateVaultFilters();
-          updateSeenVaultBtn();
-          if (oracleSource === 'vault') drawOracleBooks(false);
-          if (!silent) showToast(`已同步雲端寶庫，共 ${vaultBooks.length} 卷`);
-          return;
-        }
-        if (!silent) {
-          showToast((res && res.error) || '雲端寶庫目前沒有檔案，先顯示示範書單');
-        }
-      } catch (err) {
-        if (!silent) showToast('連線雲端寶庫逾時或受限，目前顯示寶庫示範書單');
-      }
-      if (oracleSource === 'vault') drawOracleBooks(false);
-    }
-
-    function normalizeVaultBooks(list) {
-      return list.map((item, idx) => ({
-        id: String(item.id || item.fileId || ('v_' + idx)),
-        title: String(item.title || item.name || '未命名書卷').replace(/\.(txt|epub|pdf)$/i, ''),
-        author: item.author || '',
-        folder: item.folder || item.category || item.folderName || '雲端寶庫',
+    function normalizeVaultBooks(rawList) {
+      return (Array.isArray(rawList) ? rawList : []).map((item, idx) => ({
+        id: item.id || ('v_' + idx + '_' + cleanBookTitle(item.title || item.name)),
+        title: String(item.title || item.name || '').replace(/\.(txt|epub|pdf|docx?)$/i, '').trim(),
+        author: String(item.author || '').trim(),
+        folder: String(item.folder || item.category || '雲端寶庫').trim(),
         wordCount: item.wordCount || '',
-        tags: item.tags || '',
-        synopsis: item.synopsis || item.description || item.intro || '',
-        fileUrl: item.url || item.fileUrl || item.webViewLink || ''
-      }));
+        tags: String(item.tags || '').trim(),
+        synopsis: String(item.synopsis || item.description || '').trim(),
+        url: String(item.url || item.fileUrl || '').trim()
+      })).filter(b => b.title);
     }
 
     function populateVaultFilters() {
@@ -2988,17 +2884,113 @@
       sel.value = current;
     }
 
-    function setOracleSource(src) {
-      oracleSource = src;
-      document.getElementById('srcVaultBtn').classList.toggle('active', src === 'vault');
-      document.getElementById('srcShelfBtn').classList.toggle('active', src === 'shelf');
-      document.getElementById('oracleVaultControls').style.display = src === 'vault' ? 'block' : 'none';
-      document.getElementById('oracleShelfControls').style.display = src === 'shelf' ? 'block' : 'none';
-      document.getElementById('reloadVaultBtn').style.display = src === 'vault' ? 'inline-block' : 'none';
-      document.getElementById('drawOracleBtn').textContent = src === 'vault' ? '✦ 寶庫搖籤' : '✦ 書櫃搖籤';
+    function initVaultFallback() {
+      try {
+        const cached = JSON.parse(localStorage.getItem(VAULT_CACHE_KEY) || 'null');
+        if (cached && cached.url === GAS_URL && Array.isArray(cached.data) && cached.data.length) {
+          vaultBooks = cached.data;
+          isVaultPreview = false;
+          populateVaultFilters();
+          updateSeenVaultBtn();
+          return;
+        }
+      } catch (e) {}
+
+      isVaultPreview = true;
+      vaultBooks = DEMO_VAULT_BOOKS.map(b => ({ ...b }));
+      populateVaultFilters();
       updateSeenVaultBtn();
-      currentOracleBooks = [];
-      drawOracleBooks(true);
+    }
+
+    async function fetchDriveListFromGas(timeoutMs = 90000) {
+      const url = `${GAS_URL}?action=listDriveBooks&_t=${Date.now()}`;
+      try {
+        const controller = new AbortController();
+        const tid = setTimeout(() => controller.abort(), timeoutMs);
+        const resp = await fetch(url, { method: 'GET', redirect: 'follow', signal: controller.signal });
+        clearTimeout(tid);
+        if (resp.ok) return await resp.json();
+      } catch (e) {
+        // CORS 或網路阻擋時進入 JSONP 備援
+      }
+
+      return new Promise((resolve, reject) => {
+        const cbName = 'mogeDrive_' + Date.now();
+        const script = document.createElement('script');
+        const cleanup = () => {
+          clearTimeout(timer);
+          script.remove();
+          window[cbName] = () => {};
+        };
+        const fail = () => {
+          cleanup();
+          reject(new Error('Apps Script 未回傳寶庫清單，請確認已部署包含 listDriveBooks 的新版本'));
+        };
+        const timer = setTimeout(fail, timeoutMs);
+        window[cbName] = (res) => { cleanup(); resolve(res); };
+        script.onerror = fail;
+        script.src = `${url}&callback=${cbName}`;
+        document.body.appendChild(script);
+      });
+    }
+
+    async function loadVaultBooks(silent = false, forceRefresh = false) {
+      if (vaultLoadPromise && !forceRefresh) {
+        if (!silent) showToast('正在讀取雲端寶庫中，請稍候…');
+        return vaultLoadPromise;
+      }
+
+      const hint = document.getElementById('oraclePoolHint');
+      const reloadBtn = document.getElementById('reloadVaultBtn');
+      vaultLoadStatus = 'loading';
+      vaultLastError = '';
+      if (reloadBtn) {
+        reloadBtn.disabled = true;
+        reloadBtn.textContent = '⏳ 同步寶庫中…';
+      }
+      if (hint && oracleSource === 'vault') {
+        hint.innerHTML = '☁️ 正在連線 Google Drive 雲端寶庫（檔案較多時約需 10–30 秒）…';
+      }
+
+      vaultLoadPromise = (async () => {
+        try {
+          const res = await fetchDriveListFromGas(90000);
+          if (res && res.success && Array.isArray(res.data) && res.data.length) {
+            vaultBooks = normalizeVaultBooks(res.data);
+            isVaultPreview = false;
+            vaultLoadStatus = 'loaded';
+            recentOracleIds = [];
+            currentOracleBooks = [];
+            try {
+              localStorage.setItem(VAULT_CACHE_KEY, JSON.stringify({
+                url: GAS_URL,
+                savedAt: Date.now(),
+                data: vaultBooks
+              }));
+            } catch (e) {}
+            populateVaultFilters();
+            updateSeenVaultBtn();
+            if (oracleSource === 'vault') drawOracleBooks(true);
+            if (!silent) showToast(`已同步雲端寶庫，共 ${vaultBooks.length} 卷！`);
+            return true;
+          }
+          throw new Error((res && res.error) || '雲端寶庫目前沒有可讀取的檔案');
+        } catch (err) {
+          vaultLoadStatus = 'error';
+          vaultLastError = err.message || '無法連線雲端寶庫';
+          if (oracleSource === 'vault') drawOracleBooks(false);
+          if (!silent) showToast('雲端寶庫同步失敗：' + vaultLastError);
+          return false;
+        } finally {
+          vaultLoadPromise = null;
+          if (reloadBtn) {
+            reloadBtn.disabled = false;
+            reloadBtn.textContent = '↻ 同步雲端寶庫';
+          }
+        }
+      })();
+
+      return vaultLoadPromise;
     }
 
     function renderOraclePoolPills() {
@@ -3009,232 +3001,177 @@
       `).join('');
     }
 
-    function setOraclePool(poolId) {
+    function setOracleSource(src, redraw = true) {
+      oracleSource = src;
+      recentOracleIds = [];
+      document.getElementById('srcVaultBtn')?.classList.toggle('active', src === 'vault');
+      document.getElementById('srcShelfBtn')?.classList.toggle('active', src === 'shelf');
+      document.getElementById('oracleVaultControls').style.display = src === 'vault' ? 'block' : 'none';
+      document.getElementById('oracleShelfControls').style.display = src === 'shelf' ? 'block' : 'none';
+      const reloadBtn = document.getElementById('reloadVaultBtn');
+      if (reloadBtn) reloadBtn.style.display = src === 'vault' ? 'inline-block' : 'none';
+      const drawBtn = document.getElementById('drawOracleBtn');
+      if (drawBtn) drawBtn.textContent = src === 'vault' ? '✦ 寶庫搖籤' : '✦ 書櫃搖籤';
+      updateSeenVaultBtn();
+      if (redraw) drawOracleBooks(true);
+    }
+
+    function setOracleMode(mode, redraw = true) {
+      oracleMode = mode;
+      document.getElementById('modeSingleBtn')?.classList.toggle('active', mode === 'single');
+      document.getElementById('modeTripleBtn')?.classList.toggle('active', mode === 'triple');
+      document.getElementById('oracleGrid')?.classList.toggle('single-mode', mode === 'single');
+      if (redraw) drawOracleBooks(true);
+    }
+
+    function setOraclePool(poolId, redraw = true) {
       oraclePoolFilter = poolId;
       renderOraclePoolPills();
-      drawOracleBooks(true);
+      if (redraw) drawOracleBooks(true);
     }
 
-    function setOracleMode(mode) {
-      oracleMode = mode;
-      document.getElementById('modeSingleBtn').classList.toggle('active', mode === 'single');
-      document.getElementById('modeTripleBtn').classList.toggle('active', mode === 'triple');
-      drawOracleBooks(true);
-    }
-
-    function getOracleItemKey(book) {
-      return oracleSource === 'vault' ? String(book.id) : String(book.rowIndex);
+    function matchLengthFilter(wordCount, lengthVal) {
+      if (!lengthVal) return true;
+      const w = Number(wordCount) || 0;
+      if (!w) return true;
+      if (lengthVal === 'short') return w <= 50;
+      if (lengthVal === 'medium') return w > 50 && w <= 100;
+      if (lengthVal === 'long') return w > 100;
+      return true;
     }
 
     function getFilteredOraclePool() {
       if (oracleSource === 'vault') {
-        const folderVal = (document.getElementById('oracleVaultFolder')?.value || '').trim();
-        const lenVal = (document.getElementById('oracleVaultLength')?.value || '').trim();
-        const excludeShelf = Boolean(document.getElementById('excludeShelfChk')?.checked);
+        const folderVal = document.getElementById('oracleVaultFolder')?.value || '';
+        const lengthVal = document.getElementById('oracleVaultLength')?.value || '';
+        const excludeShelf = document.getElementById('excludeShelfChk')?.checked !== false;
 
-        // 沿用 oracle-drive.js 的智慧書名比對：排除書櫃已收錄 + 按過「看過了」的書
-        const seenList = getSeenDriveTitles();
-        const knownTitles = (excludeShelf ? allBooks.map(x => cleanBookTitle(x.title)) : [])
-          .concat(seenList)
+        const knownTitles = allBooks.map(b => cleanBookTitle(b.title))
+          .concat(getSeenDriveTitles())
           .filter(t => t.length >= 2);
 
         return vaultBooks.filter(b => {
           if (folderVal && b.folder !== folderVal) return false;
-          const cleaned = cleanBookTitle(b.title);
-          if (knownTitles.some(t => cleaned.includes(t))) return false;
-          if (lenVal) {
-            const w = Number(b.wordCount) || 0;
-            if (!w) return false;
-            if (lenVal === 'short' && w >= 50) return false;
-            if (lenVal === 'medium' && (w < 50 || w > 100)) return false;
-            if (lenVal === 'long' && w <= 100) return false;
+          if (!matchLengthFilter(b.wordCount, lengthVal)) return false;
+          if (excludeShelf) {
+            const cName = cleanBookTitle(b.title);
+            if (knownTitles.some(t => cName.includes(t) || t.includes(cName))) return false;
           }
           return true;
         });
       }
 
-      const tagVal = (document.getElementById('oracleTagFilter')?.value || '').trim();
-      const lenVal = (document.getElementById('oracleLengthFilter')?.value || '').trim();
-
+      const tagVal = document.getElementById('oracleTagFilter')?.value || '';
+      const lengthVal = document.getElementById('oracleLengthFilter')?.value || '';
       return allBooks.filter(b => {
         if (oraclePoolFilter === 'no_drop' && b.status === '已棄坑') return false;
         if (oraclePoolFilter === 'todo' && b.status !== '待讀中') return false;
         if (oraclePoolFilter === 'five_star' && b.rating !== '⭐⭐⭐⭐⭐') return false;
         if (oraclePoolFilter === 'reading' && b.status !== '在讀中') return false;
         if (tagVal && !String(b.tags || '').includes(tagVal)) return false;
-
-        if (lenVal) {
-          const w = Number(b.wordCount) || 0;
-          if (!w) return false;
-          if (lenVal === 'short' && w >= 50) return false;
-          if (lenVal === 'medium' && (w < 50 || w > 100)) return false;
-          if (lenVal === 'long' && w <= 100) return false;
-        }
+        if (!matchLengthFilter(b.wordCount, lengthVal)) return false;
         return true;
       });
     }
 
-    /* 智慧防重洗牌：優先抽出近期未出現過的書目 */
-    function pickWeightedRandom(pool, count, excludeIds = []) {
-      const excluded = new Set(excludeIds.map(String));
-      const candidates = pool.filter(b => !excluded.has(getOracleItemKey(b)));
-      const source = candidates.length >= count ? candidates : pool;
-
-      const fresh = source.filter(b => !recentOracleIds.includes(getOracleItemKey(b)));
-      const stale = source.filter(b => recentOracleIds.includes(getOracleItemKey(b)));
-
-      const shuffle = arr => [...arr].sort(() => Math.random() - 0.5);
-      const ordered = [...shuffle(fresh), ...shuffle(stale)];
-      return ordered.slice(0, count);
+    function pickRandomSubset(pool, count, excludeIds = []) {
+      const getId = (b) => b.id || String(b.rowIndex);
+      let candidates = pool.filter(b => !excludeIds.includes(getId(b)));
+      if (candidates.length < count) {
+        candidates = [...pool];
+        recentOracleIds = [];
+      }
+      const shuffled = [...candidates];
+      for (let i = shuffled.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+      }
+      return shuffled.slice(0, count);
     }
 
     function drawOracleBooks(animate = false) {
       const grid = document.getElementById('oracleGrid');
       const hint = document.getElementById('oraclePoolHint');
-      const btn = document.getElementById('drawOracleBtn');
-      const pool = getFilteredOraclePool();
-      updateSeenVaultBtn();
+      const drawBtn = document.getElementById('drawOracleBtn');
+      if (!grid) return;
 
+      if (animate && drawBtn) {
+        drawBtn.classList.remove('oracle-shaking');
+        void drawBtn.offsetWidth;
+        drawBtn.classList.add('oracle-shaking');
+      }
+
+      const pool = getFilteredOraclePool();
       if (hint) {
-        const srcLabel = oracleSource === 'vault'
-          ? (isVaultPreview ? '雲端寶庫（示範書單）符合條件' : '雲端寶庫（未看過）符合條件')
-          : '藏書書櫃符合條件';
-        hint.innerHTML = `${srcLabel}：<b>${pool.length}</b> 卷`;
+        if (oracleSource === 'vault' && vaultLoadStatus === 'loading') {
+          hint.innerHTML = `☁️ 正在背景同步真實雲端寶庫…（目前暫顯 ${isVaultPreview ? '示範' : '快取'}：<b>${pool.length}</b> 卷）`;
+        } else if (oracleSource === 'vault' && isVaultPreview && vaultLastError) {
+          hint.innerHTML = `<span style="color:var(--cinnabar);">⚠️ 寶庫未連線（${escapeHtml(vaultLastError)}）</span> · 暫顯 <b>${pool.length}</b> 卷示範`;
+        } else {
+          const srcLabel = oracleSource === 'vault'
+            ? (isVaultPreview ? '雲端寶庫（示範書單）符合條件' : '☁️ 真實雲端寶庫（未看過）符合條件')
+            : '藏書書櫃符合條件';
+          hint.innerHTML = `${srcLabel}：<b>${pool.length}</b> 卷`;
+        }
       }
 
       if (!pool.length) {
         currentOracleBooks = [];
-        grid.className = 'oracle-grid';
-        grid.innerHTML = `<div class="panel" style="grid-column:1/-1; text-align:center; padding:38px 20px; color:var(--ink-500); font-family:var(--font-serif);">
-          此條件下籤筒空空如也，請調整分類、篇幅或重置已略過清單後再搖一次籤吧。
+        grid.innerHTML = `<div class="panel" style="grid-column:1/-1; text-align:center; padding:36px 16px; color:var(--ink-500);">
+          此條件下暫無可抽取的書卷，試著放寬篩選條件、取消「排除已收錄」或切換抽籤來源吧！
         </div>`;
         return;
       }
 
-      const executeDraw = () => {
-        const count = oracleMode === 'single' ? 1 : Math.min(3, pool.length);
-        const excludeCurrent = pool.length > count ? currentOracleBooks.map(getOracleItemKey) : [];
-        const picked = pickWeightedRandom(pool, count, excludeCurrent);
-        currentOracleBooks = picked;
+      const count = oracleMode === 'single' ? 1 : Math.min(3, pool.length);
+      currentOracleBooks = pickRandomSubset(pool, count, recentOracleIds);
+      currentOracleBooks.forEach(b => recentOracleIds.push(b.id || String(b.rowIndex)));
+      if (recentOracleIds.length > 18) recentOracleIds = recentOracleIds.slice(-12);
 
-        picked.forEach(b => {
-          const id = getOracleItemKey(b);
-          recentOracleIds = [id, ...recentOracleIds.filter(x => x !== id)].slice(0, 10);
-        });
-        renderOracleCards();
-      };
-
-      if (animate && btn) {
-        btn.classList.remove('oracle-shaking');
-        void btn.offsetWidth;
-        btn.classList.add('oracle-shaking');
-        grid.style.opacity = '0.35';
-        grid.style.transition = 'opacity 0.18s ease';
-        setTimeout(() => {
-          executeDraw();
-          grid.style.opacity = '1';
-        }, 220);
-      } else {
-        executeDraw();
-      }
-    }
-
-    function rerollSingleOracle(slotIndex, silentToast = false) {
-      const pool = getFilteredOraclePool();
-      if (!pool.length) {
-        drawOracleBooks(false);
-        return;
-      }
-      const usedIds = currentOracleBooks.map(getOracleItemKey);
-      const replacement = pickWeightedRandom(pool, 1, usedIds)[0];
-
-      if (!replacement || (currentOracleBooks[slotIndex] && getOracleItemKey(replacement) === getOracleItemKey(currentOracleBooks[slotIndex]))) {
-        if (silentToast) {
-          drawOracleBooks(false);
-        } else {
-          showToast('符合條件的書卷都已展示在檯面上囉');
-        }
-        return;
-      }
-      currentOracleBooks[slotIndex] = replacement;
-      const repKey = getOracleItemKey(replacement);
-      recentOracleIds = [repKey, ...recentOracleIds.filter(x => x !== repKey)].slice(0, 10);
       renderOracleCards();
-      if (!silentToast) showToast(`已為你換上一卷：《${replacement.title}》`);
     }
 
-    function openVaultDetailById(vaultId) {
-      const book = vaultBooks.find(b => String(b.id) === String(vaultId));
-      if (book) openDetailModal(null, book);
-    }
-
-    async function startReadingFromOracle(rowIndex) {
-      const book = allBooks.find(b => Number(b.rowIndex) === Number(rowIndex));
-      if (!book) return;
-
-      const targetStatus = book.status === '已完結' ? '重溫中' : '在讀中';
-      if (book.status === targetStatus) {
-        openDetailModal(rowIndex);
+    function rerollSingleOracle(slotIndex, silent = false) {
+      const pool = getFilteredOraclePool();
+      const currentIds = currentOracleBooks.map(b => b.id || String(b.rowIndex));
+      const candidates = pool.filter(b => !currentIds.includes(b.id || String(b.rowIndex)));
+      if (!candidates.length) {
+        if (!silent) showToast('符合條件的書卷已全數抽過囉，可嘗試放寬條件');
+        if (pool.length) drawOracleBooks(false);
         return;
       }
-
-      if (isPreviewMode) {
-        book.status = targetStatus;
-        renderShelf();
-        renderOracleCards();
-        showToast(`已將《${book.title}》設為「${targetStatus}」，祝展卷愉快`);
-        return;
-      }
-
-      showToast(`正在將《${book.title}》更新為「${targetStatus}」…`);
-      try {
-        const parts = String(book.dateRange || '').split(' ~ ');
-        const res = await postToGas({
-          action: 'updateBookRecord',
-          rowIndex: Number(book.rowIndex),
-          data: {
-            ...book,
-            status: targetStatus,
-            startDate: parts[0] || new Date().toISOString().slice(0, 10),
-            endDate: parts[1] || ''
-          }
-        });
-        if (res && res.success) {
-          book.status = targetStatus;
-          renderShelf();
-          renderOracleCards();
-          showToast(`《${book.title}》已切換為「${targetStatus}」`);
-        } else {
-          showToast('更新失敗：' + ((res && res.error) || ''));
-        }
-      } catch (e) {
-        showToast('連線更新失敗，請檢查試算表連線');
-      }
+      const nextBook = candidates[Math.floor(Math.random() * candidates.length)];
+      currentOracleBooks[slotIndex] = nextBook;
+      recentOracleIds.push(nextBook.id || String(nextBook.rowIndex));
+      renderOracleCards();
     }
 
     function renderOracleCards() {
       const grid = document.getElementById('oracleGrid');
-      const isSingle = oracleMode === 'single';
+      if (!grid) return;
       const isVault = oracleSource === 'vault';
-      grid.className = isSingle ? 'oracle-grid single-mode' : 'oracle-grid';
+      const isSingle = oracleMode === 'single';
+      const labels = isSingle ? ['天命上籤 · 今日首選'] : ['上籤 · 書緣天定', '吉籤 · 桃花逢君', '雅籤 · 靜夜宜讀'];
 
+      grid.classList.toggle('single-mode', isSingle);
       grid.innerHTML = currentOracleBooks.map((b, idx) => {
-        const seed = isVault ? (String(b.id).charCodeAt(String(b.id).length - 1) || idx) : (Math.abs(Number(b.rowIndex) || idx));
-        const poem = ORACLE_POEMS[(seed + idx) % ORACLE_POEMS.length];
-        const driveHook = DRIVE_HOOKS[(seed + idx) % DRIVE_HOOKS.length];
+        const poem = ORACLE_POEMS[(idx + b.title.length) % ORACLE_POEMS.length];
+        const hook = DRIVE_HOOKS[(idx + b.title.length) % DRIVE_HOOKS.length];
+        const displayCopy = b.synopsis || (isVault ? hook : '宜焚香泡茶，展卷細品字裡行間的風月情長。');
         const fileLink = b.url || b.fileUrl || '';
-        const tagsHtml = String(b.tags || '').split(/[,，、\s]+/).filter(Boolean)
-          .map(t => `<span class="tag-pill">${escapeHtml(t)}</span>`).join('');
-
-        const topRightBadge = isVault
-          ? `<span class="vault-folder-badge">☁️ ${escapeHtml(b.folder || '雲端寶庫')}</span>`
-          : `<span class="badge ${getBadgeClass(b.status || '在讀中')}">${escapeHtml(b.status || '在讀中')}</span>`;
 
         const titleClickAttr = isVault
           ? `onclick="openVaultDetailById('${escapeHtml(b.id)}')"`
           : `onclick="openDetailModal(${b.rowIndex})"`;
 
-        const safeTitleArg = escapeHtml(b.title).replace(/'/g, '&#39;');
+        const topRightBadge = isVault
+          ? `<span class="vault-folder-badge">☁️ ${escapeHtml(b.folder || '雲端寶庫')}</span>`
+          : `<span class="badge ${getStatusBadgeClass(b.status || '在讀中')}">${escapeHtml(b.status || '在讀中')}</span>`;
+
+        const metaText = isVault
+          ? `${b.author ? '作者：' + escapeHtml(b.author) : '來自 Google Drive 雲端寶庫'}${b.wordCount ? ' · ' + escapeHtml(b.wordCount) + ' 萬字' : ''}`
+          : `作者：${escapeHtml(b.author || '佚名')}${b.wordCount ? ' · ' + escapeHtml(b.wordCount) + ' 萬字' : ''}${b.rating ? ' · ' + escapeHtml(b.rating) : ''}`;
+
         const rightActionHtml = isVault
           ? `<div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
                <button class="quiet-btn" style="padding:6px 12px; font-size:12px;" onclick="importVaultBookToShelf('${escapeHtml(b.id)}', '待讀中')">＋ 存待讀</button>
@@ -3244,55 +3181,99 @@
           : `<button class="primary-btn" style="padding:7px 15px; font-size:12px;" onclick="startReadingFromOracle(${b.rowIndex})">${b.status === '在讀中' ? '繼續閱讀' : (b.status === '已完結' ? '開啟重溫' : '今日就讀此卷')}</button>`;
 
         return `
-          <article class="oracle-card ${isSingle ? 'destiny' : ''}" style="animation-delay:${idx * 70}ms;">
+          <div class="oracle-card ${isSingle ? 'destiny' : ''}" style="animation-delay:${idx * 0.08}s;">
             <div>
               <div class="oracle-top">
-                <span class="oracle-tag">${poem.rank}</span>
+                <span class="oracle-tag">${labels[idx] || '墨閣靈籤'}</span>
                 ${topRightBadge}
               </div>
-
-              <h3 style="margin:14px 0 4px; font-family:var(--font-serif); font-size:${isSingle ? '24px' : '20px'}; letter-spacing:0.06em; color:var(--ink-900); cursor:pointer; overflow-wrap:anywhere;" ${titleClickAttr}>
-                《${escapeHtml(b.title)}》
-              </h3>
-
-              <div class="book-meta-line">
-                <span>${isVault ? `來自雲端寶庫／${escapeHtml(b.folder || '未分類')}` : `${escapeHtml(b.author || '佚名')} 著`}</span>
-                ${b.wordCount ? `<span class="meta-dot">·</span><span>${escapeHtml(b.wordCount)} 萬字</span>` : ''}
-                ${b.rating ? `<span class="meta-dot">·</span><span class="rating-stars">${escapeHtml(b.rating)}</span>` : ''}
-              </div>
-
-              ${tagsHtml ? `<div class="tags-row">${tagsHtml}</div>` : ''}
-
-              <div class="oracle-poem">${poem.verse}</div>
-
-              <p class="oracle-synopsis">
-                ${escapeHtml(b.synopsis || b.notes || driveHook)}
-              </p>
+              <h3 class="book-title" style="margin-top:14px; font-size:${isSingle ? '24px' : '20px'}; overflow-wrap:anywhere;" ${titleClickAttr}>${escapeHtml(b.title)}</h3>
+              <p style="margin:6px 0 0; font-size:12.5px; color:var(--ink-500);">${metaText}</p>
+              <div class="oracle-poem">「${poem}」</div>
+              <div class="oracle-synopsis">${escapeHtml(displayCopy)}</div>
             </div>
-
             <div class="oracle-actions">
               <div style="display:flex; gap:6px; flex-wrap:wrap;">
                 <button class="mini-btn" onclick="rerollSingleOracle(${idx})">↻ 換一支</button>
-                ${isVault ? `<button class="mini-btn" onclick="markDriveBookSeen('${safeTitleArg}', ${idx})">看過了</button>` : `<button class="mini-btn" ${titleClickAttr}>展卷全文</button>`}
+                ${isVault
+                  ? `<button class="mini-btn" onclick="markDriveBookSeenBySlot(${idx})">看過了</button>`
+                  : `<button class="mini-btn" ${titleClickAttr}>展卷全文</button>`}
               </div>
               ${rightActionHtml}
             </div>
-          </article>
+          </div>
         `;
       }).join('');
     }
 
+    function importVaultBookToShelf(vaultId, targetStatus = '在讀中') {
+      const book = vaultBooks.find(b => b.id === vaultId);
+      if (!book) return;
+      openBookModal();
+      document.getElementById('modalTitle').textContent = targetStatus === '待讀中' ? '從寶庫收入待讀書單' : '從寶庫收錄開讀';
+      document.getElementById('fTitle').value = book.title || '';
+      document.getElementById('fAuthor').value = book.author || '';
+      document.getElementById('fStatus').value = targetStatus;
+      document.getElementById('fRating').value = '';
+      document.getElementById('fWords').value = book.wordCount || '';
+      document.getElementById('fTags').value = book.tags || book.folder || '';
+      document.getElementById('fSynopsis').value = book.synopsis || '';
+      document.getElementById('fFileUrl').value = book.url || book.fileUrl || '';
+      document.getElementById('fStartDate').value = targetStatus === '待讀中' ? '' : new Date().toISOString().slice(0, 10);
+      showToast(`已帶入《${book.title}》，確認後按存入即可！`);
+    }
+
+    async function startReadingFromOracle(rowIndex) {
+      const book = allBooks.find(b => Number(b.rowIndex) === Number(rowIndex));
+      if (!book) return;
+      const newStatus = book.status === '已完結' ? '重溫中' : '在讀中';
+      const today = new Date().toISOString().slice(0, 10);
+      book.status = newStatus;
+      if (!book.dateRange) book.dateRange = `${today} ~ `;
+      renderShelf();
+      renderWishlist();
+      renderOracleCards();
+      showToast(`已為你開啟《${book.title}》（${newStatus}），祝閱讀愉快！`);
+
+      if (!isPreviewMode) {
+        try {
+          await postToGas({
+            action: 'updateBookRecord',
+            rowIndex: Number(rowIndex),
+            data: {
+              title: book.title,
+              author: book.author,
+              status: newStatus,
+              rating: book.rating,
+              currentProgress: Number(book.currentProgress) || 0,
+              totalProgress: Number(book.totalProgress) || 100,
+              wordCount: book.wordCount,
+              tags: book.tags,
+              startDate: today,
+              endDate: '',
+              synopsis: book.synopsis,
+              notes: book.notes,
+              fileUrl: book.fileUrl
+            }
+          });
+        } catch (e) {}
+      }
+    }
+
+    /* ==================== 統計視圖 ==================== */
     function renderStats() {
       const total = allBooks.length;
       const done = allBooks.filter(b => b.status === '已完結').length;
       const reading = allBooks.filter(b => b.status === '在讀中').length;
+      const todo = allBooks.filter(b => b.status === '待讀中').length;
       const words = allBooks.reduce((acc, b) => acc + (Number(b.wordCount) || 0), 0);
 
       document.getElementById('statsCards').innerHTML = `
-        <div class="stat-box"><div class="num">${total}</div><div class="lbl">總藏書數（部）</div></div>
-        <div class="stat-box"><div class="num">${done}</div><div class="lbl">已完結（部）</div></div>
-        <div class="stat-box"><div class="num">${reading}</div><div class="lbl">在讀中（部）</div></div>
-        <div class="stat-box"><div class="num">${words.toFixed(1)}</div><div class="lbl">累計總字數（萬字）</div></div>
+        <div class="stat-box"><div class="num">${total}</div><div class="lbl">典藏總卷數</div></div>
+        <div class="stat-box"><div class="num">${done}</div><div class="lbl">已閱完結</div></div>
+        <div class="stat-box"><div class="num">${reading}</div><div class="lbl">正在展卷</div></div>
+        <div class="stat-box"><div class="num">${todo}</div><div class="lbl">候閱待讀</div></div>
+        <div class="stat-box"><div class="num">${words.toFixed(1)}</div><div class="lbl">累計萬字數</div></div>
       `;
 
       const tagMap = {};
@@ -3303,7 +3284,7 @@
       });
       const sortedTags = Object.entries(tagMap).sort((a, b) => b[1] - a[1]);
       document.getElementById('tagBreakdownPanel').innerHTML = `
-        <h4 style="margin:0 0 12px; font-family:var(--font-serif); letter-spacing:0.06em;">偏愛題材分佈</h4>
+        <h4 style="margin:0 0 12px; font-family:var(--font-serif); letter-spacing:0.06em;">熱門閱讀題材分佈</h4>
         <div style="display:flex; flex-wrap:wrap; gap:8px;">
           ${sortedTags.length
             ? sortedTags.map(([t, c]) => `<span class="stat-chip">#${escapeHtml(t)} <b>${c}</b></span>`).join('')
@@ -3312,7 +3293,7 @@
       `;
     }
 
-    /* ==================== 設定工具：背景 / 圖示 / 匯入匯出 ==================== */
+    /* ==================== 設定工具：背景立繪 / 圖示 / 匯入匯出 ==================== */
     function initSavedHeroBg() {
       try {
         const dataUrl = localStorage.getItem(HERO_BG_KEY);
@@ -3405,11 +3386,12 @@
         const wordsWan = (text.replace(/\s+/g, '').length / 10000).toFixed(1);
         const chapterMatches = text.match(/第[零一二三四五六七八九十百千萬0-9]+[章回節]/g);
         const totalChapters = chapterMatches ? Math.max(10, chapterMatches.length) : 100;
+
         openBookModal();
         document.getElementById('fTitle').value = cleanName;
         document.getElementById('fWords').value = wordsWan;
         document.getElementById('fTotal').value = totalChapters;
-        showToast(`已解析《${cleanName}》（約 ${wordsWan} 萬字）`);
+        showToast(`已解析《${cleanName}》（約 ${wordsWan} 萬字，${totalChapters} 章）`);
       };
       reader.readAsText(file, 'utf-8');
     }
@@ -3424,10 +3406,10 @@
         blob = new Blob([JSON.stringify(allBooks, null, 2)], { type: 'application/json;charset=utf-8' });
         filename = `墨閣書齋備份_${new Date().toISOString().slice(0, 10)}.json`;
       } else {
-        const headers = ['書名', '作者', '狀態', '評價', '字數(萬字)', '標籤', '小說文案', '讀後感', '當前章節', '總章節', '閱讀起訖'];
+        const headers = ['書名', '作者', '狀態', '評價', '字數(萬字)', '標籤', '當前章節', '總章節', '閱讀起訖', '小說文案', '讀後感'];
         const rows = allBooks.map(b => [
           b.title, b.author, b.status, b.rating, b.wordCount, b.tags,
-          b.synopsis, b.notes, b.currentProgress, b.totalProgress, b.dateRange
+          b.currentProgress, b.totalProgress, b.dateRange, b.synopsis, b.notes
         ].map(v => `"${String(v ?? '').replace(/"/g, '""')}"`).join(','));
         blob = new Blob(['\uFEFF' + [headers.join(','), ...rows].join('\n')], { type: 'text/csv;charset=utf-8' });
         filename = `墨閣書齋備份_${new Date().toISOString().slice(0, 10)}.csv`;
@@ -3459,4 +3441,3 @@
   </script>
 </body>
 </html>
-
